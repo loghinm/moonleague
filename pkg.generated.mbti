@@ -6,6 +6,12 @@ import {
 }
 
 // Values
+pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
+
+pub fn record_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
+
+pub fn validate_score(SeriesFormat, Int32, Int32) -> Result[MatchStatus, LeagueError]
+
 pub fn validate_teams(Array[String]) -> Result[Array[Team], LeagueError]
 
 pub fn version() -> String
@@ -38,6 +44,9 @@ pub(all) struct Match {
   format : SeriesFormat
   status : MatchStatus
 }
+pub fn Match::is_decided(Self) -> Bool
+pub fn Match::is_forfeit(Self) -> Bool
+pub fn Match::winner(Self) -> String?
 
 #derive(Eq, @debug.Debug)
 pub(all) enum MatchStatus {
