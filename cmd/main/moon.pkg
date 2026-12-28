@@ -1,0 +1,5 @@
+import {
+  "loghinm/moonleague",
+}
+
+pkgtype(kind: "executable")

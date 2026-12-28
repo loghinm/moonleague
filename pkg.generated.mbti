@@ -1,0 +1,84 @@
+// Generated file, DON'T EDIT IT
+package "loghinm/moonleague"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn validate_teams(Array[String]) -> Result[Array[Team], LeagueError]
+
+pub fn version() -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum LeagueError {
+  NotEnoughTeams(Int32)
+  EmptyTeamName(Int32)
+  DuplicateTeamName(String)
+  InvalidBestOf(Int32)
+  NegativeScore(Int32, Int32)
+  DrawNotAllowed(Int32)
+  SeriesNotDecided(Int32, Int32, Int32)
+  ScoreExceedsTarget(Int32, Int32, Int32)
+  MatchAlreadyDecided(Int32)
+  UnknownTeamInMatch(String)
+}
+pub fn LeagueError::message(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Match {
+  id : Int32
+  round : Int32
+  leg : Int32
+  home : String
+  away : String
+  format : SeriesFormat
+  status : MatchStatus
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MatchStatus {
+  Pending
+  Completed(Int32, Int32)
+  Forfeit(String, Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RoundRobinSchedule {
+  teams : Array[Team]
+  format : SeriesFormat
+  double_leg : Bool
+  rounds : Array[ScheduleRound]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScheduleRound {
+  round : Int32
+  leg : Int32
+  matches : Array[Match]
+  bye_team : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SeriesFormat {
+  best_of : Int32
+}
+pub fn SeriesFormat::bo1() -> Self
+pub fn SeriesFormat::bo3() -> Self
+pub fn SeriesFormat::bo5() -> Self
+pub fn SeriesFormat::max_games(Self) -> Int32
+pub fn SeriesFormat::new(Int32) -> Result[Self, LeagueError]
+pub fn SeriesFormat::wins_needed(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Team {
+  id : Int32
+  name : String
+}
+
+// Type aliases
+
+// Traits
