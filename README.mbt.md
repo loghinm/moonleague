@@ -1,5 +1,48 @@
-# loghinm/moonleague
+# MoonLeague (`loghinm/moonleague`)
 
-Pure-logic, zero-dependency tournament & league engine written in MoonBit.
+Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 
-See [README.md](./README.md) for architecture, edge-case guarantees, and roadmap.
+## Overview
+
+`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering round-robin scheduling, generalized `BO(2k-1)` match validation, league standings with cycle-safe tiebreakers, single-elimination brackets, and Markdown reporting.
+
+- **100% pure core library**: zero external dependencies, zero I/O in `loghinm/moonleague`, portable across `wasm`, `wasm-gc`, `js`, and `native` targets.
+- **Explicit error modeling**: every public API returns `Result[T, LeagueError]` instead of panicking on malformed user inputs.
+- **Thin CLI shell**: `cmd/main` isolates console output from the pure domain engine.
+
+## Quick Start
+
+```sh
+moon check
+moon test
+moon run cmd/main
+```
+
+## Implemented Modules & Boundary Guarantees
+
+| Module | File(s) | Status | Key Invariants & Edge Cases Covered |
+| --- | --- | --- | --- |
+| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit `LeagueError`, `SeriesFormat::new` rejects non-positive/even `BO`, `validate_teams` rejects `< 2` teams, blank/whitespace names, and duplicates |
+| `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series (`1:0` in BO3), `> k` scores (`3:0` in BO3), and overwriting decided matches; separates `Completed` vs `Forfeit` |
+| Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team `BYE` guarantees every team rests strictly once per leg; double-leg flips `(home, away)` symmetrically |
+| Standings & Tiebreakers | `standings.mbt` *(next)* | Planned | Configurable tiebreakers + cycle-safe Head-to-Head mini-table (breaks `A > B > C > A` cycles deterministically) + partial-season support |
+| Single-Elimination Bracket | `bracket.mbt` *(next)* | Planned | Non-power-of-2 seed-aware first-round byes (no bye-vs-bye), automatic advancement, immutable completed nodes |
+| Markdown Renderer | `render.mbt` *(next)* | Planned | Zero-dependency Markdown tables for schedules, standings, and brackets |
+| JSON Import / Export | `codec.mbt` *(v0.1)* | Planned | Structured tournament state serialization & schema error reporting |
+
+## Project Layout
+
+```text
+moonleague/
+├── moon.mod              # Module manifest (loghinm/moonleague)
+├── moonleague.mbt        # Package entrypoint & version
+├── types.mbt             # Domain types, SeriesFormat, validate_teams, LeagueError
+├── score.mbt             # BO(2k-1) score validation & forfeit recording
+├── round_robin.mbt       # Circle/Berger single & double round-robin scheduler
+├── *_test.mbt            # Blackbox boundary & invariant unit tests
+└── cmd/main/main.mbt     # Runnable CLI demo
+```
+
+## License
+
+Apache-2.0
