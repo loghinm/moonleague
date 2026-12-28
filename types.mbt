@@ -14,6 +14,8 @@ pub(all) enum LeagueError {
   ScoreExceedsTarget(Int32, Int32, Int32)
   MatchAlreadyDecided(Int32)
   UnknownTeamInMatch(String)
+  SelfMatchNotAllowed(String)
+  UnknownMatchId(Int32)
 }
 
 ///|
@@ -38,6 +40,8 @@ pub fn LeagueError::message(self : LeagueError) -> String {
       "Match #\{match_id} is already decided and cannot be overwritten"
     UnknownTeamInMatch(name) =>
       "Team \"\{name}\" is not a participant in this match"
+    SelfMatchNotAllowed(name) => "Team \"\{name}\" cannot play against itself"
+    UnknownMatchId(match_id) => "Match #\{match_id} was not found in schedule"
   }
 }
 

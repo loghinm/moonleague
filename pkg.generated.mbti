@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn compute_standings(Array[Team], Array[Match], StandingsConfig) -> Result[Array[StandingRow], LeagueError]
+
 pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
 
 pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
@@ -33,6 +35,8 @@ pub(all) enum LeagueError {
   ScoreExceedsTarget(Int32, Int32, Int32)
   MatchAlreadyDecided(Int32)
   UnknownTeamInMatch(String)
+  SelfMatchNotAllowed(String)
+  UnknownMatchId(Int32)
 }
 pub fn LeagueError::message(Self) -> String
 
@@ -65,6 +69,9 @@ pub(all) struct RoundRobinSchedule {
   rounds : Array[ScheduleRound]
 }
 pub fn RoundRobinSchedule::all_matches(Self) -> Array[Match]
+pub fn RoundRobinSchedule::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn RoundRobinSchedule::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn RoundRobinSchedule::standings(Self, StandingsConfig) -> Result[Array[StandingRow], LeagueError]
 pub fn RoundRobinSchedule::total_matches(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
@@ -87,9 +94,42 @@ pub fn SeriesFormat::new(Int32) -> Result[Self, LeagueError]
 pub fn SeriesFormat::wins_needed(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
+pub(all) struct StandingRow {
+  rank : Int32
+  team : String
+  played : Int32
+  wins : Int32
+  losses : Int32
+  forfeit_losses : Int32
+  points : Int32
+  games_won : Int32
+  games_lost : Int32
+  game_diff : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StandingsConfig {
+  win_points : Int32
+  loss_points : Int32
+  forfeit_loss_points : Int32
+  tiebreakers : Array[Tiebreaker]
+}
+pub fn StandingsConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Team {
   id : Int32
   name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Tiebreaker {
+  MatchPoints
+  MatchWins
+  GameDiff
+  GamesWon
+  HeadToHead
+  NameAsc
 }
 
 // Type aliases

@@ -125,3 +125,70 @@ pub fn RoundRobinSchedule::all_matches(
   }
   all
 }
+
+///|
+/// Record a validated normal-play result on match `match_id` in this schedule,
+/// returning a new immutable `RoundRobinSchedule`.
+pub fn RoundRobinSchedule::record_result(
+  self : RoundRobinSchedule,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[RoundRobinSchedule, LeagueError] {
+  let new_rounds : Array[ScheduleRound] = []
+  let mut found = false
+  for r = 0; r < self.rounds.length(); r = r + 1 {
+    let sr = self.rounds[r]
+    let new_matches : Array[Match] = []
+    for j = 0; j < sr.matches.length(); j = j + 1 {
+      let m = sr.matches[j]
+      if m.id == match_id {
+        found = true
+        match record_match_result(m, home_score, away_score) {
+          Err(err) => return Err(err)
+          Ok(updated) => new_matches.push(updated)
+        }
+      } else {
+        new_matches.push(m)
+      }
+    }
+    new_rounds.push({ ..sr, matches: new_matches, })
+  }
+  if !found {
+    return Err(UnknownMatchId(match_id))
+  }
+  Ok({ ..self, rounds: new_rounds, })
+}
+
+///|
+/// Record a forfeit result on match `match_id` in this schedule,
+/// returning a new immutable `RoundRobinSchedule`.
+pub fn RoundRobinSchedule::record_forfeit(
+  self : RoundRobinSchedule,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[RoundRobinSchedule, LeagueError] {
+  let new_rounds : Array[ScheduleRound] = []
+  let mut found = false
+  for r = 0; r < self.rounds.length(); r = r + 1 {
+    let sr = self.rounds[r]
+    let new_matches : Array[Match] = []
+    for j = 0; j < sr.matches.length(); j = j + 1 {
+      let m = sr.matches[j]
+      if m.id == match_id {
+        found = true
+        match record_forfeit(m, winner_name) {
+          Err(err) => return Err(err)
+          Ok(updated) => new_matches.push(updated)
+        }
+      } else {
+        new_matches.push(m)
+      }
+    }
+    new_rounds.push({ ..sr, matches: new_matches, })
+  }
+  if !found {
+    return Err(UnknownMatchId(match_id))
+  }
+  Ok({ ..self, rounds: new_rounds, })
+}
