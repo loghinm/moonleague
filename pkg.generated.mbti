@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
+
 pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
 
 pub fn record_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
@@ -62,6 +64,8 @@ pub(all) struct RoundRobinSchedule {
   double_leg : Bool
   rounds : Array[ScheduleRound]
 }
+pub fn RoundRobinSchedule::all_matches(Self) -> Array[Match]
+pub fn RoundRobinSchedule::total_matches(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ScheduleRound {
