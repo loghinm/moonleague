@@ -10,7 +10,11 @@ fn canonical_pair(a : String, b : String) -> String {
 ///|
 test "generate_round_robin rejects invalid team lists and series formats" {
   assert_eq(
-    @moonleague.generate_round_robin(["OnlyOne"], @moonleague.SeriesFormat::bo3(), false),
+    @moonleague.generate_round_robin(
+      ["OnlyOne"],
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ),
     Err(@moonleague.LeagueError::NotEnoughTeams(1)),
   )
   assert_eq(
@@ -72,7 +76,11 @@ test "generate_round_robin odd team count (5 teams, single & double leg) enforce
   let teams = ["A", "B", "C", "D", "E"]
   // Single leg: 5 rounds, 10 matches, every team has exactly 1 bye
   let single = match
-    @moonleague.generate_round_robin(teams, @moonleague.SeriesFormat::bo3(), false) {
+    @moonleague.generate_round_robin(
+      teams,
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ) {
     Ok(s) => s
     Err(_) => abort("expected valid 5-team single-leg schedule")
   }
@@ -114,7 +122,11 @@ test "generate_round_robin odd team count (5 teams, single & double leg) enforce
 
   // Double leg: 10 rounds, 20 matches, every ordered (home, away) pair appears once
   let dbl = match
-    @moonleague.generate_round_robin(teams, @moonleague.SeriesFormat::bo1(), true) {
+    @moonleague.generate_round_robin(
+      teams,
+      @moonleague.SeriesFormat::bo1(),
+      true,
+    ) {
     Ok(s) => s
     Err(_) => abort("expected valid 5-team double-leg schedule")
   }
