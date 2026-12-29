@@ -213,6 +213,172 @@ pub fn render_swiss_tournament_markdown(tournament : SwissTournament) -> String 
 }
 
 ///|
+fn render_de_slot(slot : BracketSlot) -> String {
+  match slot {
+    Team(name) => escape_md_cell(name)
+    Bye => "*BYE*"
+    Waiting => "*TBD*"
+  }
+}
+
+///|
+fn render_de_match_row(
+  sb : StringBuilder,
+  bracket : DoubleEliminationBracket,
+  m : DoubleElimMatch,
+) -> Unit {
+  let home = render_de_slot(m.home)
+  let away = render_de_slot(m.away)
+  let (score, status) = match m.status {
+    Pending =>
+      if m.is_playable() {
+        ("vs", "Pending")
+      } else {
+        ("vs", "Waiting")
+      }
+    Bye(winner) => ("BYE", "BYE -> \{escape_md_cell(winner)}")
+    DoubleBye => ("BYE", "Double BYE")
+    NotNeeded => ("-", "Not Needed")
+    Completed(h, a) => ("\{h} - \{a}", "Completed")
+    Forfeit(winner, h, a) =>
+      ("\{h} - \{a}", "Forfeit (Winner: \{escape_md_cell(winner)})")
+  }
+  let winner_col = match m.winner_next_match_id {
+    Some(nid) =>
+      if m.winner_next_is_home {
+        "#\{nid} (Home)"
+      } else {
+        "#\{nid} (Away)"
+      }
+    None =>
+      if m.side == GrandFinal && bracket.allow_reset {
+        "Champion / Reset"
+      } else {
+        "Champion"
+      }
+  }
+  let loser_col = match m.loser_next_match_id {
+    Some(nid) =>
+      if m.loser_next_is_home {
+        "#\{nid} (Home)"
+      } else {
+        "#\{nid} (Away)"
+      }
+    None =>
+      match m.side {
+        Losers =>
+          if m.round == bracket.lb_rounds {
+            "3rd Place"
+          } else {
+            "Eliminated"
+          }
+        GrandFinal =>
+          if bracket.allow_reset {
+            "Runner-Up / Reset"
+          } else {
+            "Runner-Up"
+          }
+        GrandFinalReset => "Runner-Up"
+        Winners => "Eliminated"
+      }
+  }
+  sb.write_string(
+    "\n| #\{m.id} | \{home} | \{score} | \{away} | \{status} | \{winner_col} | \{loser_col} |",
+  )
+}
+
+///|
+/// Render a double-elimination bracket as structured GitHub Flavored Markdown
+/// grouped by Winners Bracket rounds, Losers Bracket rounds, Grand Final, and
+/// optional Grand Final Reset.
+pub fn render_double_elimination_markdown(
+  bracket : DoubleEliminationBracket,
+) -> String {
+  let sb = StringBuilder()
+  let format_label = if bracket.format == bracket.finals_format {
+    "BO\{bracket.format.best_of}"
+  } else {
+    "BO\{bracket.format.best_of} / Finals BO\{bracket.finals_format.best_of}"
+  }
+  let reset_label = if bracket.allow_reset {
+    "Reset Enabled"
+  } else {
+    "No Reset"
+  }
+  sb.write_string(
+    "## Double-Elimination Bracket (\{bracket.teams.length()} teams, \{format_label}, \{reset_label})",
+  )
+  match bracket.champion() {
+    Some(champ) => {
+      sb.write_string("\n\n**Champion:** \{escape_md_cell(champ)}")
+      match bracket.runner_up() {
+        Some(ru) => sb.write_string(" | **Runner-Up:** \{escape_md_cell(ru)}")
+        None => ()
+      }
+      match bracket.third_place() {
+        Some(tp) => sb.write_string(" | **3rd Place:** \{escape_md_cell(tp)}")
+        None => ()
+      }
+    }
+    None =>
+      match bracket.third_place() {
+        Some(tp) => sb.write_string("\n\n**3rd Place:** \{escape_md_cell(tp)}")
+        None => ()
+      }
+  }
+
+  for r = 1; r <= bracket.wb_rounds; r = r + 1 {
+    sb.write_string("\n\n### \{bracket.round_name(Winners, r)}\n\n")
+    sb.write_string(
+      "| Match | Home | Score | Away | Status | Winner -> | Loser -> |\n",
+    )
+    sb.write_string("| ---: | :--- | :---: | :--- | :--- | :--- | :--- |")
+    let round_matches = bracket.matches_in_round(Winners, r)
+    for j = 0; j < round_matches.length(); j = j + 1 {
+      render_de_match_row(sb, bracket, round_matches[j])
+    }
+  }
+
+  for r = 1; r <= bracket.lb_rounds; r = r + 1 {
+    sb.write_string("\n\n### \{bracket.round_name(Losers, r)}\n\n")
+    sb.write_string(
+      "| Match | Home | Score | Away | Status | Winner -> | Loser -> |\n",
+    )
+    sb.write_string("| ---: | :--- | :---: | :--- | :--- | :--- | :--- |")
+    let round_matches = bracket.matches_in_round(Losers, r)
+    for j = 0; j < round_matches.length(); j = j + 1 {
+      render_de_match_row(sb, bracket, round_matches[j])
+    }
+  }
+
+  match bracket.grand_final() {
+    Some(gf) => {
+      sb.write_string("\n\n### \{bracket.round_name(GrandFinal, 1)}\n\n")
+      sb.write_string(
+        "| Match | Home | Score | Away | Status | Winner -> | Loser -> |\n",
+      )
+      sb.write_string("| ---: | :--- | :---: | :--- | :--- | :--- | :--- |")
+      render_de_match_row(sb, bracket, gf)
+    }
+    None => ()
+  }
+
+  match bracket.grand_final_reset() {
+    Some(reset) => {
+      sb.write_string("\n\n### \{bracket.round_name(GrandFinalReset, 2)}\n\n")
+      sb.write_string(
+        "| Match | Home | Score | Away | Status | Winner -> | Loser -> |\n",
+      )
+      sb.write_string("| ---: | :--- | :---: | :--- | :--- | :--- | :--- |")
+      render_de_match_row(sb, bracket, reset)
+    }
+    None => ()
+  }
+
+  sb.to_string()
+}
+
+///|
 /// Convenience method to render this schedule directly to Markdown.
 pub fn RoundRobinSchedule::to_markdown(self : RoundRobinSchedule) -> String {
   render_schedule_markdown(self)
@@ -224,6 +390,14 @@ pub fn SingleEliminationBracket::to_markdown(
   self : SingleEliminationBracket,
 ) -> String {
   render_bracket_markdown(self)
+}
+
+///|
+/// Convenience method to render this double-elimination bracket directly to Markdown.
+pub fn DoubleEliminationBracket::to_markdown(
+  self : DoubleEliminationBracket,
+) -> String {
+  render_double_elimination_markdown(self)
 }
 
 ///|

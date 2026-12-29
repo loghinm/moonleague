@@ -14,6 +14,8 @@ pub fn compute_swiss_standings(Array[Team], Array[SwissRound], SwissConfig) -> R
 
 pub fn decode_bracket_json(String) -> Result[SingleEliminationBracket, LeagueError]
 
+pub fn decode_double_elimination_json(String) -> Result[DoubleEliminationBracket, LeagueError]
+
 pub fn decode_round_robin_json(String) -> Result[RoundRobinSchedule, LeagueError]
 
 pub fn decode_standings_config_json(String) -> Result[StandingsConfig, LeagueError]
@@ -28,6 +30,8 @@ pub fn decode_swiss_tournament_json(String) -> Result[SwissTournament, LeagueErr
 
 pub fn encode_bracket_json(SingleEliminationBracket, indent? : Int32) -> String
 
+pub fn encode_double_elimination_json(DoubleEliminationBracket, indent? : Int32) -> String
+
 pub fn encode_round_robin_json(RoundRobinSchedule, indent? : Int32) -> String
 
 pub fn encode_standings_config_json(StandingsConfig, indent? : Int32) -> String
@@ -39,6 +43,10 @@ pub fn encode_swiss_config_json(SwissConfig, indent? : Int32) -> String
 pub fn encode_swiss_standings_json(Array[SwissStandingRow], indent? : Int32) -> String
 
 pub fn encode_swiss_tournament_json(SwissTournament, indent? : Int32) -> String
+
+pub fn generate_double_elimination(Array[String], SeriesFormat) -> Result[DoubleEliminationBracket, LeagueError]
+
+pub fn generate_double_elimination_with_options(Array[String], SeriesFormat, SeriesFormat, Bool) -> Result[DoubleEliminationBracket, LeagueError]
 
 pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
 
@@ -55,6 +63,8 @@ pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
 pub fn record_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
 
 pub fn render_bracket_markdown(SingleEliminationBracket) -> String
+
+pub fn render_double_elimination_markdown(DoubleEliminationBracket) -> String
 
 pub fn render_schedule_markdown(RoundRobinSchedule) -> String
 
@@ -96,12 +106,87 @@ pub fn BracketMatch::loser(Self) -> String?
 pub fn BracketMatch::winner(Self) -> String?
 
 #derive(Eq, @debug.Debug)
+pub(all) enum BracketSide {
+  Winners
+  Losers
+  GrandFinal
+  GrandFinalReset
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BracketSlot {
+  Waiting
+  Bye
+  Team(String)
+}
+pub fn BracketSlot::team_name(Self) -> String?
+
+#derive(Eq, @debug.Debug)
 pub(all) enum BracketStatus {
   Pending
   Bye(String)
   Completed(Int32, Int32)
   Forfeit(String, Int32, Int32)
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DoubleElimMatch {
+  id : Int32
+  side : BracketSide
+  round : Int32
+  position : Int32
+  home : BracketSlot
+  away : BracketSlot
+  format : SeriesFormat
+  status : DoubleElimStatus
+  winner_next_match_id : Int32?
+  winner_next_is_home : Bool
+  loser_next_match_id : Int32?
+  loser_next_is_home : Bool
+}
+pub fn DoubleElimMatch::is_bye(Self) -> Bool
+pub fn DoubleElimMatch::is_decided(Self) -> Bool
+pub fn DoubleElimMatch::is_playable(Self) -> Bool
+pub fn DoubleElimMatch::loser(Self) -> String?
+pub fn DoubleElimMatch::winner(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DoubleElimStatus {
+  Pending
+  Bye(String)
+  DoubleBye
+  NotNeeded
+  Completed(Int32, Int32)
+  Forfeit(String, Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DoubleEliminationBracket {
+  teams : Array[Team]
+  bracket_size : Int32
+  wb_rounds : Int32
+  lb_rounds : Int32
+  format : SeriesFormat
+  finals_format : SeriesFormat
+  allow_reset : Bool
+  matches : Array[DoubleElimMatch]
+}
+pub fn DoubleEliminationBracket::champion(Self) -> String?
+pub fn DoubleEliminationBracket::get_match(Self, Int32) -> DoubleElimMatch?
+pub fn DoubleEliminationBracket::grand_final(Self) -> DoubleElimMatch?
+pub fn DoubleEliminationBracket::grand_final_reset(Self) -> DoubleElimMatch?
+pub fn DoubleEliminationBracket::is_complete(Self) -> Bool
+pub fn DoubleEliminationBracket::is_reset_triggered(Self) -> Bool
+pub fn DoubleEliminationBracket::matches_in_round(Self, BracketSide, Int32) -> Array[DoubleElimMatch]
+pub fn DoubleEliminationBracket::matches_in_side(Self, BracketSide) -> Array[DoubleElimMatch]
+pub fn DoubleEliminationBracket::playable_matches(Self) -> Array[DoubleElimMatch]
+pub fn DoubleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn DoubleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn DoubleEliminationBracket::round_name(Self, BracketSide, Int32) -> String
+pub fn DoubleEliminationBracket::runner_up(Self) -> String?
+pub fn DoubleEliminationBracket::third_place(Self) -> String?
+pub fn DoubleEliminationBracket::to_json_string(Self, indent? : Int32) -> String
+pub fn DoubleEliminationBracket::to_markdown(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) enum LeagueError {

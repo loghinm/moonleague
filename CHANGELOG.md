@@ -5,6 +5,23 @@ All notable changes to `loghinm/moonleague` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-29
+
+### Added
+
+- **Deterministic Double-Elimination Bracket Engine** (`double_elim.mbt`, `double_elim_test.mbt`):
+  - `generate_double_elimination`, `generate_double_elimination_with_options`, `BracketSide`, `BracketSlot` (`Waiting` / `Bye` / `Team`), `DoubleElimStatus` (`Pending` / `Bye` / `DoubleBye` / `NotNeeded` / `Completed` / `Forfeit`), `DoubleElimMatch`, and `DoubleEliminationBracket`.
+  - Supports arbitrary team counts (`N >= 2`, including `N = 2` and non-powers of 2) with top-seed Winners Round 1 BYE placement and automatic fixpoint `Bye` / `DoubleBye` cascade across Winners and Losers Brackets.
+  - Cross-bracket anti-early-rematch drop-down mapping (`wb_loser_drop_position`) sending Winners Bracket losers into opposite Losers Bracket halves to prevent immediate rematches.
+  - Configurable Grand Finals Bracket Reset (`allow_reset: Bool`) and independent `finals_format`: marks Reset `NotNeeded` when the undefeated Winners Champion wins Grand Final, triggers playable Reset when the Losers Champion wins Grand Final, or crowns the Grand Final winner immediately when `allow_reset = false`.
+  - Immutable `record_result`, `record_forfeit`, `playable_matches`, `matches_in_side`, `matches_in_round`, `grand_final`, `grand_final_reset`, `is_reset_triggered`, `champion`, `runner_up`, `third_place`, `is_complete`, and human-readable `round_name`.
+- **Double-Elimination Markdown Renderer & Strict JSON v1 Codec** (`render.mbt`, `codec.mbt`):
+  - `render_double_elimination_markdown` and `DoubleEliminationBracket::to_markdown()` with safe cell escaping and Champion / Runner-Up / 3rd Place headers.
+  - `encode_double_elimination_json`, `decode_double_elimination_json`, and `.to_json_string(indent?)` validating full DAG topology, feeder uniqueness, BYE cascades, winner/loser advancement slots, and Grand Final Reset invariants.
+- **Randomized Invariant Fuzzing, CLI Demo & Docs** (`double_elim_test.mbt`, `cmd/main/main.mbt`, `README.mbt.md`, `README_zh.md`):
+  - Deterministic PRNG invariant fuzz suite across all `N = 2..16` (30 full scenarios covering reset & no-reset modes, normal play & forfeits), proving exact `2N - 2` / `2N - 1` played-match counts, exact elimination loss counts, replay determinism, and strict JSON round-trip equality.
+  - Added Stage 4 double-elimination comeback-reset demonstration to `cmd/main/main.mbt` and compiler-verified `mbt check` example to `README.mbt.md`.
+
 ## [0.2.0] - 2026-12-29
 
 ### Added

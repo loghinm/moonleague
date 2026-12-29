@@ -122,4 +122,38 @@ fn main {
     Ok(_) => ()
     Err(err) => println("Boundary check (BO3 3:0 rejected): " + err.message())
   }
+
+  // ------------------------------------------------------------------
+  // Stage 4: 6-Team Double-Elimination Bracket with Grand Final Reset
+  // ------------------------------------------------------------------
+  println(
+    "\n[Stage 4] 6-Team Double-Elimination Bracket (BO3 / Finals BO5, Reset Enabled)",
+  )
+  let mut de = unwrap_or_abort(
+    @moonleague.generate_double_elimination_with_options(
+      ["T1", "GenG", "BLG", "G2", "TL", "FLY"],
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+      true,
+    ),
+  )
+  // Deterministically play out until Grand Final, then trigger a Lower Bracket Reset!
+  while !de.is_complete() {
+    let next_matches = de.playable_matches()
+    let m = next_matches[0]
+    let (hs, as_) = match m.side {
+      GrandFinal => (1, 3) // LB Champion forces Bracket Reset!
+      GrandFinalReset => (2, 3) // LB Champion completes the comeback!
+      _ => (2, 1)
+    }
+    de = unwrap_or_abort(de.record_result(m.id, hs, as_))
+  }
+  println(de.to_markdown())
+  let de_json = de.to_json_string()
+  let de_restored = unwrap_or_abort(
+    @moonleague.decode_double_elimination_json(de_json),
+  )
+  println(
+    "Double-Elim JSON round-trip verified (reset_triggered=\{de.is_reset_triggered()}, \{de_json.length()} bytes, equal=\{de_restored == de})",
+  )
 }
