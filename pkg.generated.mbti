@@ -18,6 +18,12 @@ pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
 
 pub fn record_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
 
+pub fn render_bracket_markdown(SingleEliminationBracket) -> String
+
+pub fn render_schedule_markdown(RoundRobinSchedule) -> String
+
+pub fn render_standings_markdown(Array[StandingRow]) -> String
+
 pub fn top_seeds_from_standings(Array[StandingRow], Int32) -> Result[Array[String], LeagueError]
 
 pub fn validate_score(SeriesFormat, Int32, Int32) -> Result[MatchStatus, LeagueError]
@@ -105,6 +111,7 @@ pub fn RoundRobinSchedule::all_matches(Self) -> Array[Match]
 pub fn RoundRobinSchedule::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::standings(Self, StandingsConfig) -> Result[Array[StandingRow], LeagueError]
+pub fn RoundRobinSchedule::to_markdown(Self) -> String
 pub fn RoundRobinSchedule::total_matches(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
@@ -144,6 +151,7 @@ pub fn SingleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[S
 pub fn SingleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn SingleEliminationBracket::round_name(Self, Int32) -> String
 pub fn SingleEliminationBracket::runner_up(Self) -> String?
+pub fn SingleEliminationBracket::to_markdown(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct StandingRow {
