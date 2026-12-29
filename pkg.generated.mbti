@@ -6,7 +6,25 @@ import {
 }
 
 // Values
+pub fn codec_schema_version() -> Int32
+
 pub fn compute_standings(Array[Team], Array[Match], StandingsConfig) -> Result[Array[StandingRow], LeagueError]
+
+pub fn decode_bracket_json(String) -> Result[SingleEliminationBracket, LeagueError]
+
+pub fn decode_round_robin_json(String) -> Result[RoundRobinSchedule, LeagueError]
+
+pub fn decode_standings_config_json(String) -> Result[StandingsConfig, LeagueError]
+
+pub fn decode_standings_json(String) -> Result[Array[StandingRow], LeagueError]
+
+pub fn encode_bracket_json(SingleEliminationBracket, indent? : Int32) -> String
+
+pub fn encode_round_robin_json(RoundRobinSchedule, indent? : Int32) -> String
+
+pub fn encode_standings_config_json(StandingsConfig, indent? : Int32) -> String
+
+pub fn encode_standings_json(Array[StandingRow], indent? : Int32) -> String
 
 pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
 
@@ -76,6 +94,8 @@ pub(all) enum LeagueError {
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
   BracketMatchNotReady(Int32)
+  InvalidJson(String)
+  InvalidSchema(String, String)
 }
 pub fn LeagueError::message(Self) -> String
 
@@ -111,6 +131,7 @@ pub fn RoundRobinSchedule::all_matches(Self) -> Array[Match]
 pub fn RoundRobinSchedule::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::standings(Self, StandingsConfig) -> Result[Array[StandingRow], LeagueError]
+pub fn RoundRobinSchedule::to_json_string(Self, indent? : Int32) -> String
 pub fn RoundRobinSchedule::to_markdown(Self) -> String
 pub fn RoundRobinSchedule::total_matches(Self) -> Int32
 
@@ -151,6 +172,7 @@ pub fn SingleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[S
 pub fn SingleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn SingleEliminationBracket::round_name(Self, Int32) -> String
 pub fn SingleEliminationBracket::runner_up(Self) -> String?
+pub fn SingleEliminationBracket::to_json_string(Self, indent? : Int32) -> String
 pub fn SingleEliminationBracket::to_markdown(Self) -> String
 
 #derive(Eq, @debug.Debug)
@@ -175,6 +197,7 @@ pub(all) struct StandingsConfig {
   tiebreakers : Array[Tiebreaker]
 }
 pub fn StandingsConfig::default() -> Self
+pub fn StandingsConfig::to_json_string(Self, indent? : Int32) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Team {

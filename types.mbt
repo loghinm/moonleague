@@ -17,6 +17,8 @@ pub(all) enum LeagueError {
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
   BracketMatchNotReady(Int32)
+  InvalidJson(String)
+  InvalidSchema(String, String)
 }
 
 ///|
@@ -45,6 +47,8 @@ pub fn LeagueError::message(self : LeagueError) -> String {
     UnknownMatchId(match_id) => "Match #\{match_id} was not found in schedule"
     BracketMatchNotReady(match_id) =>
       "Bracket match #\{match_id} is not ready: both participants must be determined first"
+    InvalidJson(detail) => "Invalid JSON: \{detail}"
+    InvalidSchema(path, detail) => "Invalid schema at \{path}: \{detail}"
   }
 }
 
