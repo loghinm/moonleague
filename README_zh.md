@@ -1,6 +1,7 @@
 # MoonLeague (`loghinm/moonleague`)
 
 > 简体中文 | [English / 双语主页 (README.md)](README.md)
+> **在线交互演示（GitHub Pages）**：**[https://loghinm.github.io/moonleague/](https://loghinm.github.io/moonleague/)**（零后端纯前端，浏览器打开即玩）
 
 纯逻辑、零第三方依赖的 **MoonBit** 电竞与体育赛事联赛引擎，原生支持编译运行于 `wasm`、`wasm-gc`、`js` 与 `native` 全平台目标。
 
@@ -32,6 +33,8 @@
 ---
 
 ## 纯前端静态交互式演示页（`v0.5.0`）
+
+> **在线演示链接**：**[https://loghinm.github.io/moonleague/](https://loghinm.github.io/moonleague/)**（部署于 GitHub Pages，零后端、无需安装，浏览器打开即可体验）
 
 仓库内置开箱即用的零后端纯静态交互演示页（[`demo/`](demo/)），由纯 MoonBit 引擎通过 [`web_bridge/`](web_bridge/) 编译为单文件 ES Module（`demo/engine/moonleague_bridge.js`，gzip 约 140 KiB）在浏览器本地直接驱动：
 

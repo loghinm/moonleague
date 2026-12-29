@@ -1,6 +1,7 @@
 # MoonLeague (`loghinm/moonleague`)
 
 > **Language / 语言**: English & Bilingual | [简体中文完整文档 (README_zh.md)](README_zh.md)
+> **Live Interactive Demo / 在线交互演示**: **[https://loghinm.github.io/moonleague/](https://loghinm.github.io/moonleague/)** (GitHub Pages · Zero-Backend / 零后端纯前端)
 
 Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 纯逻辑、零第三方依赖的 **MoonBit** 电竞与体育赛事联赛引擎（全平台支持 `wasm` / `wasm-gc` / `js` / `native`）。
@@ -16,6 +17,8 @@ Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 - **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG」完整闭环。
 
 ## Interactive Zero-Backend Static Web Demo (`v0.5.0`) / 纯前端零后端静态交互式演示页
+
+> **Live Demo / 在线试玩**: **[https://loghinm.github.io/moonleague/](https://loghinm.github.io/moonleague/)** — runs 100% in your browser via GitHub Pages (zero backend, no install required / 浏览器打开即玩).
 
 MoonLeague ships a **zero-backend, pure-static interactive web demo** in [`demo/`](demo/) powered directly by the MoonBit core engine compiled to an ES Module JS bridge ([`web_bridge/`](web_bridge/) -> `demo/engine/moonleague_bridge.js`, ~140 KiB gzip):
 
