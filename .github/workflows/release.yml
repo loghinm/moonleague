@@ -1,0 +1,79 @@
+name: release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/releases/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Specific existing git tag to publish (e.g. v0.1.0); leave blank to sync all tagged docs/releases/v*.md"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: publish github release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync GitHub Releases for existing tags
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+
+          publish_one() {
+            local tag="$1"
+            local notes="docs/releases/${tag}.md"
+
+            if ! git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+              echo "Skip ${tag}: git tag does not exist yet."
+              return 0
+            fi
+
+            if gh release view "${tag}" >/dev/null 2>&1; then
+              echo "Skip ${tag}: GitHub Release already exists."
+              return 0
+            fi
+
+            if [[ -f "${notes}" ]]; then
+              echo "Creating GitHub Release ${tag} using ${notes}..."
+              gh release create "${tag}" \
+                --verify-tag \
+                --title "MoonLeague ${tag}" \
+                --notes-file "${notes}"
+            else
+              echo "Creating GitHub Release ${tag} with generated notes..."
+              gh release create "${tag}" \
+                --verify-tag \
+                --title "MoonLeague ${tag}" \
+                --generate-notes
+            fi
+          }
+
+          if [[ "${EVENT_NAME}" == "push" && "${REF_TYPE}" == "tag" ]]; then
+            publish_one "${REF_NAME}"
+          elif [[ -n "${INPUT_TAG}" ]]; then
+            publish_one "${INPUT_TAG}"
+          else
+            shopt -s nullglob
+            for notes_file in docs/releases/v*.md; do
+              tag="$(basename "${notes_file}" .md)"
+              publish_one "${tag}"
+            done
+          fi
