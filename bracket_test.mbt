@@ -268,3 +268,57 @@ test "top_seeds_from_standings extracts ranked seeds and rejects invalid counts"
   }
   assert_eq(top3, ["A", "B", "C"])
 }
+
+///|
+test "SingleEliminationBracket 16-team round names and standard seed matchups" {
+  let teams : Array[String] = []
+  for i = 1; i <= 16; i = i + 1 {
+    teams.push("Seed\{i}")
+  }
+  let b = match
+    @moonleague.generate_single_elimination_with_finals(
+      teams,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+    ) {
+    Ok(br) => br
+    Err(err) => abort(err.message())
+  }
+  assert_eq(b.bracket_size, 16)
+  assert_eq(b.total_rounds, 4)
+  assert_eq(b.matches.length(), 15)
+  assert_eq(b.round_name(1), "Round of 16")
+  assert_eq(b.round_name(2), "Quarterfinals")
+  assert_eq(b.round_name(3), "Semifinals")
+  assert_eq(b.round_name(4), "Final")
+  // Seed 1 faces Seed 16 in Match #1, Seed 2 faces Seed 15 in lower half
+  let r1 = b.matches_in_round(1)
+  assert_eq(r1.length(), 8)
+  assert_eq(r1[0].home, Some("Seed1"))
+  assert_eq(r1[0].away, Some("Seed16"))
+  assert_eq(r1[4].home, Some("Seed2"))
+  assert_eq(r1[4].away, Some("Seed15"))
+}
+
+///|
+test "SingleEliminationBracket N=2 minimal finals and BracketMatch::loser edge cases" {
+  let b0 = match
+    @moonleague.generate_single_elimination_with_finals(
+      ["Alpha", "Beta"],
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+    ) {
+    Ok(br) => br
+    Err(err) => abort(err.message())
+  }
+  assert_eq(b0.matches.length(), 1)
+  assert_eq(b0.matches[0].format, @moonleague.SeriesFormat::bo5())
+  assert_eq(b0.matches[0].loser(), None)
+  let b1 = match b0.record_result(1, 2, 3) {
+    Ok(br) => br
+    Err(err) => abort(err.message())
+  }
+  assert_eq(b1.champion(), Some("Beta"))
+  assert_eq(b1.runner_up(), Some("Alpha"))
+  assert_eq(b1.matches[0].loser(), Some("Alpha"))
+}

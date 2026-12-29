@@ -33,6 +33,23 @@ fn int_json(n : Int32) -> Json {
 }
 
 ///|
+fn demo_ical_options(title : String) -> @moonleague.IcalOptions {
+  let start = match @moonleague.UtcDateTime::new(2026, 12, 30, 12, 0, 0) {
+    Ok(dt) => dt
+    Err(_) => abort("unreachable valid demo UtcDateTime")
+  }
+  @moonleague.IcalOptions::default(start, calendar_name=title)
+}
+
+///|
+fn ical_result_to_json(res : Result[String, @moonleague.LeagueError]) -> Json {
+  match res {
+    Ok(ics) => Json::string(ics)
+    Err(_) => Json::null()
+  }
+}
+
+///|
 fn svg_options_for(theme : String, title : String) -> @moonleague.SvgOptions {
   let has_title = !title.trim().is_empty()
   let clean_title = title.trim().to_owned()
@@ -306,6 +323,11 @@ fn build_single_elim_view(
   data["title"] = Json::string(effective_title)
   data["state_json"] = Json::string(b.to_json_string(indent=2))
   data["markdown"] = Json::string(b.to_markdown())
+  data["csv"] = Json::string(b.to_csv())
+  data["standings_csv"] = Json::null()
+  data["ical"] = ical_result_to_json(
+    b.to_ical(demo_ical_options(effective_title)),
+  )
   data["svg"] = Json::string(svg)
   data["summary"] = Json::object(summary)
   ok_json(Json::object(data))
@@ -360,6 +382,11 @@ fn build_double_elim_view(
   data["title"] = Json::string(effective_title)
   data["state_json"] = Json::string(b.to_json_string(indent=2))
   data["markdown"] = Json::string(b.to_markdown())
+  data["csv"] = Json::string(b.to_csv())
+  data["standings_csv"] = Json::null()
+  data["ical"] = ical_result_to_json(
+    b.to_ical(demo_ical_options(effective_title)),
+  )
   data["svg"] = Json::string(svg)
   data["summary"] = Json::object(summary)
   ok_json(Json::object(data))
@@ -500,11 +527,20 @@ fn build_group_stage_view(
   summary["groups"] = Json::array(groups_arr)
   summary["matches"] = playoff_matches_json
 
+  let standings_csv_json = match gs.to_standings_csv() {
+    Ok(s) => Json::string(s)
+    Err(_) => Json::null()
+  }
   let data : Map[String, Json] = Map([])
   data["kind"] = Json::string("group_stage")
   data["title"] = Json::string(effective_title)
   data["state_json"] = Json::string(gs.to_json_string(indent=2))
   data["markdown"] = Json::string(gs.to_markdown())
+  data["csv"] = Json::string(gs.to_csv())
+  data["standings_csv"] = standings_csv_json
+  data["ical"] = ical_result_to_json(
+    gs.to_ical(demo_ical_options(effective_title)),
+  )
   data["svg"] = svg_json
   data["summary"] = Json::object(summary)
   ok_json(Json::object(data))
@@ -578,6 +614,13 @@ fn build_swiss_view(t : @moonleague.SwissTournament, title : String) -> String {
   data["title"] = Json::string(effective_title)
   data["state_json"] = Json::string(t.to_json_string(indent=2))
   data["markdown"] = Json::string(full_md)
+  data["csv"] = Json::string(t.to_csv())
+  data["standings_csv"] = Json::string(
+    @moonleague.export_swiss_standings_csv(rows),
+  )
+  data["ical"] = ical_result_to_json(
+    t.to_ical(demo_ical_options(effective_title)),
+  )
   data["svg"] = Json::null()
   data["summary"] = Json::object(summary)
   ok_json(Json::object(data))
@@ -654,6 +697,11 @@ fn build_round_robin_view(
   data["title"] = Json::string(effective_title)
   data["state_json"] = Json::string(rr.to_json_string(indent=2))
   data["markdown"] = Json::string(full_md)
+  data["csv"] = Json::string(rr.to_csv())
+  data["standings_csv"] = Json::string(@moonleague.export_standings_csv(rows))
+  data["ical"] = ical_result_to_json(
+    rr.to_ical(demo_ical_options(effective_title)),
+  )
   data["svg"] = Json::null()
   data["summary"] = Json::object(summary)
   ok_json(Json::object(data))

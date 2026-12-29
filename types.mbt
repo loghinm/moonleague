@@ -26,6 +26,7 @@ pub(all) enum LeagueError {
   GroupStageIncomplete(Int32)
   PlayoffsAlreadyStarted
   PlayoffsNotStarted
+  InvalidCalendarConfig(String)
   InvalidJson(String)
   InvalidSchema(String, String)
 }
@@ -76,6 +77,8 @@ pub fn LeagueError::message(self : LeagueError) -> String {
       "Playoffs have already started; group stage results cannot be modified or re-seeded"
     PlayoffsNotStarted =>
       "Playoffs have not started yet; call advance_to_playoffs() first"
+    InvalidCalendarConfig(detail) =>
+      "Invalid iCalendar configuration: \{detail}"
     InvalidJson(detail) => "Invalid JSON: \{detail}"
     InvalidSchema(path, detail) => "Invalid schema at \{path}: \{detail}"
   }

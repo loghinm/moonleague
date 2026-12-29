@@ -352,3 +352,88 @@ test "SingleEliminationBracket JSON decode rejects corrupted tree links, byes, a
     is Err(InvalidSchema("$.matches[2].status", _)),
   )
 }
+
+///|
+test "JSON codecs reject kind mismatch across all tournament decoders" {
+  let rr = match
+    @moonleague.generate_round_robin(
+      ["A", "B"],
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  let rr_json = rr.to_json_string()
+  assert_true(
+    @moonleague.decode_bracket_json(rr_json) is Err(InvalidSchema("$.kind", _)),
+  )
+  assert_true(
+    @moonleague.decode_double_elimination_json(rr_json)
+    is Err(InvalidSchema("$.kind", _)),
+  )
+  assert_true(
+    @moonleague.decode_swiss_tournament_json(rr_json)
+    is Err(InvalidSchema("$.kind", _)),
+  )
+  assert_true(
+    @moonleague.decode_group_stage_json(rr_json)
+    is Err(InvalidSchema("$.kind", _)),
+  )
+}
+
+///|
+test "Swiss and GroupStage JSON round-trip preserve CJK, quotes, and special characters" {
+  let teams = ["星辰 \"Alpha\"", "极光\\Pro", "Team, Semi;1", "Delta 🏆"]
+  let sw = match
+    @moonleague.generate_swiss(
+      teams,
+      2,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SwissConfig::default(),
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  let sw_json = sw.to_json_string(indent=2)
+  assert_eq(@moonleague.decode_swiss_tournament_json(sw_json), Ok(sw))
+
+  let cfg = match @moonleague.GroupStageConfig::default_single_elim(2, 1) {
+    Ok(c) => c
+    Err(err) => abort(err.message())
+  }
+  let gs = match @moonleague.generate_group_stage(teams, cfg) {
+    Ok(t) => t
+    Err(err) => abort(err.message())
+  }
+  let gs_json = gs.to_json_string(indent=2)
+  assert_eq(@moonleague.decode_group_stage_json(gs_json), Ok(gs))
+}
+
+///|
+test "DoubleElimination JSON decode rejects non-integer scores and duplicate keys" {
+  let de = match
+    @moonleague.generate_double_elimination(
+      ["A", "B", "C", "D"],
+      @moonleague.SeriesFormat::bo3(),
+    ) {
+    Ok(b) => b
+    Err(err) => abort(err.message())
+  }
+  assert_eq(
+    @moonleague.decode_double_elimination_json(de.to_json_string()),
+    Ok(de),
+  )
+  assert_true(
+    @moonleague.decode_double_elimination_json(
+      "{\"schema_version\":1,\"schema_version\":1,\"kind\":\"double_elimination_bracket\"}",
+    )
+    is Err(InvalidJson(_)),
+  )
+  assert_true(
+    @moonleague.decode_double_elimination_json(
+      "{\"schema_version\":1.5,\"kind\":\"double_elimination_bracket\"}",
+    )
+    is Err(InvalidSchema("$.schema_version", _)),
+  )
+}

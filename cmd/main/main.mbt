@@ -215,4 +215,49 @@ fn main {
   println(
     "Playoffs Light SVG generated (\{gs_svg.length()} bytes, valid_svg=\{gs_svg.has_prefix("<svg ") && gs_svg.has_suffix("</svg>\n")})",
   )
+
+  // ------------------------------------------------------------------
+  // Stage 6: RFC 4180 CSV (Formula-Safe) & RFC 5545 iCalendar (.ics) Export
+  // ------------------------------------------------------------------
+  println(
+    "\n[Stage 6] RFC 4180 CSV & RFC 5545 iCalendar (.ics) Schedule Exports",
+  )
+  let swiss_csv = @moonleague.export_swiss_standings_csv(swiss_rows)
+  let gs_csv = gs.to_csv(options=@moonleague.CsvOptions::rfc4180())
+  let gs_standings_csv = unwrap_or_abort(gs.to_standings_csv())
+  println(
+    "CSV Exports: Swiss standings (\{swiss_csv.length()} bytes), Group->Playoffs schedule RFC 4180 CRLF (\{gs_csv.length()} bytes), Group standings (\{gs_standings_csv.length()} bytes)",
+  )
+
+  // Formula-injection sanitization guard demonstration
+  let risky_rr = unwrap_or_abort(
+    @moonleague.generate_round_robin(
+      ["=CMD|' /C calc'!A0", "Safe, \"Quoted\" Team"],
+      @moonleague.SeriesFormat::bo1(),
+      false,
+    ),
+  )
+  let safe_csv = risky_rr.to_csv()
+  println(
+    "CSV Formula-Injection Guard verified (leading apostrophe applied=\{safe_csv.contains("'=CMD")})",
+  )
+
+  // RFC 5545 iCalendar export with broadcast preset + calendar date guard check
+  let kickoff = unwrap_or_abort(
+    @moonleague.UtcDateTime::new(2026, 12, 30, 12, 0, 0),
+  )
+  let ical_opts = @moonleague.IcalOptions::broadcast(
+    kickoff,
+    calendar_name="MoonLeague Worlds 2026",
+    location="Main Arena, Hall A",
+  )
+  let gs_ics = unwrap_or_abort(gs.to_ical(ical_opts))
+  println(
+    "iCalendar (.ics) Broadcast Export generated (\{gs_ics.length()} bytes, valid_ics=\{gs_ics.has_prefix("BEGIN:VCALENDAR\r\n") && gs_ics.has_suffix("END:VCALENDAR\r\n")})",
+  )
+  match @moonleague.UtcDateTime::new(2026, 2, 29, 12, 0, 0) {
+    Ok(_) => ()
+    Err(err) =>
+      println("Calendar boundary check (2026-02-29 rejected): " + err.message())
+  }
 }

@@ -8,13 +8,13 @@ Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 
 ## Overview / 项目简介
 
-`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering **multi-stage Group Stage -> Playoffs orchestration (serpentine seeding + optimal cross-group anti-same-group-clash seeding)**, **zero-dependency SVG bracket visualization (Light/Dark themes + strict XML 1.0 escaping)**, **double-elimination brackets with cascading BYEs & Grand Final Reset**, **Swiss-system pairing & Buchholz tiebreakers**, **round-robin scheduling**, **generalized `BO(2k-1)` match validation**, **league standings with cycle-safe Head-to-Head tiebreakers**, **single-elimination playoffs brackets**, **GFM Markdown reporting**, and **strict schema-versioned JSON import/export**.
+`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering **multi-stage Group Stage -> Playoffs orchestration (serpentine seeding + optimal cross-group anti-same-group-clash seeding)**, **zero-dependency SVG bracket visualization (Light/Dark themes + strict XML 1.0 escaping)**, **RFC 4180 CSV (with spreadsheet formula-injection guard) & RFC 5545 iCalendar (`.ics`) schedule exports**, **double-elimination brackets with cascading BYEs & Grand Final Reset**, **Swiss-system pairing & Buchholz tiebreakers**, **round-robin scheduling**, **generalized `BO(2k-1)` match validation**, **league standings with cycle-safe Head-to-Head tiebreakers**, **single-elimination playoffs brackets**, **GFM Markdown reporting**, and **strict schema-versioned JSON import/export**.
 
-`MoonLeague` 为赛事与联赛系统提供确定性、零异常崩溃的核心算法库，完整覆盖：**多阶段「小组赛→淘汰赛」编排引擎（蛇形分档、独立小组循环与匈牙利算法最优跨组交叉防同组早遇种子排布）**、**零依赖纯 MoonBit SVG 淘汰树可视化渲染器（亮/暗主题与严格 XML 1.0 防注入转义）**、**双败淘汰赛制引擎（任意队数、BYE 级联、防早遇映射与总决赛 Reset 加赛）**、**瑞士轮（Swiss-system）确定性配对与 Buchholz 破同分引擎**、单/双循环赛程生成、泛化 `BO(2k-1)` 比分与弃权状态机、防死循环相互战绩积分榜、单败淘汰季后赛树、GFM Markdown 报表渲染以及严格 JSON 往返编解码。
+`MoonLeague` 为赛事与联赛系统提供确定性、零异常崩溃的核心算法库，完整覆盖：**多阶段「小组赛→淘汰赛」编排引擎（蛇形分档、独立小组循环与匈牙利算法最优跨组交叉防同组早遇种子排布）**、**零依赖纯 MoonBit SVG 淘汰树可视化渲染器（亮/暗主题与严格 XML 1.0 防注入转义）**、**RFC 4180 CSV（含防公式注入转义）与 RFC 5545 iCalendar（`.ics`）日历赛程导出**、**双败淘汰赛制引擎（任意队数、BYE 级联、防早遇映射与总决赛 Reset 加赛）**、**瑞士轮（Swiss-system）确定性配对与 Buchholz 破同分引擎**、单/双循环赛程生成、泛化 `BO(2k-1)` 比分与弃权状态机、防死循环相互战绩积分榜、单败淘汰季后赛树、GFM Markdown 报表渲染以及严格 JSON 往返编解码。
 
 - **100% pure core library / 纯核心库**：零第三方依赖、零核心层 I/O，可无缝编译运行于 `wasm`、`wasm-gc`、`js` 与 `native`。
-- **Explicit error modeling / 显式边界错误处理**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 24 种显式错误变体）并附带 `.message()` 可读诊断，拒绝非法输入时不 panic。
-- **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG」完整闭环。
+- **Explicit error modeling / 显式边界错误处理**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 25 种显式错误变体）并附带 `.message()` 可读诊断，拒绝非法输入时不 panic。
+- **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG → RFC 4180 CSV 防公式注入导出与 RFC 5545 iCalendar 广播赛程导出」完整闭环。
 
 ## Interactive Zero-Backend Static Web Demo (`v0.5.0`) / 纯前端零后端静态交互式演示页
 
@@ -24,7 +24,7 @@ MoonLeague ships a **zero-backend, pure-static interactive web demo** in [`demo/
 
 - **5 Showcase Presets**: 8-Team Group Stage -> Playoffs (Hungarian anti-clash seeding), 6-Team Double-Elimination (Grand Final Reset ready), 8-Team Single-Elimination, 6-Team Swiss-System (Buchholz + Top-4 SVG playoffs), and 5-Team Odd Round-Robin.
 - **Live MoonBit SVG Bracket & Mobile Legibility**: Reuses `to_svg()` / `to_playoff_svg()` with Light/Dark theme switching, one-click SVG download, zoom toolbar (`-` / Fit / `100%` / `+`), and a mobile legibility floor with smooth touch panning so wide Double-Elimination trees stay crisp on phone screens.
-- **Interactive Match Desk & Zero-Panic Boundary Guards**: Quick BO1/BO3/BO5 score taps, forfeit (`FF`) buttons, custom score input (try `3:0` in BO3 to trigger live `LeagueError` guard banners), Custom Tournament Builder with one-click XSS injection escape verification, and live Markdown / SVG / strict JSON v1 export & tamper-checked re-import.
+- **Interactive Match Desk & Zero-Panic Boundary Guards**: Quick BO1/BO3/BO5 score taps, forfeit (`FF`) buttons, custom score input (try `3:0` in BO3 to trigger live `LeagueError` guard banners), Custom Tournament Builder with one-click XSS injection escape verification, and live Markdown / CSV / iCalendar (`.ics`) / SVG / strict JSON v1 export & tamper-checked re-import.
 
 ```sh
 # Rebuild the static MoonBit -> ESM JS bridge bundle (requires MoonBit toolchain)
@@ -298,7 +298,50 @@ test "readme group stage to playoffs and svg rendering" {
 }
 ```
 
-### 6. Explicit Boundary Rejection Guarantees / 显式边界拦截保障
+### 6. RFC 4180 CSV (Formula-Safe) & RFC 5545 iCalendar (`.ics`) Export / CSV 与 iCalendar 日历导出
+
+```mbt check
+///|
+test "readme csv formula guard and icalendar export" {
+  let rr = match
+    @moonleague.generate_round_robin(
+      ["=SUM(A1:A2)", "Alpha, \"Pro\"", "T1"],
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+
+  // RFC 4180 CRLF CSV with spreadsheet formula-injection sanitization
+  let csv = rr.to_csv(options=@moonleague.CsvOptions::rfc4180())
+  assert_eq(csv.contains("'=SUM(A1:A2)"), true)
+  assert_eq(csv.contains("\"Alpha, \"\"Pro\"\"\""), true)
+  assert_eq(csv.contains("\r\n"), true)
+
+  // RFC 5545 iCalendar (.ics) with deterministic UTC timestamps & CRLF folding
+  let kickoff = match @moonleague.UtcDateTime::new(2026, 12, 30, 12, 0, 0) {
+    Ok(dt) => dt
+    Err(err) => abort(err.message())
+  }
+  let ics = match
+    rr.to_ical(
+      @moonleague.IcalOptions::broadcast(
+        kickoff,
+        calendar_name="MoonLeague Worlds; 2026",
+        location="Main Arena, Hall A",
+      ),
+    ) {
+    Ok(v) => v
+    Err(err) => abort(err.message())
+  }
+  assert_eq(ics.has_prefix("BEGIN:VCALENDAR\r\n"), true)
+  assert_eq(ics.contains("X-WR-CALNAME:MoonLeague Worlds\\; 2026\r\n"), true)
+  assert_eq(ics.has_suffix("END:VCALENDAR\r\n"), true)
+}
+```
+
+### 7. Explicit Boundary Rejection Guarantees / 显式边界拦截保障
 
 ```mbt check
 ///|
@@ -331,8 +374,9 @@ test "readme boundary rejections" {
 
 | Module | File(s) | Status | Key Invariants & Edge Cases Covered |
 | --- | --- | --- | --- |
-| **Static Web Demo & JS Bridge** | `web_bridge/bridge.mbt`, `web_bridge/bridge_test.mbt`, `demo/`, `scripts/build_demo.sh` | **Done (v0.5.0)** | Pure MoonBit -> ESM JS `foreign_library` (`supported_targets = "js"`), 5 interactive presets, live Light/Dark SVG viewer with mobile zoom & touch-pan legibility, bilingual ZH/EN UI, custom tournament builder with XSS escape test, live `LeagueError` score/JSON guards |
-| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit 24-variant `LeagueError` with `.message()`, `SeriesFormat::new`, `validate_teams` |
+| **CSV & iCalendar Exporters** | `csv.mbt`, `csv_test.mbt`, `ical.mbt`, `ical_test.mbt` | **Done (v0.6.0)** | RFC 4180 CSV for all 5 tournament formats & standings with custom delimiter/CRLF/spreadsheet formula-injection guard; zero-IO RFC 5545 `.ics` calendar export with validated Gregorian `UtcDateTime`, UTF-8-safe 75-octet CRLF folding, text escaping, and `default`/`broadcast` presets |
+| **Static Web Demo & JS Bridge** | `web_bridge/bridge.mbt`, `web_bridge/bridge_test.mbt`, `demo/`, `scripts/build_demo.sh` | **Done (v0.6.0)** | Pure MoonBit -> ESM JS `foreign_library` (`supported_targets = "js"`), 5 interactive presets, live Light/Dark SVG viewer with mobile zoom & touch-pan legibility, bilingual ZH/EN UI, custom tournament builder with XSS escape test, live `LeagueError` score/JSON guards, and one-click Markdown / CSV / iCalendar / SVG / JSON v1 exports |
+| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit 25-variant `LeagueError` with `.message()`, `SeriesFormat::new`, `validate_teams` |
 | `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series, `> k` scores, overwriting decided matches; separates `Completed` vs `Forfeit` |
 | Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team single `BYE` per leg; symmetric home/away flip |
 | Standings & Tiebreakers | `standings.mbt`, `standings_test.mbt` | Done | Configurable scoring & tiebreakers, cycle-safe Head-to-Head mini-table, partial-season & forfeit-penalty support |
@@ -348,7 +392,7 @@ test "readme boundary rejections" {
 
 ```text
 moonleague/
-├── moon.mod              # Module manifest (loghinm/moonleague v0.5.0) / 模块清单
+├── moon.mod              # Module manifest (loghinm/moonleague v0.6.0) / 模块清单
 ├── README.md             # Bilingual homepage (symlink -> README.mbt.md) / 双语主页
 ├── README_zh.md          # Complete Simplified Chinese README / 简体中文完整文档
 ├── CHANGELOG.md          # Release changelog / 版本变更记录
@@ -362,9 +406,11 @@ moonleague/
 ├── double_elim.mbt       # Double-elimination bracket with BYE cascades & Grand Final Reset / 双败淘汰树
 ├── group_stage.mbt       # Multi-stage Group Stage -> Playoffs orchestration engine / 多阶段小组赛→淘汰赛引擎
 ├── svg.mbt               # Zero-dependency SVG bracket renderer (Light/Dark + XML escaping) / SVG 淘汰树渲染器
+├── csv.mbt               # RFC 4180 CSV exporter with spreadsheet formula-injection guard / RFC 4180 CSV 导出
+├── ical.mbt              # Zero-IO RFC 5545 iCalendar (.ics) exporter with UTF-8 folding / RFC 5545 iCalendar 导出
 ├── render.mbt            # Zero-dependency GFM Markdown renderers / Markdown 报表渲染
 ├── codec.mbt             # Schema-versioned strict JSON import/export codecs / 严格 JSON 编解码
-├── *_test.mbt            # Blackbox boundary & randomized invariant tests / 黑盒与随机不变量测试
+├── *_test.mbt            # 100+ blackbox boundary & randomized invariant tests / 百级黑盒与随机不变量测试
 ├── web_bridge/           # Pure MoonBit -> ESM JS bridge package & tests / 纯前端 ESM JS 桥接包
 ├── demo/                 # Zero-backend static interactive web demo (HTML/CSS/JS + compiled bridge) / 静态演示页
 ├── scripts/build_demo.sh # Reproducible script rebuilding demo/engine/moonleague_bridge.js / 演示包构建脚本

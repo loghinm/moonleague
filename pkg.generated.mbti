@@ -52,6 +52,32 @@ pub fn encode_swiss_standings_json(Array[SwissStandingRow], indent? : Int32) -> 
 
 pub fn encode_swiss_tournament_json(SwissTournament, indent? : Int32) -> String
 
+pub fn export_bracket_csv(SingleEliminationBracket, options? : CsvOptions) -> String
+
+pub fn export_bracket_ical(SingleEliminationBracket, IcalOptions) -> Result[String, LeagueError]
+
+pub fn export_double_elimination_csv(DoubleEliminationBracket, options? : CsvOptions) -> String
+
+pub fn export_double_elimination_ical(DoubleEliminationBracket, IcalOptions) -> Result[String, LeagueError]
+
+pub fn export_group_stage_csv(GroupStageTournament, options? : CsvOptions) -> String
+
+pub fn export_group_stage_ical(GroupStageTournament, IcalOptions) -> Result[String, LeagueError]
+
+pub fn export_group_stage_standings_csv(GroupStageTournament, options? : CsvOptions) -> Result[String, LeagueError]
+
+pub fn export_round_robin_csv(RoundRobinSchedule, options? : CsvOptions) -> String
+
+pub fn export_round_robin_ical(RoundRobinSchedule, IcalOptions) -> Result[String, LeagueError]
+
+pub fn export_standings_csv(Array[StandingRow], options? : CsvOptions) -> String
+
+pub fn export_swiss_csv(SwissTournament, options? : CsvOptions) -> String
+
+pub fn export_swiss_ical(SwissTournament, IcalOptions) -> Result[String, LeagueError]
+
+pub fn export_swiss_standings_csv(Array[SwissStandingRow], options? : CsvOptions) -> String
+
 pub fn generate_double_elimination(Array[String], SeriesFormat) -> Result[DoubleEliminationBracket, LeagueError]
 
 pub fn generate_double_elimination_with_options(Array[String], SeriesFormat, SeriesFormat, Bool) -> Result[DoubleEliminationBracket, LeagueError]
@@ -146,6 +172,17 @@ pub(all) enum BracketStatus {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CsvOptions {
+  delimiter : Char
+  include_header : Bool
+  crlf : Bool
+  sanitize_formulas : Bool
+}
+pub fn CsvOptions::default() -> Self
+pub fn CsvOptions::raw() -> Self
+pub fn CsvOptions::rfc4180() -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) struct DoubleElimMatch {
   id : Int32
   side : BracketSide
@@ -201,6 +238,8 @@ pub fn DoubleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Res
 pub fn DoubleEliminationBracket::round_name(Self, BracketSide, Int32) -> String
 pub fn DoubleEliminationBracket::runner_up(Self) -> String?
 pub fn DoubleEliminationBracket::third_place(Self) -> String?
+pub fn DoubleEliminationBracket::to_csv(Self, options? : CsvOptions) -> String
+pub fn DoubleEliminationBracket::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
 pub fn DoubleEliminationBracket::to_json_string(Self, indent? : Int32) -> String
 pub fn DoubleEliminationBracket::to_markdown(Self) -> String
 pub fn DoubleEliminationBracket::to_svg(Self, options? : SvgOptions) -> String
@@ -242,9 +281,29 @@ pub fn GroupStageTournament::record_group_result(Self, Int32, Int32, Int32, Int3
 pub fn GroupStageTournament::record_playoff_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::record_playoff_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::runner_up(Self) -> String?
+pub fn GroupStageTournament::to_csv(Self, options? : CsvOptions) -> String
+pub fn GroupStageTournament::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
 pub fn GroupStageTournament::to_json_string(Self, indent? : Int32) -> String
 pub fn GroupStageTournament::to_markdown(Self) -> String
 pub fn GroupStageTournament::to_playoff_svg(Self, options? : SvgOptions) -> String?
+pub fn GroupStageTournament::to_standings_csv(Self, options? : CsvOptions) -> Result[String, LeagueError]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IcalOptions {
+  calendar_name : String
+  prod_id : String
+  uid_domain : String
+  start_time : UtcDateTime
+  dtstamp : UtcDateTime?
+  match_duration_minutes : Int32
+  match_interval_minutes : Int32
+  round_interval_minutes : Int32
+  location : String?
+  include_completed : Bool
+  include_tbd : Bool
+}
+pub fn IcalOptions::broadcast(UtcDateTime, calendar_name? : String, location? : String) -> Self
+pub fn IcalOptions::default(UtcDateTime, calendar_name? : String, location? : String) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum LeagueError {
@@ -270,6 +329,7 @@ pub(all) enum LeagueError {
   GroupStageIncomplete(Int32)
   PlayoffsAlreadyStarted
   PlayoffsNotStarted
+  InvalidCalendarConfig(String)
   InvalidJson(String)
   InvalidSchema(String, String)
 }
@@ -322,6 +382,8 @@ pub fn RoundRobinSchedule::all_matches(Self) -> Array[Match]
 pub fn RoundRobinSchedule::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::standings(Self, StandingsConfig) -> Result[Array[StandingRow], LeagueError]
+pub fn RoundRobinSchedule::to_csv(Self, options? : CsvOptions) -> String
+pub fn RoundRobinSchedule::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
 pub fn RoundRobinSchedule::to_json_string(Self, indent? : Int32) -> String
 pub fn RoundRobinSchedule::to_markdown(Self) -> String
 pub fn RoundRobinSchedule::total_matches(Self) -> Int32
@@ -363,6 +425,8 @@ pub fn SingleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[S
 pub fn SingleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn SingleEliminationBracket::round_name(Self, Int32) -> String
 pub fn SingleEliminationBracket::runner_up(Self) -> String?
+pub fn SingleEliminationBracket::to_csv(Self, options? : CsvOptions) -> String
+pub fn SingleEliminationBracket::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
 pub fn SingleEliminationBracket::to_json_string(Self, indent? : Int32) -> String
 pub fn SingleEliminationBracket::to_markdown(Self) -> String
 pub fn SingleEliminationBracket::to_svg(Self, options? : SvgOptions) -> String
@@ -478,6 +542,8 @@ pub fn SwissTournament::pending_matches(Self) -> Array[Match]
 pub fn SwissTournament::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn SwissTournament::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn SwissTournament::standings(Self) -> Result[Array[SwissStandingRow], LeagueError]
+pub fn SwissTournament::to_csv(Self, options? : CsvOptions) -> String
+pub fn SwissTournament::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
 pub fn SwissTournament::to_json_string(Self, indent? : Int32) -> String
 pub fn SwissTournament::to_markdown(Self) -> String
 pub fn SwissTournament::total_matches(Self) -> Int32
@@ -505,6 +571,19 @@ pub(all) struct TournamentGroup {
   schedule : RoundRobinSchedule
 }
 pub fn TournamentGroup::is_complete(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UtcDateTime {
+  year : Int32
+  month : Int32
+  day : Int32
+  hour : Int32
+  minute : Int32
+  second : Int32
+}
+pub fn UtcDateTime::add_minutes(Self, Int64) -> Result[Self, LeagueError]
+pub fn UtcDateTime::new(Int32, Int32, Int32, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn UtcDateTime::to_ical_string(Self) -> String
 
 // Type aliases
 

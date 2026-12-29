@@ -163,3 +163,53 @@ test "render_schedule_markdown and render_bracket_markdown handle double-leg, fo
     true,
   )
 }
+
+///|
+test "render_swiss_tournament_markdown and render_swiss_standings_markdown escape pipe and backslash" {
+  let sw = match
+    @moonleague.generate_swiss(
+      ["A|One", "B\\Two", "C\nThree", "Delta"],
+      2,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SwissConfig::default(),
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  let md = sw.to_markdown()
+  assert_eq(md.contains("A\\|One"), true)
+  assert_eq(md.contains("B\\\\Two"), true)
+  assert_eq(md.contains("C Three"), true)
+  let rows = match sw.standings() {
+    Ok(r) => r
+    Err(err) => abort(err.message())
+  }
+  let st_md = @moonleague.render_swiss_standings_markdown(rows)
+  assert_eq(st_md.contains("| BH | MBH |"), true)
+  assert_eq(st_md.contains("A\\|One"), true)
+}
+
+///|
+test "render_double_elimination_markdown distinguishes NotNeeded vs triggered GrandFinalReset" {
+  let mut de = match
+    @moonleague.generate_double_elimination_with_options(
+      ["T1", "GenG", "BLG", "G2"],
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+      true,
+    ) {
+    Ok(b) => b
+    Err(err) => abort(err.message())
+  }
+  while !de.is_complete() {
+    let m = de.playable_matches()[0]
+    de = match de.record_result(m.id, m.format.wins_needed(), 0) {
+      Ok(next) => next
+      Err(err) => abort(err.message())
+    }
+  }
+  let md = de.to_markdown()
+  assert_eq(md.contains("Not Needed"), true)
+  assert_eq(md.contains("**Champion:**"), true)
+  assert_eq(md.contains("**3rd Place:**"), true)
+}

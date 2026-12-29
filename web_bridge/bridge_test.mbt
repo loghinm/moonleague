@@ -26,7 +26,7 @@ fn get_str_field(obj : Map[String, Json], key : String) -> String {
 
 ///|
 test "web_bridge presets load cleanly and produce valid MoonBit SVGs" {
-  assert_eq(@web_bridge.engine_version(), "0.5.0")
+  assert_eq(@web_bridge.engine_version(), "0.6.0")
   assert_eq(@web_bridge.schema_version(), 1)
 
   let presets_env = parse_envelope(@web_bridge.list_presets_json())
@@ -37,6 +37,18 @@ test "web_bridge presets load cleanly and produce valid MoonBit SVGs" {
   )
   assert_eq(get_str_field(gs_data, "kind"), "group_stage")
   assert_eq(get_str_field(gs_data, "svg").has_prefix("<svg "), true)
+  assert_eq(
+    get_str_field(gs_data, "csv").has_prefix("stage,group,side,match_id,"),
+    true,
+  )
+  assert_eq(
+    get_str_field(gs_data, "standings_csv").has_prefix("group,rank,team,"),
+    true,
+  )
+  assert_eq(
+    get_str_field(gs_data, "ical").has_prefix("BEGIN:VCALENDAR\r\n"),
+    true,
+  )
 
   let de_data = get_data_obj(
     @web_bridge.load_preset_json("double_elim_reset_6", "dark"),
@@ -175,4 +187,21 @@ test "web_bridge custom group_stage double_elim and theme re-inspection" {
     ),
   )
   assert_eq(bad_action.get("ok"), Some(Json::boolean(false)))
+}
+
+///|
+test "web_bridge exports RFC 4180 CSV with formula guard and RFC 5545 iCalendar" {
+  let req = "{\"kind\":\"round_robin\",\"teams\":[\"=SUM(A1:A2)\",\"Alpha, Beta\",\"T1\"],\"format_bo\":3,\"title\":\"CSV & iCal; Test, Cup\"}"
+  let created = get_data_obj(@web_bridge.create_tournament_json(req))
+  let csv = get_str_field(created, "csv")
+  let standings_csv = get_str_field(created, "standings_csv")
+  let ics = get_str_field(created, "ical")
+
+  assert_eq(csv.contains("'=SUM(A1:A2)"), true)
+  assert_eq(csv.contains("\"Alpha, Beta\""), true)
+  assert_eq(standings_csv.contains("'=SUM(A1:A2)"), true)
+  assert_eq(ics.has_prefix("BEGIN:VCALENDAR\r\n"), true)
+  assert_eq(ics.contains("BEGIN:VEVENT\r\n"), true)
+  assert_eq(ics.contains("X-WR-CALNAME:CSV & iCal\\; Test\\, Cup\r\n"), true)
+  assert_eq(ics.has_suffix("END:VCALENDAR\r\n"), true)
 }

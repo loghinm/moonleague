@@ -5,6 +5,23 @@ All notable changes to `loghinm/moonleague` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-29
+
+### Added
+
+- **RFC 4180 CSV Exporter with Spreadsheet Formula-Injection Guard (`csv.mbt`, `csv_test.mbt`)**:
+  - Added `CsvOptions` (`default`, `rfc4180`, `raw`) supporting configurable delimiters (`,`, `;`, `\t`), header toggling, LF/CRLF line endings, and spreadsheet formula-injection sanitization (`=`, `+`, `-`, `@`, `\t`, `\r` prefixing on text cells while keeping negative numeric stats intact).
+  - Export functions and `.to_csv()` convenience methods across every format: `export_standings_csv`, `export_swiss_standings_csv`, `export_round_robin_csv`, `export_swiss_csv`, `export_bracket_csv`, `export_double_elimination_csv`, `export_group_stage_csv`, and `export_group_stage_standings_csv`.
+- **Zero-IO RFC 5545 iCalendar (`.ics`) Exporter (`ical.mbt`, `ical_test.mbt`, `types.mbt`)**:
+  - Added `UtcDateTime` (`new`, `add_minutes`, `to_ical_string`) using exact Gregorian civil-date math (Howard Hinnant algorithm) with strict leap-year & 1970–9999 UTC validation (`LeagueError::InvalidCalendarConfig`).
+  - Added `IcalOptions` (`default`, `broadcast`) with RFC 5545 text escaping, UTF-8-safe 75-octet CRLF line folding (`\r\n `), `CONFIRMED` / `TENTATIVE` event statuses, and optional completed/TBD filtering.
+  - Export functions and `.to_ical(options)` convenience methods across all 5 tournament formats: `export_round_robin_ical`, `export_swiss_ical`, `export_bracket_ical`, `export_double_elimination_ical`, and `export_group_stage_ical`.
+- **100+ Automated Test Suite Expansion (`*_test.mbt`, `web_bridge/bridge_test.mbt`, `README.mbt.md`)**:
+  - Expanded test coverage from 65 to **117 automated tests on JS target** (**113 cross-target core + doc tests** across `wasm`, `wasm-gc`, `js`, `native`, plus 4 `web_bridge` JS tests), covering 32 new CSV/iCalendar tests and deep boundary regressions across `types`, `score`, `round_robin`, `standings`, `bracket`, `render`, `codec`, and `svg`.
+- **Web Demo, CLI Pipeline & Bilingual Documentation (`web_bridge/`, `demo/`, `cmd/main/main.mbt`, `README.mbt.md`, `README_zh.md`)**:
+  - Exposed live `csv`, `standings_csv`, and `ical` fields from `web_bridge` and added one-click `CSV` and `iCal (.ics)` preview/copy/download tabs to the static interactive web demo.
+  - Added Stage 6 (CSV formula-guard & iCalendar broadcast export + leap-year boundary rejection) to `cmd/main/main.mbt` and compiler-verified `mbt check` Example #6 to `README.mbt.md`.
+
 ## [0.5.0] - 2026-12-29
 
 ### Added

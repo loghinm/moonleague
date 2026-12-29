@@ -90,12 +90,56 @@ test "LeagueError::message formats non-empty diagnostics for every variant" {
     GroupStageIncomplete(1),
     PlayoffsAlreadyStarted,
     PlayoffsNotStarted,
+    InvalidCalendarConfig("invalid date"),
     InvalidJson("unexpected EOF"),
     InvalidSchema("$.kind", "unexpected kind"),
   ]
   for i = 0; i < errors.length(); i = i + 1 {
     assert_eq(errors[i].message().is_empty(), false)
   }
-  assert_eq(@moonleague.version(), "0.5.0")
+  assert_eq(@moonleague.version(), "0.6.0")
   assert_eq(@moonleague.codec_schema_version(), 1)
+}
+
+///|
+test "validate_teams preserves CJK/Unicode names and trims tabs and newlines before duplicate check" {
+  let teams = match
+    @moonleague.validate_teams([
+      "\t星辰战队 ", " 极光俱乐部\n", "Team 🏆",
+    ]) {
+    Ok(ts) => ts
+    Err(err) => abort(err.message())
+  }
+  assert_eq(teams.length(), 3)
+  assert_eq(teams[0].id, 1)
+  assert_eq(teams[0].name, "星辰战队")
+  assert_eq(teams[1].name, "极光俱乐部")
+  assert_eq(teams[2].name, "Team 🏆")
+  assert_eq(
+    @moonleague.validate_teams(["星辰战队", "  星辰战队\t"]),
+    Err(@moonleague.LeagueError::DuplicateTeamName("星辰战队")),
+  )
+}
+
+///|
+test "SeriesFormat::new handles larger odd series (BO9, BO11) and negative even inputs" {
+  let bo9 = match @moonleague.SeriesFormat::new(9) {
+    Ok(f) => f
+    Err(err) => abort(err.message())
+  }
+  assert_eq(bo9.wins_needed(), 5)
+  assert_eq(bo9.max_games(), 9)
+  let bo11 = match @moonleague.SeriesFormat::new(11) {
+    Ok(f) => f
+    Err(err) => abort(err.message())
+  }
+  assert_eq(bo11.wins_needed(), 6)
+  assert_eq(
+    @moonleague.SeriesFormat::new(-2),
+    Err(@moonleague.LeagueError::InvalidBestOf(-2)),
+  )
+  assert_eq(
+    @moonleague.SeriesFormat::new(10),
+    Err(@moonleague.LeagueError::InvalidBestOf(10)),
+  )
 }

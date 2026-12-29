@@ -208,3 +208,46 @@ test "SVG renderer strictly escapes XML/XSS payloads and truncates long labels s
   // Long team name truncated with ellipsis
   assert_eq(svg.contains("\u{2026}"), true)
 }
+
+///|
+test "SVG double-elimination Light theme renders Forfeit and NotNeeded reset cleanly" {
+  let mut de = svg_unwrap(
+    @moonleague.generate_double_elimination_with_options(
+      ["T1", "GenG", "BLG", "G2"],
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+      true,
+    ),
+  )
+  // Trigger a forfeit in Match #1, then let WB champ win Grand Final so Reset is NotNeeded
+  let m1 = de.playable_matches()[0]
+  de = svg_unwrap(de.record_forfeit(m1.id, m1.home.team_name().unwrap()))
+  while !de.is_complete() {
+    let m = de.playable_matches()[0]
+    de = svg_unwrap(de.record_result(m.id, m.format.wins_needed(), 0))
+  }
+  let svg = de.to_svg(
+    options=@moonleague.SvgOptions::light(title="Light DE Cup"),
+  )
+  assert_eq(svg.contains("#f8fafc"), true)
+  assert_eq(svg.contains("FF"), true)
+  assert_eq(svg.contains("N/A"), true)
+  assert_eq(svg.has_suffix("</svg>\n"), true)
+}
+
+///|
+test "SVG renderer truncates long CJK team names cleanly without invalid XML control characters" {
+  let cjk = "超级无敌赛博电竞冠军联赛代表队二〇二六赛季特别版"
+  let b = svg_unwrap(
+    @moonleague.generate_single_elimination(
+      [cjk, "Clean\u{0000}\u{0007}Team"],
+      @moonleague.SeriesFormat::bo1(),
+    ),
+  )
+  let svg = b.to_svg(options=@moonleague.SvgOptions::dark())
+  assert_eq(svg.contains("\u{0000}"), false)
+  assert_eq(svg.contains("\u{0007}"), false)
+  assert_eq(svg.contains("\u{2026}"), true)
+  assert_eq(svg.has_prefix("<svg "), true)
+  assert_eq(svg.has_suffix("</svg>\n"), true)
+}

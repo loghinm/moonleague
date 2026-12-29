@@ -329,3 +329,97 @@ test "compute_standings rejects malformed forfeit matches (invalid format, bound
     Err(@moonleague.LeagueError::ScoreExceedsTarget(3, 0, 2)),
   )
 }
+
+///|
+test "compute_standings respects custom tiebreaker chain (GamesWon before GameDiff)" {
+  let teams = match @moonleague.validate_teams(["Alpha", "Beta", "Gamma"]) {
+    Ok(ts) => ts
+    Err(_) => abort("valid 3 teams")
+  }
+  // Alpha beats Gamma 2-1 (GD +1, GW 2), Beta beats Gamma 2-0 (GD +2, GW 2)?
+  // To give Alpha higher GW with lower GD:
+  // Alpha beats Gamma 2-1, loses to Beta 1-2 -> Alpha: 1W-1L, GW 3, GL 3, GD 0
+  // Beta beats Alpha 2-1, loses to Gamma 0-2 -> Beta: 1W-1L, GW 2, GL 3, GD -1
+  // Gamma beats Beta 2-0, loses to Alpha 1-2 -> Gamma: 1W-1L, GW 3, GL 2, GD +1
+  // Compare Alpha vs Gamma with tiebreakers [MatchPoints, GamesWon, GameDiff, NameAsc]:
+  // Wait: Alpha GW=3, Gamma GW=3. Let's use BO5 vs BO3 or 4 teams so Alpha has higher GW but lower GD!
+  // 4 teams: Alpha, Beta, Gamma, Delta
+  let teams4 = match
+    @moonleague.validate_teams(["Alpha", "Beta", "Gamma", "Delta"]) {
+    Ok(ts) => ts
+    Err(_) => abort("valid 4 teams")
+  }
+  // Alpha: beats Gamma 2-1, loses to Delta 1-2 -> 1W-1L (3 pts, GW 3, GL 3, GD 0)
+  // Beta:  beats Delta 2-0, loses to Gamma 0-2 -> 1W-1L (3 pts, GW 2, GL 2, GD 0)
+  // Wait: even better, make Beta beat Delta 2-0 and Gamma beat Delta 2-0, etc.
+  // Actually: Alpha (2-1, 1-2 => GW=3, GD=0) vs Beta (2-0, 0-2 => GW=2, GD=0)
+  // Even stronger: Alpha (1W-1L: beat Gamma 2-1, lost to Delta 1-2 => GW=3, GD=0)
+  // vs Beta (1W-0L? No, same points = 3 pts): Beta beat Delta 2-0, lost to Gamma 0-2 => GW=2, GD=0.
+  let matches = [
+    make_completed_bo3(1, "Alpha", "Gamma", 2, 1),
+    make_completed_bo3(2, "Delta", "Alpha", 2, 1),
+    make_completed_bo3(3, "Beta", "Delta", 2, 0),
+    make_completed_bo3(4, "Gamma", "Beta", 2, 0),
+  ]
+  let gw_first : @moonleague.StandingsConfig = {
+    win_points: 3,
+    loss_points: 0,
+    forfeit_loss_points: 0,
+    tiebreakers: [MatchPoints, GamesWon, GameDiff, NameAsc],
+  }
+  let rows = match @moonleague.compute_standings(teams4, matches, gw_first) {
+    Ok(r) => r
+    Err(err) => abort(err.message())
+  }
+  // All 4 teams are 1W-1L (3 pts).
+  // Alpha: GW=3, GD=0; Gamma: GW=3, GD=+1; Delta: GW=2, GD=-1; Beta: GW=2, GD=0.
+  // With GamesWon before GameDiff: Gamma (GW 3, GD +1), Alpha (GW 3, GD 0), Beta (GW 2, GD 0), Delta (GW 2, GD -1).
+  assert_eq(rows[0].team, "Gamma")
+  assert_eq(rows[1].team, "Alpha")
+  assert_eq(rows[2].team, "Beta")
+  assert_eq(rows[3].team, "Delta")
+  // Silence unused warning
+  assert_eq(teams.length(), 3)
+}
+
+///|
+test "compute_standings resolves pure 4-way symmetric HeadToHead cycle deterministically" {
+  let teams = match @moonleague.validate_teams(["A", "B", "C", "D"]) {
+    Ok(ts) => ts
+    Err(_) => abort("valid 4 teams")
+  }
+  // Double-leg or directed symmetric 4-cycle where every team goes 1W-1L in mutual 2-1 games?
+  // Full 4-team complete graph has 6 matches (total 6 wins), so a symmetric 4-way tie at 1.5 wins isn't possible in 1 leg,
+  // but in a double leg (12 matches) every team can finish 3W-3L with identical 2-1 wins & 1-2 losses!
+  let matches = [
+    make_completed_bo3(1, "A", "B", 2, 1),
+    make_completed_bo3(2, "B", "A", 2, 1),
+    make_completed_bo3(3, "A", "C", 2, 1),
+    make_completed_bo3(4, "C", "A", 2, 1),
+    make_completed_bo3(5, "A", "D", 2, 1),
+    make_completed_bo3(6, "D", "A", 2, 1),
+    make_completed_bo3(7, "B", "C", 2, 1),
+    make_completed_bo3(8, "C", "B", 2, 1),
+    make_completed_bo3(9, "B", "D", 2, 1),
+    make_completed_bo3(10, "D", "B", 2, 1),
+    make_completed_bo3(11, "C", "D", 2, 1),
+    make_completed_bo3(12, "D", "C", 2, 1),
+  ]
+  let rows = match
+    @moonleague.compute_standings(
+      teams,
+      matches,
+      @moonleague.StandingsConfig::default(),
+    ) {
+    Ok(r) => r
+    Err(err) => abort(err.message())
+  }
+  assert_eq(rows.length(), 4)
+  // Every stat is identical; falls through H2H without infinite recursion to NameAsc: A, B, C, D
+  assert_eq(rows[0].team, "A")
+  assert_eq(rows[1].team, "B")
+  assert_eq(rows[2].team, "C")
+  assert_eq(rows[3].team, "D")
+  assert_eq(rows[0].points, 9)
+  assert_eq(rows[0].game_diff, 0)
+}

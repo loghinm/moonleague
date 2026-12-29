@@ -11,7 +11,8 @@
 
 `MoonLeague` 为电竞与体育赛事管理系统提供**确定性、边界安全、零隐式崩溃**的核心算法原语，完整覆盖从小组赛/瑞士轮到淘汰赛总决赛、报表渲染与快照持久化的端到端闭环：
 
-- **纯前端零后端静态交互式演示页**（`v0.5.0` 新增：`web_bridge/` 将 MoonBit 核心引擎编译为静态 ESM JS 桥接包 `demo/engine/moonleague_bridge.js`，内置 5 套示例赛程、实时 Light/Dark SVG 对阵树与手机端可读缩放/滑动适配、快捷比分/弃权录入、自定义建赛与 XSS/非法比分/篡改 JSON 实时边界拦截）
+- **RFC 4180 CSV 与 RFC 5545 iCalendar (`.ics`) 赛程导出**（`v0.6.0` 新增：覆盖全部 5 种赛制与积分榜的 RFC 4180 CSV 导出，内置防电子表格公式注入转义与可配置分隔符/CRLF；零 I/O RFC 5545 `.ics` 日历导出，内置格里高利历校验 `UtcDateTime`、UTF-8 安全 75 字节折行、`default`/`broadcast` 预设与 `TENTATIVE`/`CONFIRMED` 状态区分）
+- **纯前端零后端静态交互式演示页**（`v0.5.0` 新增、`v0.6.0` 增强：`web_bridge/` 将 MoonBit 核心引擎编译为静态 ESM JS 桥接包 `demo/engine/moonleague_bridge.js`，内置 5 套示例赛程、实时 Light/Dark SVG 对阵树与手机端可读缩放/滑动适配、快捷比分/弃权录入、自定义建赛、XSS/非法比分/篡改 JSON 实时边界拦截，以及 Markdown / CSV / iCalendar / JSON / SVG 一键导出）
 - **多阶段「小组赛→淘汰赛」编排引擎**（`v0.4.0` 新增：蛇形分档入组、独立单/双循环小组赛、匈牙利算法最优跨组交叉防同组早遇种子排布、无缝衔接单败或双败季后赛）
 - **零依赖纯 MoonBit SVG 淘汰树可视化渲染器**（`v0.4.0` 新增：支持单败/双败/多阶段淘汰树导出、Light/Dark 双主题、正交连线、BYE/弃权/Reset 状态标识与严格 XML 1.0 防 XSS 转义）
 - **双败淘汰赛制引擎（Double-Elimination）**（`v0.3.0` 新增：任意队数 `N >= 2`、`Bye`/`DoubleBye` 级联推导、胜者组落败跨半区防早遇映射、可配置总决赛 Reset 加赛）
@@ -26,9 +27,9 @@
 ### 核心设计原则
 
 1. **100% 纯核心库**：核心包零第三方依赖、零 I/O 副作用，任意运行环境与前后端均可直接嵌入。
-2. **显式边界错误建模**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 24 种具体错误变体），并附带 `.message()` 人类可读诊断，面对非法输入绝不 panic。
+2. **显式边界错误建模**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 25 种具体错误变体），并附带 `.message()` 人类可读诊断，面对非法输入绝不 panic。
 3. **不可变状态推进**：所有赛果录入、弃权登记、轮次配对、小组晋级与淘汰赛推进均返回新状态，天然支持回放审计与确定性复现。
-4. **端到端评审演示**：`cmd/main` 开箱即可运行「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG」完整闭环。
+4. **端到端评审演示**：`cmd/main` 开箱即可运行「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG → RFC 4180 CSV 防公式注入导出与 RFC 5545 iCalendar 广播赛程导出」完整闭环。
 
 ---
 
@@ -40,7 +41,7 @@
 
 - **5 套精选示例赛程**：8 队小组赛→季后赛（匈牙利算法跨组防同组早遇）、6 队双败淘汰（总决赛就位、一键触发 Reset 加赛）、8 队单败季后赛、6 队瑞士轮（Buchholz 破同分 + 一键晋级 4 强 SVG 季后赛）、5 队奇数循环赛。
 - **实时 SVG 渲染与手机端适配**：直接复用 MoonBit `to_svg()` / `to_playoff_svg()`，支持亮/暗主题切换、一键下载 SVG、缩放工具栏（`−` / 适配 / `100%` / `+`），并在小屏手机下保留可读缩放下限与横向触控滑动，确保宽幅双败对阵树清晰可读。
-- **零 panic 边界守卫现场可测**：支持快捷比分点选、弃权（`FF`）登记、手动输入非法比分（如 BO3 填 `3:0`）触发置顶 `LeagueError` 提示条、自定义创建赛事（内置一键 XSS 注入队名转义测试），以及 Markdown / SVG / 严格 JSON v1 导出与篡改校验回导。
+- **零 panic 边界守卫现场可测**：支持快捷比分点选、弃权（`FF`）登记、手动输入非法比分（如 BO3 填 `3:0`）触发置顶 `LeagueError` 提示条、自定义创建赛事（内置一键 XSS 注入队名转义测试），以及 Markdown / CSV / iCalendar (`.ics`) / SVG / 严格 JSON v1 导出与篡改校验回导。
 
 ```sh
 # 重新编译 MoonBit -> ESM JS 桥接产物（需安装 MoonBit 工具链）
@@ -124,7 +125,8 @@ moon test --target wasm-gc --release
 2. **Stage 2**：瑞士轮前 4 名直接晋级单败淘汰季后赛（半决赛 BO3、总决赛 BO5），输出完整对阵树、冠军/亚军与 JSON 往返校验；
 3. **Stage 3**：5 队奇数循环赛快照与非法比分（如 BO3 录入 `3:0`）显式边界拦截演示；
 4. **Stage 4**：6 队双败淘汰树（常规 BO3 / 总决赛 BO5，启用 Reset 加赛），完整展示 `BYE` 级联、胜者组落败跨半区映射、败者组冠军逆袭触发 Reset 加赛并夺冠、严格 JSON 往返校验与暗色 SVG 生成；
-5. **Stage 5**：8 队多阶段赛事（2 组 × 4 队蛇形分档单循环 → 跨组交叉避同组碰面前 4 单败季后赛），完整输出 Markdown 报表、严格 JSON 往返校验与浅色 SVG 生成。
+5. **Stage 5**：8 队多阶段赛事（2 组 × 4 队蛇形分档单循环 → 跨组交叉避同组碰面前 4 单败季后赛），完整输出 Markdown 报表、严格 JSON 往返校验与浅色 SVG 生成；
+6. **Stage 6**：RFC 4180 CSV（含瑞士轮/小组赛积分榜、多阶段总赛程 CRLF 导出与 `=CMD` 防公式注入校验）及 RFC 5545 iCalendar (`.ics`) 广播赛程导出与非法闰年日期（`2026-02-29`）边界拦截演示。
 
 ---
 
@@ -212,8 +214,9 @@ let bracket = match
 
 | 模块 | 文件 | 状态 | 覆盖的核心不变量与边界条件 |
 | --- | --- | --- | --- |
-| **纯前端静态交互演示页** | `web_bridge/bridge.mbt`, `web_bridge/bridge_test.mbt`, `demo/`, `scripts/build_demo.sh` | **已完成 (`v0.5.0`)** | 纯 MoonBit → ESM JS 桥接包（`supported_targets = "js"`）、5 套交互式示例赛程、复用 MoonBit SVG 渲染（亮/暗主题 + 手机端可读缩放与触控滑动）、中英切换、自定义建赛与 XSS/非法比分/篡改 JSON 实时守卫 |
-| 领域模型与基础校验 | `types.mbt`, `moonleague_test.mbt` | 已完成 | 24 种显式 `LeagueError`（均含 `.message()`）、`SeriesFormat::new` 奇数局制校验、`validate_teams` 去空白与判重 |
+| **CSV 与 iCalendar 导出器** | `csv.mbt`, `csv_test.mbt`, `ical.mbt`, `ical_test.mbt` | **已完成 (`v0.6.0`)** | 全部 5 种赛制与积分榜 RFC 4180 CSV 导出（自定义分隔符/CRLF/防公式注入转义）；零 I/O RFC 5545 `.ics` 日历导出（格里高利历校验 `UtcDateTime`、UTF-8 安全 75 字节 CRLF 折行、文本转义与 `default`/`broadcast` 预设） |
+| **纯前端静态交互演示页** | `web_bridge/bridge.mbt`, `web_bridge/bridge_test.mbt`, `demo/`, `scripts/build_demo.sh` | **已完成 (`v0.6.0`)** | 纯 MoonBit → ESM JS 桥接包（`supported_targets = "js"`）、5 套交互式示例赛程、复用 MoonBit SVG 渲染（亮/暗主题 + 手机端可读缩放与触控滑动）、中英切换、自定义建赛、XSS/非法比分/篡改 JSON 实时守卫与 Markdown / CSV / iCalendar / JSON / SVG 导出 |
+| 领域模型与基础校验 | `types.mbt`, `moonleague_test.mbt` | 已完成 | 25 种显式 `LeagueError`（均含 `.message()`）、`SeriesFormat::new` 奇数局制校验、`validate_teams` 去空白与判重 |
 | `BO(2k-1)` 比分状态机 | `score.mbt`, `score_test.mbt` | 已完成 | 拦截负分、平局、未分胜负、超胜场上限及重复覆写；严格区分 `Completed` 与 `Forfeit` |
 | 单/双循环赛程生成器 | `round_robin.mbt`, `round_robin_test.mbt` | 已完成 | Circle/Berger 确定性轮转；奇数队每半程恰好轮空 1 次；双循环主客场对称翻转 |
 | 可配置积分榜与破同分 | `standings.mbt`, `standings_test.mbt` | 已完成 | 可定制胜/负/弃权罚分与排序链；防死循环递归 `HeadToHead` 小表（支持 3 队及以上连环套与半程未交手跳过） |
@@ -229,8 +232,8 @@ let bracket = match
 
 ## 测试覆盖与 CI 质量门禁
 
-- **黑盒边界测试 + 文档测试 + 随机不变量压测**：
-  - 覆盖 62 项跨全平台核心自动化测试 + 3 项 `web_bridge` JS 桥接测试（JS 目标共 65 项，含 6 段由 `moon test` 直接编译运行的 `README.mbt.md` 文档测试、覆盖 4–10 队偶/奇数共 21 场瑞士轮、`N = 2..16` 共 30 场双败淘汰与 6 组多阶段跨组淘汰拓扑的确定性 PRNG 随机不变量压测，以及 SVG XML/XSS 转义安全测试）。
+- **百级黑盒边界测试 + 文档测试 + 随机不变量压测**：
+  - 覆盖 **113 项**跨全平台核心自动化测试 + **4 项** `web_bridge` JS 桥接测试（JS 目标共 **117 项**，含 7 段由 `moon test` 直接编译运行的 `README.mbt.md` 文档测试、32 项 CSV/iCalendar RFC 合规与安全测试、覆盖 4–10 队偶/奇数共 21 场瑞士轮、`N = 2..16` 共 30 场双败淘汰与 6 组多阶段跨组淘汰拓扑的确定性 PRNG 随机不变量压测，以及 SVG XML/XSS 转义安全测试）。
 - **跨平台持续集成（GitHub Actions）**：
   - `stable_check.yml`（阻塞门禁）：在 `ubuntu-latest` 与 `windows-latest` 上校验 `moon check --deny-warn`、`moon info && moon fmt` 零漂移、全目标 `moon test --target all`（debug + `--release`）与 `moon run cmd/main`。
   - `macos_check.yml`（可选非阻塞）：支持手动触发 `macos-15` / `macos-15-intel` / `macos-latest` 验证。
@@ -242,7 +245,7 @@ let bracket = match
 
 ```text
 moonleague/
-├── moon.mod              # MoonBit 模块清单（loghinm/moonleague v0.5.0）
+├── moon.mod              # MoonBit 模块清单（loghinm/moonleague v0.6.0）
 ├── README.md             # 双语主页（软链至 README.mbt.md，含 mbt check 文档测试）
 ├── README_zh.md          # 简体中文完整文档（本文件）
 ├── CHANGELOG.md          # 版本变更记录
@@ -256,9 +259,11 @@ moonleague/
 ├── double_elim.mbt       # 双败淘汰树（BYE 级联、防早遇映射与总决赛 Reset 加赛）
 ├── group_stage.mbt       # 多阶段小组赛→淘汰赛编排引擎（蛇形分档 + 最优跨组交叉）
 ├── svg.mbt               # 零依赖纯 MoonBit SVG 淘汰树渲染器（Light/Dark + XML 转义）
+├── csv.mbt               # RFC 4180 CSV 导出器（含防电子表格公式注入转义）
+├── ical.mbt              # 零 I/O RFC 5545 iCalendar (.ics) 日历导出器（UTF-8 安全折行）
 ├── render.mbt            # 零依赖 GFM Markdown 报表渲染器
 ├── codec.mbt             # 带 Schema 版本控制的严格 JSON 往返编解码
-├── *_test.mbt            # 黑盒边界测试与瑞士轮/双败/多阶段/SVG 自动化测试
+├── *_test.mbt            # 百级黑盒边界测试与瑞士轮/双败/多阶段/SVG/CSV/iCal 自动化测试
 ├── web_bridge/           # 纯 MoonBit -> ESM JS 桥接包与单元测试
 ├── demo/                 # 零后端静态交互式演示页（HTML/CSS/JS + 编译后的静态引擎）
 ├── scripts/build_demo.sh # 可复现的一键编译同步演示引擎脚本

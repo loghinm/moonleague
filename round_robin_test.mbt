@@ -217,3 +217,88 @@ test "RoundRobinSchedule::record_result and record_forfeit reject unknown IDs, b
     Err(@moonleague.LeagueError::MatchAlreadyDecided(m1.id)),
   )
 }
+
+///|
+test "generate_round_robin scales cleanly to 9 odd and 10 even teams with unique match IDs" {
+  // 9 teams (odd): 9 rounds, 36 matches, every pair once, every team rests once
+  let names9 : Array[String] = []
+  for i = 1; i <= 9; i = i + 1 {
+    names9.push("T\{i}")
+  }
+  let rr9 = match
+    @moonleague.generate_round_robin(
+      names9,
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  assert_eq(rr9.rounds.length(), 9)
+  assert_eq(rr9.total_matches(), 36)
+  let pairs9 : Map[String, Bool] = Map([])
+  let byes9 : Map[String, Int32] = Map([])
+  let ids9 : Map[Int32, Bool] = Map([])
+  for r = 0; r < rr9.rounds.length(); r = r + 1 {
+    let sr = rr9.rounds[r]
+    let rest = sr.bye_team.unwrap()
+    byes9[rest] = (match byes9.get(rest) {
+        Some(c) => c
+        None => 0
+      }) +
+      1
+    for j = 0; j < sr.matches.length(); j = j + 1 {
+      let m = sr.matches[j]
+      assert_eq(ids9.contains(m.id), false)
+      ids9[m.id] = true
+      let key = canonical_pair(m.home, m.away)
+      assert_eq(pairs9.contains(key), false)
+      pairs9[key] = true
+    }
+  }
+  assert_eq(pairs9.length(), 36)
+  assert_eq(byes9.length(), 9)
+
+  // 10 teams (even): 9 rounds, 45 matches, zero byes
+  let names10 : Array[String] = []
+  for i = 1; i <= 10; i = i + 1 {
+    names10.push("E\{i}")
+  }
+  let rr10 = match
+    @moonleague.generate_round_robin(
+      names10,
+      @moonleague.SeriesFormat::bo1(),
+      false,
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  assert_eq(rr10.rounds.length(), 9)
+  assert_eq(rr10.total_matches(), 45)
+  assert_eq(rr10.all_matches().length(), 45)
+  for r = 0; r < rr10.rounds.length(); r = r + 1 {
+    assert_eq(rr10.rounds[r].bye_team, None)
+    assert_eq(rr10.rounds[r].matches.length(), 5)
+  }
+}
+
+///|
+test "RoundRobinSchedule::record_result preserves immutability across sibling matches" {
+  let s0 = match
+    @moonleague.generate_round_robin(
+      ["A", "B", "C", "D"],
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  let all0 = s0.all_matches()
+  let s1 = match s0.record_result(all0[0].id, 2, 0) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  assert_eq(s0.all_matches()[0].is_decided(), false)
+  assert_eq(s1.all_matches()[0].is_decided(), true)
+  assert_eq(s1.all_matches()[1].is_decided(), false)
+}

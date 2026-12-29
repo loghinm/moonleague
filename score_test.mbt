@@ -142,3 +142,88 @@ test "record_match_result and record_forfeit distinguish status and block overwr
     Err(@moonleague.LeagueError::MatchAlreadyDecided(10)),
   )
 }
+
+///|
+test "validate_score enforces full boundary matrix on BO1 and BO9" {
+  let bo1 = @moonleague.SeriesFormat::bo1()
+  assert_eq(
+    @moonleague.validate_score(bo1, 0, 0),
+    Err(@moonleague.LeagueError::DrawNotAllowed(0)),
+  )
+  assert_eq(
+    @moonleague.validate_score(bo1, 1, 1),
+    Err(@moonleague.LeagueError::DrawNotAllowed(1)),
+  )
+  assert_eq(
+    @moonleague.validate_score(bo1, 2, 0),
+    Err(@moonleague.LeagueError::ScoreExceedsTarget(2, 0, 1)),
+  )
+
+  let bo9 = @moonleague.SeriesFormat::{ best_of: 9, }
+  assert_eq(
+    @moonleague.validate_score(bo9, 5, 4),
+    Ok(@moonleague.MatchStatus::Completed(5, 4)),
+  )
+  assert_eq(
+    @moonleague.validate_score(bo9, 4, 3),
+    Err(@moonleague.LeagueError::SeriesNotDecided(4, 3, 5)),
+  )
+  assert_eq(
+    @moonleague.validate_score(bo9, 5, 5),
+    Err(@moonleague.LeagueError::DrawNotAllowed(5)),
+  )
+  assert_eq(
+    @moonleague.validate_score(bo9, 6, 2),
+    Err(@moonleague.LeagueError::ScoreExceedsTarget(6, 2, 5)),
+  )
+}
+
+///|
+test "record_forfeit awards exact wins_needed on BO5 home walkover and rejects invalid format" {
+  let bo5_match : @moonleague.Match = {
+    id: 21,
+    round: 1,
+    leg: 1,
+    home: "T1",
+    away: "GenG",
+    format: @moonleague.SeriesFormat::bo5(),
+    status: @moonleague.MatchStatus::Pending,
+  }
+  let home_ff = match @moonleague.record_forfeit(bo5_match, " T1 ") {
+    Ok(m) => m
+    Err(err) => abort(err.message())
+  }
+  assert_eq(home_ff.status, @moonleague.MatchStatus::Forfeit("T1", 3, 0))
+  assert_eq(home_ff.winner(), Some("T1"))
+  // Original pending match remains immutable
+  assert_eq(bo5_match.is_decided(), false)
+
+  let bad_fmt_match : @moonleague.Match = {
+    ..bo5_match,
+    format: { best_of: 4, },
+  }
+  assert_eq(
+    @moonleague.record_forfeit(bad_fmt_match, "T1"),
+    Err(@moonleague.LeagueError::InvalidBestOf(4)),
+  )
+}
+
+///|
+test "record_match_result away victory reports away team as winner" {
+  let m : @moonleague.Match = {
+    id: 33,
+    round: 2,
+    leg: 1,
+    home: "Alpha",
+    away: "Omega",
+    format: @moonleague.SeriesFormat::bo5(),
+    status: @moonleague.MatchStatus::Pending,
+  }
+  let done = match @moonleague.record_match_result(m, 2, 3) {
+    Ok(next) => next
+    Err(err) => abort(err.message())
+  }
+  assert_eq(done.winner(), Some("Omega"))
+  assert_eq(done.is_decided(), true)
+  assert_eq(done.is_forfeit(), false)
+}
