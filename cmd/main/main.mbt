@@ -57,6 +57,19 @@ fn main {
                                     "\nTop-3 Playoffs (Seed #1 BYE, BO3 / Final BO5):",
                                   )
                                   println(b2.to_markdown())
+                                  let json_str = b2.to_json_string()
+                                  match
+                                    @moonleague.decode_bracket_json(json_str) {
+                                    Ok(restored) =>
+                                      println(
+                                        "\nJSON round-trip verified (v\{@moonleague.codec_schema_version()}, \{json_str.length()} bytes, equal=\{restored == b2})",
+                                      )
+                                    Err(err) =>
+                                      println(
+                                        "JSON round-trip error: " +
+                                        err.message(),
+                                      )
+                                  }
                                 }
                                 Err(err) =>
                                   println("Final error: " + err.message())

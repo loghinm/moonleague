@@ -4,7 +4,7 @@ Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 
 ## Overview
 
-`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering round-robin scheduling, generalized `BO(2k-1)` match validation, league standings with cycle-safe tiebreakers, single-elimination brackets, and Markdown reporting.
+`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering round-robin scheduling, generalized `BO(2k-1)` match validation, league standings with cycle-safe tiebreakers, single-elimination brackets, Markdown reporting, and strict JSON import/export.
 
 - **100% pure core library**: zero external dependencies, zero I/O in `loghinm/moonleague`, portable across `wasm`, `wasm-gc`, `js`, and `native` targets.
 - **Explicit error modeling**: every public API returns `Result[T, LeagueError]` instead of panicking on malformed user inputs.
@@ -28,7 +28,7 @@ moon run cmd/main
 | Standings & Tiebreakers | `standings.mbt`, `standings_test.mbt` | Done | Configurable scoring & tiebreakers, cycle-safe Head-to-Head mini-table (breaks `A > B > C > A` cycles deterministically without infinite recursion), partial-season & forfeit-penalty support |
 | Single-Elimination Bracket | `bracket.mbt`, `bracket_test.mbt` | Done | Non-power-of-2 seed-aware first-round byes (zero bye-vs-bye), automatic advancement, distinct `Bye` / `Completed` / `Forfeit` states, immutable decided nodes, configurable finals format |
 | Markdown Renderer | `render.mbt`, `render_test.mbt` | Done | Zero-dependency GFM Markdown tables for standings, schedules, and brackets with cell escaping (`\|`, `\\`, newlines) |
-| JSON Import / Export | `codec.mbt` *(next)* | Planned | Structured tournament state serialization & schema error reporting |
+| JSON Import / Export | `codec.mbt`, `codec_test.mbt` | Done | Schema-versioned JSON serialization for configs, standings, schedules, and brackets; rejects duplicate keys, malformed scores, round conflicts, unapplied byes, and advancement mismatches |
 
 ## Project Layout
 
@@ -42,6 +42,7 @@ moonleague/
 ├── standings.mbt         # Configurable standings & cycle-safe HeadToHead tiebreakers
 ├── bracket.mbt           # Single-elimination bracket with seed-aware byes & advancement
 ├── render.mbt            # Zero-dependency GFM Markdown renderers
+├── codec.mbt             # Schema-versioned strict JSON import/export codecs
 ├── *_test.mbt            # Blackbox boundary & invariant unit tests
 └── cmd/main/main.mbt     # Runnable CLI demo
 ```
