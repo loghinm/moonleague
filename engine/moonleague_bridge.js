@@ -53,6 +53,12 @@ function _M0TP27loghinm10moonleague10SvgPalette(param0, param1, param2, param3, 
   this.score_winner_bg = param12;
   this.score_winner_text = param13;
 }
+function _M0TP27loghinm10moonleague10CsvOptions(param0, param1, param2, param3) {
+  this.delimiter = param0;
+  this.include_header = param1;
+  this.crlf = param2;
+  this.sanitize_formulas = param3;
+}
 function _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
   this._0 = param0;
 }
@@ -158,15 +164,27 @@ var _M0DTP27loghinm10moonleague11LeagueError22PlayoffsAlreadyStarted__ = new _M0
 function _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted() {}
 _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted.prototype.$tag = 21;
 var _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted__ = new _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted();
+function _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(param0) {
+  this._0 = param0;
+}
+_M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig.prototype.$tag = 22;
 function _M0DTP27loghinm10moonleague11LeagueError11InvalidJson(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError11InvalidJson.prototype.$tag = 22;
+_M0DTP27loghinm10moonleague11LeagueError11InvalidJson.prototype.$tag = 23;
 function _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema(param0, param1) {
   this._0 = param0;
   this._1 = param1;
 }
-_M0DTP27loghinm10moonleague11LeagueError13InvalidSchema.prototype.$tag = 23;
+_M0DTP27loghinm10moonleague11LeagueError13InvalidSchema.prototype.$tag = 24;
+function _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
+  this._0 = param0;
+}
+_M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err.prototype.$tag = 0;
+function _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE2Ok(param0) {
+  this._0 = param0;
+}
+_M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE2Ok.prototype.$tag = 1;
 function _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
   this._0 = param0;
 }
@@ -980,6 +998,40 @@ function _M0TP27loghinm10moonleague18RoundRobinSchedule(param0, param1, param2, 
   this.double_leg = param2;
   this.rounds = param3;
 }
+function _M0TP27loghinm10moonleague11UtcDateTime(param0, param1, param2, param3, param4, param5) {
+  this.year = param0;
+  this.month = param1;
+  this.day = param2;
+  this.hour = param3;
+  this.minute = param4;
+  this.second = param5;
+}
+function _M0TP27loghinm10moonleague11IcalOptions(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10) {
+  this.calendar_name = param0;
+  this.prod_id = param1;
+  this.uid_domain = param2;
+  this.start_time = param3;
+  this.dtstamp = param4;
+  this.match_duration_minutes = param5;
+  this.match_interval_minutes = param6;
+  this.round_interval_minutes = param7;
+  this.location = param8;
+  this.include_completed = param9;
+  this.include_tbd = param10;
+}
+function _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
+  this._0 = param0;
+}
+_M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err.prototype.$tag = 0;
+function _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(param0) {
+  this._0 = param0;
+}
+_M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok.prototype.$tag = 1;
+function _M0TPB9ArrayViewGUiiEE(param0, param1, param2) {
+  this.buf = param0;
+  this.start = param1;
+  this.end = param2;
+}
 function _M0TP27loghinm10moonleague16GroupStageConfig(param0, param1, param2, param3, param4, param5, param6, param7) {
   this.group_count = param0;
   this.advance_per_group = param1;
@@ -1192,14 +1244,6 @@ function _M0DTPB6ResultGiRP27loghinm10moonleague11LeagueErrorE2Ok(param0) {
   this._0 = param0;
 }
 _M0DTPB6ResultGiRP27loghinm10moonleague11LeagueErrorE2Ok.prototype.$tag = 1;
-function _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
-  this._0 = param0;
-}
-_M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err.prototype.$tag = 0;
-function _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(param0) {
-  this._0 = param0;
-}
-_M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok.prototype.$tag = 1;
 function _M0DTPB6ResultGOsRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
   this._0 = param0;
 }
@@ -1237,11 +1281,6 @@ function _M0DTPB6ResultGRP27loghinm10moonleague13BracketStatusRP27loghinm10moonl
   this._0 = param0;
 }
 _M0DTPB6ResultGRP27loghinm10moonleague13BracketStatusRP27loghinm10moonleague11LeagueErrorE2Ok.prototype.$tag = 1;
-function _M0TPB9ArrayViewGUiiEE(param0, param1, param2) {
-  this.buf = param0;
-  this.start = param1;
-  this.end = param2;
-}
 function _M0DTPB6ResultGRP27loghinm10moonleague11SwissConfigRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
   this._0 = param0;
 }
@@ -1369,73 +1408,89 @@ var _M0FPC14json4null = _M0DTPC14json4Json4Null__;
 var _M0FPC14json17int__pow10__table = [1n, 10n, 100n, 1000n, 10000n, 100000n, 1000000n, 10000000n, 100000000n, 1000000000n, 10000000000n, 100000000000n, 1000000000000n, 10000000000000n, 100000000000000n, 1000000000000000n];
 var _M0FPC14json12pow10__table = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 100000000000, 1e+12, 1e+13, 1e+14, 1e+15, 1e+16, 1e+17, 1e+18, 1e+19, 1e+20, 1e+21, 1e+22, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 var _M0FPC14json12checked__mulN6constrS2946 = 0n;
-var _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587 = new _M0TP27loghinm10moonleague12SeriesFormat(3);
-var _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3588 = new _M0TP27loghinm10moonleague12SeriesFormat(5);
-var _M0FP27loghinm10moonleague12palette__forN6recordS4237 = new _M0TP27loghinm10moonleague10SvgPalette("#f8fafc", "#ffffff", "#cbd5e1", "#94a3b8", "#e2e8f0", "#eff6ff", "#0f172a", "#64748b", "#2563eb", "#cbd5e1", "#2563eb", "#f1f5f9", "#2563eb", "#ffffff");
-var _M0FP27loghinm10moonleague12palette__forN6recordS4238 = new _M0TP27loghinm10moonleague10SvgPalette("#0f172a", "#1e293b", "#334155", "#475569", "#334155", "#1e3a5f", "#f8fafc", "#94a3b8", "#38bdf8", "#475569", "#38bdf8", "#0f172a", "#0284c7", "#f8fafc");
-var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4397 = { _0: "TBD", _1: true };
-var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4398 = { _0: "BYE", _1: true };
-var _M0FP27loghinm10moonleague12expect__boolN6constrS6000 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(true);
-var _M0FP27loghinm10moonleague12expect__boolN6constrS6001 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(false);
-var _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS8234 = "BYE";
+var _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590 = new _M0TP27loghinm10moonleague12SeriesFormat(3);
+var _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591 = new _M0TP27loghinm10moonleague12SeriesFormat(5);
+var _M0FP27loghinm10moonleague12palette__forN6recordS4240 = new _M0TP27loghinm10moonleague10SvgPalette("#f8fafc", "#ffffff", "#cbd5e1", "#94a3b8", "#e2e8f0", "#eff6ff", "#0f172a", "#64748b", "#2563eb", "#cbd5e1", "#2563eb", "#f1f5f9", "#2563eb", "#ffffff");
+var _M0FP27loghinm10moonleague12palette__forN6recordS4241 = new _M0TP27loghinm10moonleague10SvgPalette("#0f172a", "#1e293b", "#334155", "#475569", "#334155", "#1e3a5f", "#f8fafc", "#94a3b8", "#38bdf8", "#475569", "#38bdf8", "#0f172a", "#0284c7", "#f8fafc");
+var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4400 = { _0: "TBD", _1: true };
+var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4401 = { _0: "BYE", _1: true };
+var _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443 = new _M0TP27loghinm10moonleague10CsvOptions(44, true, false, true);
+var _M0FP27loghinm10moonleague12expect__boolN6constrS6859 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(true);
+var _M0FP27loghinm10moonleague12expect__boolN6constrS6860 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(false);
+var _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS9100 = "BYE";
 var _M0FPB4seed = _M0FPB12random__seed();
 var _M0MPC16string6String4trimN6recordS1551 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5320 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("Computed timestamp delta exceeds supported 1970..=9999 UTC range");
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5321 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5320);
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5322 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("Computed timestamp precedes 1970-01-01T00:00:00Z");
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5323 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5322);
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5363 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("prod_id must be a non-empty single-line string");
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5364 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5363);
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5365 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("uid_domain must be a non-empty single-line domain");
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5366 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5365);
+var _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6502 = { _0: "pending", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6503 = { _0: "waiting", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague26csv__match__status__fieldsN5tupleS6487 = { _0: "pending", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6522 = { _0: "pending", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6523 = { _0: "waiting", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6524 = { _0: "double_bye", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6525 = { _0: "not_needed", _1: "", _2: "", _3: "" };
 var _M0FPC28internal7strconv17parse__scientificN8exp__numS2511 = 0n;
-var _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS8304 = 2;
-var _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3647 = { _0: 0, _1: 0 };
-var _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5422 = 4000000000000000000n;
-var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5275 = new _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig("total advancing teams (group_count * advance_per_group) must be at least 2");
-var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5276 = new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5275);
-var _M0FP27loghinm10moonleague20group__display__nameN7lettersS5298 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-var _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS8406 = 2;
-var _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS8371 = 2;
-var _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS8271 = 2;
-var _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS8287 = 2;
-var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS8479 = { _0: 2, _1: 0 };
-var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS8480 = { _0: 2, _1: 1 };
-var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS8481 = { _0: 1, _1: 2 };
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7282 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(0);
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7283 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(1);
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7284 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(2);
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7285 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(3);
-var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS7417 = { _0: 2, _1: 1, _2: 1 };
-var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS7418 = { _0: 3, _1: 2, _2: 1 };
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6941 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6942 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6943 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6944 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6945 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6946 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6947 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(6);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6948 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(7);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6949 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(8);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6044 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6045 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6046 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6047 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6048 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6049 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS7966 = new _M0TPC16string10StringView("", 0, 0);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7967 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "playoff_seeds must be empty when playoffs is null");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7968 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7967);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7969 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs", "Playoffs cannot be active while group stage has pending matches");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7970 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7969);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7971 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "Playoff seeds do not match deterministic cross-group qualification from group standings");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7972 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7971);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7973 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7974 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7973);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7975 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7976 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7975);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7977 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7978 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7977);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7979 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7980 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7979);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7981 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7982 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7981);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7983 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7984 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7983);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7985 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.allow_reset", "Playoff bracket allow_reset does not match config.playoff_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7986 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7985);
+var _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS9170 = 2;
+var _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3650 = { _0: 0, _1: 0 };
+var _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5896 = 4000000000000000000n;
+var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5749 = new _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig("total advancing teams (group_count * advance_per_group) must be at least 2");
+var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5750 = new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5749);
+var _M0FP27loghinm10moonleague20group__display__nameN7lettersS5772 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS9276 = 2;
+var _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS9241 = 2;
+var _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS9137 = 2;
+var _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS9153 = 2;
+var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9349 = { _0: 2, _1: 0 };
+var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9350 = { _0: 2, _1: 1 };
+var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9351 = { _0: 1, _1: 2 };
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8141 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(0);
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8142 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(1);
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8143 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(2);
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8144 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(3);
+var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8276 = { _0: 2, _1: 1, _2: 1 };
+var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8277 = { _0: 3, _1: 2, _2: 1 };
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7800 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7801 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7802 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7803 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7804 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7805 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7806 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(6);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7807 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(7);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7808 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(8);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6903 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6904 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6905 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6906 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6907 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6908 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS8825 = new _M0TPC16string10StringView("", 0, 0);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8826 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "playoff_seeds must be empty when playoffs is null");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8827 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8826);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8828 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs", "Playoffs cannot be active while group stage has pending matches");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8829 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8828);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8830 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "Playoff seeds do not match deterministic cross-group qualification from group standings");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8831 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8830);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8832 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8833 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8832);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8834 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8835 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8834);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8836 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8837 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8836);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8838 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8839 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8838);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8840 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8841 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8840);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8842 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8843 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8842);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8844 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.allow_reset", "Playoff bracket allow_reset does not match config.playoff_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8845 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8844);
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
 }
@@ -10492,31 +10547,31 @@ function _M0IPC13int3IntPC14json8FromJson10from__json(json, path) {
   }
   return _M0FPC14json13decode__errorGiE(path, "Int::from_json: expected number");
 }
-function _M0IP27loghinm10moonleague11BracketSidePB2Eq5equal(_x_3287, _x_3288) {
-  switch (_x_3287) {
+function _M0IP27loghinm10moonleague11BracketSidePB2Eq5equal(_x_3749, _x_3750) {
+  switch (_x_3749) {
     case 0: {
-      if (_x_3288 === 0) {
+      if (_x_3750 === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      if (_x_3288 === 1) {
+      if (_x_3750 === 1) {
         return true;
       } else {
         return false;
       }
     }
     case 2: {
-      if (_x_3288 === 2) {
+      if (_x_3750 === 2) {
         return true;
       } else {
         return false;
       }
     }
     default: {
-      if (_x_3288 === 3) {
+      if (_x_3750 === 3) {
         return true;
       } else {
         return false;
@@ -10524,171 +10579,171 @@ function _M0IP27loghinm10moonleague11BracketSidePB2Eq5equal(_x_3287, _x_3288) {
     }
   }
 }
-function _M0IP27loghinm10moonleague11BracketSlotPB2Eq5equal(_x_3259, _x_3260) {
-  switch (_x_3259.$tag) {
+function _M0IP27loghinm10moonleague11BracketSlotPB2Eq5equal(_x_3715, _x_3716) {
+  switch (_x_3715.$tag) {
     case 0: {
-      if (_x_3260.$tag === 0) {
+      if (_x_3716.$tag === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      if (_x_3260.$tag === 1) {
+      if (_x_3716.$tag === 1) {
         return true;
       } else {
         return false;
       }
     }
     default: {
-      const _Team = _x_3259;
-      const _$42$x0_3261 = _Team._0;
-      if (_x_3260.$tag === 2) {
-        const _Team$2 = _x_3260;
-        const _$42$y0_3262 = _Team$2._0;
-        return _$42$x0_3261 === _$42$y0_3262;
+      const _Team = _x_3715;
+      const _$42$x0_3717 = _Team._0;
+      if (_x_3716.$tag === 2) {
+        const _Team$2 = _x_3716;
+        const _$42$y0_3718 = _Team$2._0;
+        return _$42$x0_3717 === _$42$y0_3718;
       } else {
         return false;
       }
     }
   }
 }
-function _M0IP27loghinm10moonleague18RoundRobinSchedulePB2Eq5equal(_x_3251, _x_3252) {
+function _M0IP27loghinm10moonleague18RoundRobinSchedulePB2Eq5equal(_x_3707, _x_3708) {
   let _tmp;
   let _tmp$2;
-  if (_M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague4TeamE(_x_3251.teams, _x_3252.teams)) {
-    const _p = _x_3251.format;
-    const _p$2 = _x_3252.format;
+  if (_M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague4TeamE(_x_3707.teams, _x_3708.teams)) {
+    const _p = _x_3707.format;
+    const _p$2 = _x_3708.format;
     _tmp$2 = _p.best_of === _p$2.best_of;
   } else {
     _tmp$2 = false;
   }
   if (_tmp$2) {
-    _tmp = _x_3251.double_leg === _x_3252.double_leg;
+    _tmp = _x_3707.double_leg === _x_3708.double_leg;
   } else {
     _tmp = false;
   }
   if (_tmp) {
-    return _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague13ScheduleRoundE(_x_3251.rounds, _x_3252.rounds);
+    return _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague13ScheduleRoundE(_x_3707.rounds, _x_3708.rounds);
   } else {
     return false;
   }
 }
-function _M0IP27loghinm10moonleague13ScheduleRoundPB2Eq5equal(_x_3179, _x_3180) {
-  return _x_3179.round === _x_3180.round && _x_3179.leg === _x_3180.leg && _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague5MatchE(_x_3179.matches, _x_3180.matches) && _M0IPC16option6OptionPB2Eq5equalGsE(_x_3179.bye_team, _x_3180.bye_team);
+function _M0IP27loghinm10moonleague13ScheduleRoundPB2Eq5equal(_x_3635, _x_3636) {
+  return _x_3635.round === _x_3636.round && _x_3635.leg === _x_3636.leg && _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague5MatchE(_x_3635.matches, _x_3636.matches) && _M0IPC16option6OptionPB2Eq5equalGsE(_x_3635.bye_team, _x_3636.bye_team);
 }
-function _M0IP27loghinm10moonleague5MatchPB2Eq5equal(_x_2981, _x_2982) {
+function _M0IP27loghinm10moonleague5MatchPB2Eq5equal(_x_3425, _x_3426) {
   let _tmp;
-  if (_x_2981.id === _x_2982.id && _x_2981.round === _x_2982.round && _x_2981.leg === _x_2982.leg && _x_2981.home === _x_2982.home && _x_2981.away === _x_2982.away) {
-    const _p = _x_2981.format;
-    const _p$2 = _x_2982.format;
+  if (_x_3425.id === _x_3426.id && _x_3425.round === _x_3426.round && _x_3425.leg === _x_3426.leg && _x_3425.home === _x_3426.home && _x_3425.away === _x_3426.away) {
+    const _p = _x_3425.format;
+    const _p$2 = _x_3426.format;
     _tmp = _p.best_of === _p$2.best_of;
   } else {
     _tmp = false;
   }
   if (_tmp) {
-    return _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_2981.status, _x_2982.status);
+    return _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_3425.status, _x_3426.status);
   } else {
     return false;
   }
 }
-function _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_2913, _x_2914) {
-  switch (_x_2913.$tag) {
+function _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_3351, _x_3352) {
+  switch (_x_3351.$tag) {
     case 0: {
-      if (_x_2914.$tag === 0) {
+      if (_x_3352.$tag === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      const _Completed = _x_2913;
-      const _$42$x0_2915 = _Completed._0;
-      const _$42$x1_2916 = _Completed._1;
-      if (_x_2914.$tag === 1) {
-        const _Completed$2 = _x_2914;
-        const _$42$y0_2917 = _Completed$2._0;
-        const _$42$y1_2918 = _Completed$2._1;
-        return _$42$x0_2915 === _$42$y0_2917 && _$42$x1_2916 === _$42$y1_2918;
+      const _Completed = _x_3351;
+      const _$42$x0_3353 = _Completed._0;
+      const _$42$x1_3354 = _Completed._1;
+      if (_x_3352.$tag === 1) {
+        const _Completed$2 = _x_3352;
+        const _$42$y0_3355 = _Completed$2._0;
+        const _$42$y1_3356 = _Completed$2._1;
+        return _$42$x0_3353 === _$42$y0_3355 && _$42$x1_3354 === _$42$y1_3356;
       } else {
         return false;
       }
     }
     default: {
-      const _Forfeit = _x_2913;
-      const _$42$x0_2919 = _Forfeit._0;
-      const _$42$x1_2920 = _Forfeit._1;
-      const _$42$x2_2921 = _Forfeit._2;
-      if (_x_2914.$tag === 2) {
-        const _Forfeit$2 = _x_2914;
-        const _$42$y0_2922 = _Forfeit$2._0;
-        const _$42$y1_2923 = _Forfeit$2._1;
-        const _$42$y2_2924 = _Forfeit$2._2;
-        return _$42$x0_2919 === _$42$y0_2922 && (_$42$x1_2920 === _$42$y1_2923 && _$42$x2_2921 === _$42$y2_2924);
+      const _Forfeit = _x_3351;
+      const _$42$x0_3357 = _Forfeit._0;
+      const _$42$x1_3358 = _Forfeit._1;
+      const _$42$x2_3359 = _Forfeit._2;
+      if (_x_3352.$tag === 2) {
+        const _Forfeit$2 = _x_3352;
+        const _$42$y0_3360 = _Forfeit$2._0;
+        const _$42$y1_3361 = _Forfeit$2._1;
+        const _$42$y2_3362 = _Forfeit$2._2;
+        return _$42$x0_3357 === _$42$y0_3360 && (_$42$x1_3358 === _$42$y1_3361 && _$42$x2_3359 === _$42$y2_3362);
       } else {
         return false;
       }
     }
   }
 }
-function _M0IP27loghinm10moonleague16DoubleElimStatusPB2Eq5equal(_x_2861, _x_2862) {
-  switch (_x_2861.$tag) {
+function _M0IP27loghinm10moonleague16DoubleElimStatusPB2Eq5equal(_x_3299, _x_3300) {
+  switch (_x_3299.$tag) {
     case 0: {
-      if (_x_2862.$tag === 0) {
+      if (_x_3300.$tag === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      const _Bye = _x_2861;
-      const _$42$x0_2863 = _Bye._0;
-      if (_x_2862.$tag === 1) {
-        const _Bye$2 = _x_2862;
-        const _$42$y0_2864 = _Bye$2._0;
-        return _$42$x0_2863 === _$42$y0_2864;
+      const _Bye = _x_3299;
+      const _$42$x0_3301 = _Bye._0;
+      if (_x_3300.$tag === 1) {
+        const _Bye$2 = _x_3300;
+        const _$42$y0_3302 = _Bye$2._0;
+        return _$42$x0_3301 === _$42$y0_3302;
       } else {
         return false;
       }
     }
     case 2: {
-      if (_x_2862.$tag === 2) {
+      if (_x_3300.$tag === 2) {
         return true;
       } else {
         return false;
       }
     }
     case 3: {
-      if (_x_2862.$tag === 3) {
+      if (_x_3300.$tag === 3) {
         return true;
       } else {
         return false;
       }
     }
     case 4: {
-      const _Completed = _x_2861;
-      const _$42$x0_2865 = _Completed._0;
-      const _$42$x1_2866 = _Completed._1;
-      if (_x_2862.$tag === 4) {
-        const _Completed$2 = _x_2862;
-        const _$42$y0_2867 = _Completed$2._0;
-        const _$42$y1_2868 = _Completed$2._1;
-        return _$42$x0_2865 === _$42$y0_2867 && _$42$x1_2866 === _$42$y1_2868;
+      const _Completed = _x_3299;
+      const _$42$x0_3303 = _Completed._0;
+      const _$42$x1_3304 = _Completed._1;
+      if (_x_3300.$tag === 4) {
+        const _Completed$2 = _x_3300;
+        const _$42$y0_3305 = _Completed$2._0;
+        const _$42$y1_3306 = _Completed$2._1;
+        return _$42$x0_3303 === _$42$y0_3305 && _$42$x1_3304 === _$42$y1_3306;
       } else {
         return false;
       }
     }
     default: {
-      const _Forfeit = _x_2861;
-      const _$42$x0_2869 = _Forfeit._0;
-      const _$42$x1_2870 = _Forfeit._1;
-      const _$42$x2_2871 = _Forfeit._2;
-      if (_x_2862.$tag === 5) {
-        const _Forfeit$2 = _x_2862;
-        const _$42$y0_2872 = _Forfeit$2._0;
-        const _$42$y1_2873 = _Forfeit$2._1;
-        const _$42$y2_2874 = _Forfeit$2._2;
-        return _$42$x0_2869 === _$42$y0_2872 && (_$42$x1_2870 === _$42$y1_2873 && _$42$x2_2871 === _$42$y2_2874);
+      const _Forfeit = _x_3299;
+      const _$42$x0_3307 = _Forfeit._0;
+      const _$42$x1_3308 = _Forfeit._1;
+      const _$42$x2_3309 = _Forfeit._2;
+      if (_x_3300.$tag === 5) {
+        const _Forfeit$2 = _x_3300;
+        const _$42$y0_3310 = _Forfeit$2._0;
+        const _$42$y1_3311 = _Forfeit$2._1;
+        const _$42$y2_3312 = _Forfeit$2._2;
+        return _$42$x0_3307 === _$42$y0_3310 && (_$42$x1_3308 === _$42$y1_3311 && _$42$x2_3309 === _$42$y2_3312);
       } else {
         return false;
       }
@@ -10947,26 +11002,35 @@ function _M0MP27loghinm10moonleague11LeagueError7message(self) {
       return "Playoffs have not started yet; call advance_to_playoffs() first";
     }
     case 22: {
-      const _InvalidJson = self;
-      const _detail$2 = _InvalidJson._0;
+      const _InvalidCalendarConfig = self;
+      const _detail$2 = _InvalidCalendarConfig._0;
       const _string_builder$20 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$39 = "Invalid JSON: ";
+      const _p$39 = "Invalid iCalendar configuration: ";
       _string_builder$20.val = `${_string_builder$20.val}${_p$39}`;
       _M0MPB13StringBuilder13write__objectGsE(_string_builder$20, _detail$2);
       return _string_builder$20.val;
     }
+    case 23: {
+      const _InvalidJson = self;
+      const _detail$3 = _InvalidJson._0;
+      const _string_builder$21 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$40 = "Invalid JSON: ";
+      _string_builder$21.val = `${_string_builder$21.val}${_p$40}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$21, _detail$3);
+      return _string_builder$21.val;
+    }
     default: {
       const _InvalidSchema = self;
       const _path = _InvalidSchema._0;
-      const _detail$3 = _InvalidSchema._1;
-      const _string_builder$21 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$40 = "Invalid schema at ";
-      _string_builder$21.val = `${_string_builder$21.val}${_p$40}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$21, _path);
-      const _p$41 = ": ";
-      _string_builder$21.val = `${_string_builder$21.val}${_p$41}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$21, _detail$3);
-      return _string_builder$21.val;
+      const _detail$4 = _InvalidSchema._1;
+      const _string_builder$22 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$41 = "Invalid schema at ";
+      _string_builder$22.val = `${_string_builder$22.val}${_p$41}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$22, _path);
+      const _p$42 = ": ";
+      _string_builder$22.val = `${_string_builder$22.val}${_p$42}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$22, _detail$4);
+      return _string_builder$22.val;
     }
   }
 }
@@ -11223,7 +11287,7 @@ function _M0FP27loghinm10moonleague19apply__swiss__match(stats, m, config) {
 function _M0FP27loghinm10moonleague26compute__buchholz__metrics(opponents, stats) {
   const count = opponents.len;
   if (count === 0) {
-    return _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3647;
+    return _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3650;
   }
   let sum = 0;
   let min_pts = 0;
@@ -13512,9 +13576,9 @@ function _M0MP27loghinm10moonleague10SvgOptions4dark(title) {
 }
 function _M0FP27loghinm10moonleague12palette__for(theme) {
   if (theme === 0) {
-    return _M0FP27loghinm10moonleague12palette__forN6recordS4237;
+    return _M0FP27loghinm10moonleague12palette__forN6recordS4240;
   } else {
-    return _M0FP27loghinm10moonleague12palette__forN6recordS4238;
+    return _M0FP27loghinm10moonleague12palette__forN6recordS4241;
   }
 }
 function _M0FP27loghinm10moonleague23normalize__svg__options(opts) {
@@ -14283,10 +14347,10 @@ function _M0FP27loghinm10moonleague15de__slot__label(slot) {
       return { _0: _name, _1: false };
     }
     case 0: {
-      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4397;
+      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4400;
     }
     default: {
-      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4398;
+      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4401;
     }
   }
 }
@@ -17609,6 +17673,1766 @@ function _M0MP27loghinm10moonleague15SwissTournament12to__markdown(self) {
 function _M0MP27loghinm10moonleague20GroupStageTournament12to__markdown(self) {
   return _M0FP27loghinm10moonleague30render__group__stage__markdown(self);
 }
+function _M0FP27loghinm10moonleague14is__leap__year(year) {
+  return (year % 4 | 0) === 0 && (year % 100 | 0) !== 0 || (year % 400 | 0) === 0;
+}
+function _M0FP27loghinm10moonleague15days__in__month(year, month) {
+  switch (month) {
+    case 1: {
+      return 31;
+    }
+    case 3: {
+      return 31;
+    }
+    case 5: {
+      return 31;
+    }
+    case 7: {
+      return 31;
+    }
+    case 8: {
+      return 31;
+    }
+    case 10: {
+      return 31;
+    }
+    case 12: {
+      return 31;
+    }
+    case 4: {
+      return 30;
+    }
+    case 6: {
+      return 30;
+    }
+    case 9: {
+      return 30;
+    }
+    case 11: {
+      return 30;
+    }
+    case 2: {
+      return _M0FP27loghinm10moonleague14is__leap__year(year) ? 29 : 28;
+    }
+    default: {
+      return 0;
+    }
+  }
+}
+function _M0FP27loghinm10moonleague23validate__utc__datetime(dt, label) {
+  if (dt.year < 1970 || dt.year > 9999) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, label);
+    const _p = " year must be between 1970 and 9999, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.year);
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  if (dt.month < 1 || dt.month > 12) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, label);
+    const _p = " month must be between 1 and 12, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.month);
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  const dim = _M0FP27loghinm10moonleague15days__in__month(dt.year, dt.month);
+  if (dt.day < 1 || dt.day > dim) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, label);
+    const _p = " day must be between 1 and ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dim);
+    const _p$2 = " for ";
+    _string_builder.val = `${_string_builder.val}${_p$2}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.year);
+    const _p$3 = "-";
+    _string_builder.val = `${_string_builder.val}${_p$3}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.month);
+    const _p$4 = ", got ";
+    _string_builder.val = `${_string_builder.val}${_p$4}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.day);
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  if (dt.hour < 0 || dt.hour > 23) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, label);
+    const _p = " hour must be between 0 and 23, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.hour);
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  if (dt.minute < 0 || dt.minute > 59) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, label);
+    const _p = " minute must be between 0 and 59, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.minute);
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  if (dt.second < 0 || dt.second > 59) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, label);
+    const _p = " second must be between 0 and 59, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dt.second);
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE2Ok(undefined);
+}
+function _M0MP27loghinm10moonleague11UtcDateTime3new(year, month, day, hour, minute, second) {
+  const dt = new _M0TP27loghinm10moonleague11UtcDateTime(year, month, day, hour, minute, second);
+  const _bind = _M0FP27loghinm10moonleague23validate__utc__datetime(dt, "datetime");
+  if (_bind.$tag === 1) {
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE2Ok(dt);
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+}
+function _M0FP27loghinm10moonleague17days__from__civil(year, month, day) {
+  const y = BigInt.asIntN(64, month) <= BigInt.asIntN(64, 2n) ? BigInt.asUintN(64, year - 1n) : year;
+  const _tmp = BigInt.asIntN(64, y) >= BigInt.asIntN(64, 0n) ? y : BigInt.asUintN(64, y - 399n);
+  if (400n === 0n) {
+    $panic();
+  }
+  const era = BigInt.asUintN(64, BigInt.asIntN(64, _tmp) / BigInt.asIntN(64, 400n));
+  const yoe = BigInt.asUintN(64, y - BigInt.asUintN(64, era * 400n));
+  const m_adj = BigInt.asIntN(64, month) > BigInt.asIntN(64, 2n) ? BigInt.asUintN(64, month - 3n) : BigInt.asUintN(64, month + 9n);
+  const _tmp$2 = BigInt.asUintN(64, BigInt.asUintN(64, 153n * m_adj) + 2n);
+  if (5n === 0n) {
+    $panic();
+  }
+  const doy = BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asIntN(64, _tmp$2) / BigInt.asIntN(64, 5n)) + day) - 1n);
+  const _tmp$3 = BigInt.asUintN(64, yoe * 365n);
+  if (4n === 0n) {
+    $panic();
+  }
+  const _tmp$4 = BigInt.asUintN(64, _tmp$3 + BigInt.asUintN(64, BigInt.asIntN(64, yoe) / BigInt.asIntN(64, 4n)));
+  if (100n === 0n) {
+    $panic();
+  }
+  const doe = BigInt.asUintN(64, BigInt.asUintN(64, _tmp$4 - BigInt.asUintN(64, BigInt.asIntN(64, yoe) / BigInt.asIntN(64, 100n))) + doy);
+  return BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, era * 146097n) + doe) - 719468n);
+}
+function _M0FP27loghinm10moonleague17civil__from__days(z_in) {
+  const z = BigInt.asUintN(64, z_in + 719468n);
+  const _tmp = BigInt.asIntN(64, z) >= BigInt.asIntN(64, 0n) ? z : BigInt.asUintN(64, z - 146096n);
+  if (146097n === 0n) {
+    $panic();
+  }
+  const era = BigInt.asUintN(64, BigInt.asIntN(64, _tmp) / BigInt.asIntN(64, 146097n));
+  const doe = BigInt.asUintN(64, z - BigInt.asUintN(64, era * 146097n));
+  if (1460n === 0n) {
+    $panic();
+  }
+  const _tmp$2 = BigInt.asUintN(64, doe - BigInt.asUintN(64, BigInt.asIntN(64, doe) / BigInt.asIntN(64, 1460n)));
+  if (36524n === 0n) {
+    $panic();
+  }
+  const _tmp$3 = BigInt.asUintN(64, _tmp$2 + BigInt.asUintN(64, BigInt.asIntN(64, doe) / BigInt.asIntN(64, 36524n)));
+  if (146096n === 0n) {
+    $panic();
+  }
+  const _tmp$4 = BigInt.asUintN(64, _tmp$3 - BigInt.asUintN(64, BigInt.asIntN(64, doe) / BigInt.asIntN(64, 146096n)));
+  if (365n === 0n) {
+    $panic();
+  }
+  const yoe = BigInt.asUintN(64, BigInt.asIntN(64, _tmp$4) / BigInt.asIntN(64, 365n));
+  const y = BigInt.asUintN(64, yoe + BigInt.asUintN(64, era * 400n));
+  const _tmp$5 = BigInt.asUintN(64, 365n * yoe);
+  if (4n === 0n) {
+    $panic();
+  }
+  const _tmp$6 = BigInt.asUintN(64, _tmp$5 + BigInt.asUintN(64, BigInt.asIntN(64, yoe) / BigInt.asIntN(64, 4n)));
+  if (100n === 0n) {
+    $panic();
+  }
+  const doy = BigInt.asUintN(64, doe - BigInt.asUintN(64, _tmp$6 - BigInt.asUintN(64, BigInt.asIntN(64, yoe) / BigInt.asIntN(64, 100n))));
+  const _tmp$7 = BigInt.asUintN(64, BigInt.asUintN(64, 5n * doy) + 2n);
+  if (153n === 0n) {
+    $panic();
+  }
+  const mp = BigInt.asUintN(64, BigInt.asIntN(64, _tmp$7) / BigInt.asIntN(64, 153n));
+  const _tmp$8 = BigInt.asUintN(64, BigInt.asUintN(64, 153n * mp) + 2n);
+  if (5n === 0n) {
+    $panic();
+  }
+  const d = BigInt.asUintN(64, BigInt.asUintN(64, doy - BigInt.asUintN(64, BigInt.asIntN(64, _tmp$8) / BigInt.asIntN(64, 5n))) + 1n);
+  const m = BigInt.asIntN(64, mp) < BigInt.asIntN(64, 10n) ? BigInt.asUintN(64, mp + 3n) : BigInt.asUintN(64, mp - 9n);
+  const final_y = BigInt.asIntN(64, m) <= BigInt.asIntN(64, 2n) ? BigInt.asUintN(64, y + 1n) : y;
+  return { _0: Number(BigInt.asIntN(32, final_y)) | 0, _1: Number(BigInt.asIntN(32, m)) | 0, _2: Number(BigInt.asIntN(32, d)) | 0 };
+}
+function _M0MP27loghinm10moonleague11UtcDateTime12add__minutes(self, delta_minutes) {
+  const _bind = _M0FP27loghinm10moonleague23validate__utc__datetime(self, "datetime");
+  if (_bind.$tag === 0) {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  if (BigInt.asIntN(64, delta_minutes) > BigInt.asIntN(64, 5000000000n) || BigInt.asIntN(64, delta_minutes) < BigInt.asIntN(64, 18446744068709551616n)) {
+    return _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5321;
+  }
+  const base_days = _M0FP27loghinm10moonleague17days__from__civil(BigInt.asUintN(64, BigInt(self.year)), BigInt.asUintN(64, BigInt(self.month)), BigInt.asUintN(64, BigInt(self.day)));
+  const base_secs = BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, base_days * 86400n) + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(self.hour)) * 3600n)) + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(self.minute)) * 60n)) + BigInt.asUintN(64, BigInt(self.second)));
+  const total_secs = BigInt.asUintN(64, base_secs + BigInt.asUintN(64, delta_minutes * 60n));
+  if (BigInt.asIntN(64, total_secs) < BigInt.asIntN(64, 0n)) {
+    return _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5323;
+  }
+  if (86400n === 0n) {
+    $panic();
+  }
+  const new_days = BigInt.asUintN(64, BigInt.asIntN(64, total_secs) / BigInt.asIntN(64, 86400n));
+  if (86400n === 0n) {
+    $panic();
+  }
+  const rem = BigInt.asUintN(64, BigInt.asIntN(64, total_secs) % BigInt.asIntN(64, 86400n));
+  if (3600n === 0n) {
+    $panic();
+  }
+  const hour = Number(BigInt.asIntN(32, BigInt.asUintN(64, BigInt.asIntN(64, rem) / BigInt.asIntN(64, 3600n)))) | 0;
+  if (3600n === 0n) {
+    $panic();
+  }
+  const _tmp = BigInt.asUintN(64, BigInt.asIntN(64, rem) % BigInt.asIntN(64, 3600n));
+  if (60n === 0n) {
+    $panic();
+  }
+  const minute = Number(BigInt.asIntN(32, BigInt.asUintN(64, BigInt.asIntN(64, _tmp) / BigInt.asIntN(64, 60n)))) | 0;
+  if (60n === 0n) {
+    $panic();
+  }
+  const second = Number(BigInt.asIntN(32, BigInt.asUintN(64, BigInt.asIntN(64, rem) % BigInt.asIntN(64, 60n)))) | 0;
+  const _bind$2 = _M0FP27loghinm10moonleague17civil__from__days(new_days);
+  const _year = _bind$2._0;
+  const _month = _bind$2._1;
+  const _day = _bind$2._2;
+  return _M0MP27loghinm10moonleague11UtcDateTime3new(_year, _month, _day, hour, minute, second);
+}
+function _M0FP27loghinm10moonleague4pad2(n) {
+  if (n < 10) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "0";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, n);
+    return _string_builder.val;
+  } else {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, n);
+    return _string_builder.val;
+  }
+}
+function _M0FP27loghinm10moonleague4pad4(n) {
+  if (n < 10) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "000";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, n);
+    return _string_builder.val;
+  } else {
+    if (n < 100) {
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = "00";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, n);
+      return _string_builder.val;
+    } else {
+      if (n < 1000) {
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p = "0";
+        _string_builder.val = `${_string_builder.val}${_p}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, n);
+        return _string_builder.val;
+      } else {
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, n);
+        return _string_builder.val;
+      }
+    }
+  }
+}
+function _M0MP27loghinm10moonleague11UtcDateTime16to__ical__string(self) {
+  const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague4pad4(self.year));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague4pad2(self.month));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague4pad2(self.day));
+  const _p = "T";
+  _string_builder.val = `${_string_builder.val}${_p}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague4pad2(self.hour));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague4pad2(self.minute));
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague4pad2(self.second));
+  const _p$2 = "Z";
+  _string_builder.val = `${_string_builder.val}${_p$2}`;
+  return _string_builder.val;
+}
+function _M0MP27loghinm10moonleague11IcalOptions15default_2einner(start_time, calendar_name, location) {
+  return new _M0TP27loghinm10moonleague11IcalOptions(calendar_name, "-//MoonLeague//Tournament Scheduler//EN", "moonleague.local", start_time, undefined, 60, 0, 120, location, true, true);
+}
+function _M0FP27loghinm10moonleague14contains__crlf(text) {
+  const _bind = text.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$2 = text.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = text.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      if (_decoded_char === 13 || _decoded_char === 10) {
+        return true;
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return false;
+}
+function _M0FP27loghinm10moonleague23validate__ical__options(opts) {
+  const _bind = _M0FP27loghinm10moonleague23validate__utc__datetime(opts.start_time, "start_time");
+  if (_bind.$tag === 0) {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const _bind$2 = opts.dtstamp;
+  let stamp;
+  if (_bind$2 === undefined) {
+    stamp = opts.start_time;
+  } else {
+    const _Some = _bind$2;
+    const _ts = _Some;
+    const _bind$3 = _M0FP27loghinm10moonleague23validate__utc__datetime(_ts, "dtstamp");
+    if (_bind$3.$tag === 0) {
+      const _Err = _bind$3;
+      const _err = _Err._0;
+      return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+    }
+    stamp = _ts;
+  }
+  const prod = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.prod_id, undefined));
+  if (prod === "" || _M0FP27loghinm10moonleague14contains__crlf(opts.prod_id)) {
+    return _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5364;
+  }
+  const domain = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.uid_domain, undefined));
+  if (domain === "" || _M0FP27loghinm10moonleague14contains__crlf(opts.uid_domain)) {
+    return _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5366;
+  }
+  const _bind$3 = domain.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind$3) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$4 = domain.charCodeAt(_string_index);
+        if (_bind$4 >= 55296 && _bind$4 <= 56319 && (_string_index + 1 | 0) < _bind$3) {
+          const _bind$5 = domain.charCodeAt(_string_index + 1 | 0);
+          if (_bind$5 >= 56320 && _bind$5 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$4 - 55296 | 0, 1024) | 0) + _bind$5 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$4;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$4;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      if (_decoded_char === 32 || (_decoded_char === 9 || _decoded_char === 64)) {
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p = "uid_domain must not contain whitespace or '@': \"";
+        _string_builder.val = `${_string_builder.val}${_p}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder, domain);
+        const _p$2 = "\"";
+        _string_builder.val = `${_string_builder.val}${_p$2}`;
+        return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (opts.match_duration_minutes < 1 || opts.match_duration_minutes > 10080) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "match_duration_minutes must be between 1 and 10080, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, opts.match_duration_minutes);
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  if (opts.match_interval_minutes < 0) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "match_interval_minutes must be non-negative, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, opts.match_interval_minutes);
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  if (opts.round_interval_minutes < 0) {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "round_interval_minutes must be non-negative, got ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, opts.round_interval_minutes);
+    return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(_string_builder.val));
+  }
+  return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE2Ok(stamp);
+}
+function _M0FP27loghinm10moonleague18ical__escape__text(text) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  let prev_cr = false;
+  const _bind = text.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$2 = text.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = text.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      _L$2: {
+        if (prev_cr) {
+          prev_cr = false;
+          if (_decoded_char === 10) {
+            break _L$2;
+          }
+        }
+        switch (_decoded_char) {
+          case 92: {
+            const _p = "\\\\";
+            sb.val = `${sb.val}${_p}`;
+            break;
+          }
+          case 59: {
+            const _p$2 = "\\;";
+            sb.val = `${sb.val}${_p$2}`;
+            break;
+          }
+          case 44: {
+            const _p$3 = "\\,";
+            sb.val = `${sb.val}${_p$3}`;
+            break;
+          }
+          case 13: {
+            const _p$4 = "\\n";
+            sb.val = `${sb.val}${_p$4}`;
+            prev_cr = true;
+            break;
+          }
+          case 10: {
+            const _p$5 = "\\n";
+            sb.val = `${sb.val}${_p$5}`;
+            break;
+          }
+          default: {
+            _M0IPB13StringBuilderPB6Logger11write__char(sb, _decoded_char);
+          }
+        }
+        break _L$2;
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague18utf8__char__octets(ch) {
+  const cp = ch;
+  return cp <= 127 ? 1 : cp <= 2047 ? 2 : cp <= 65535 ? 3 : 4;
+}
+function _M0FP27loghinm10moonleague25write__ical__folded__line(sb, line) {
+  let octets = 0;
+  const _bind = line.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$2 = line.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = line.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      const w = _M0FP27loghinm10moonleague18utf8__char__octets(_decoded_char);
+      if (octets > 0 && (octets + w | 0) > 75) {
+        const _p = "\r\n ";
+        sb.val = `${sb.val}${_p}`;
+        octets = 1;
+      }
+      _M0IPB13StringBuilderPB6Logger11write__char(sb, _decoded_char);
+      octets = octets + w | 0;
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _p = "\r\n";
+  sb.val = `${sb.val}${_p}`;
+}
+function _M0FP27loghinm10moonleague19write__ical__header(sb, opts) {
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "BEGIN:VCALENDAR");
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "VERSION:2.0");
+  const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p = "PRODID:";
+  _string_builder.val = `${_string_builder.val}${_p}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.prod_id, undefined)));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder.val);
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "CALSCALE:GREGORIAN");
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "METHOD:PUBLISH");
+  const name = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.calendar_name, undefined));
+  if (!(name === "")) {
+    const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$2 = "X-WR-CALNAME:";
+    _string_builder$2.val = `${_string_builder$2.val}${_p$2}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _M0FP27loghinm10moonleague18ical__escape__text(name));
+    _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$2.val);
+    return;
+  } else {
+    return;
+  }
+}
+function _M0FP27loghinm10moonleague19write__ical__footer(sb) {
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "END:VCALENDAR");
+}
+function _M0FP27loghinm10moonleague18write__ical__event(sb, opts, dtstamp, uid_local, round_index, slot_index, summary, description, status, categories) {
+  const offset_min = BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, BigInt(round_index)) * BigInt.asUintN(64, BigInt(opts.round_interval_minutes))) + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(slot_index)) * BigInt.asUintN(64, BigInt(opts.match_interval_minutes))));
+  const _bind = _M0MP27loghinm10moonleague11UtcDateTime12add__minutes(opts.start_time, offset_min);
+  let dtstart;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    dtstart = _Ok._0;
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const _bind$2 = _M0MP27loghinm10moonleague11UtcDateTime12add__minutes(dtstart, BigInt.asUintN(64, BigInt(opts.match_duration_minutes)));
+  let dtend;
+  if (_bind$2.$tag === 1) {
+    const _Ok = _bind$2;
+    dtend = _Ok._0;
+  } else {
+    const _Err = _bind$2;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const domain = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.uid_domain, undefined));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "BEGIN:VEVENT");
+  const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p = "UID:";
+  _string_builder.val = `${_string_builder.val}${_p}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, uid_local);
+  const _p$2 = "@";
+  _string_builder.val = `${_string_builder.val}${_p$2}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder, domain);
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder.val);
+  const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$3 = "DTSTAMP:";
+  _string_builder$2.val = `${_string_builder$2.val}${_p$3}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _M0MP27loghinm10moonleague11UtcDateTime16to__ical__string(dtstamp));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$2.val);
+  const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$4 = "DTSTART:";
+  _string_builder$3.val = `${_string_builder$3.val}${_p$4}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, _M0MP27loghinm10moonleague11UtcDateTime16to__ical__string(dtstart));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$3.val);
+  const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$5 = "DTEND:";
+  _string_builder$4.val = `${_string_builder$4.val}${_p$5}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, _M0MP27loghinm10moonleague11UtcDateTime16to__ical__string(dtend));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$4.val);
+  const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$6 = "SUMMARY:";
+  _string_builder$5.val = `${_string_builder$5.val}${_p$6}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, _M0FP27loghinm10moonleague18ical__escape__text(summary));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$5.val);
+  const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$7 = "DESCRIPTION:";
+  _string_builder$6.val = `${_string_builder$6.val}${_p$7}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, _M0FP27loghinm10moonleague18ical__escape__text(description));
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$6.val);
+  const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  const _p$8 = "STATUS:";
+  _string_builder$7.val = `${_string_builder$7.val}${_p$8}`;
+  _M0MPB13StringBuilder13write__objectGsE(_string_builder$7, status);
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$7.val);
+  if (!(categories === "")) {
+    const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$9 = "CATEGORIES:";
+    _string_builder$8.val = `${_string_builder$8.val}${_p$9}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, categories);
+    _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$8.val);
+  }
+  const _bind$3 = opts.location;
+  if (_bind$3 === undefined) {
+  } else {
+    const _Some = _bind$3;
+    const _loc = _Some;
+    const clean_loc = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(_loc, undefined));
+    if (!(clean_loc === "")) {
+      const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$9 = "LOCATION:";
+      _string_builder$8.val = `${_string_builder$8.val}${_p$9}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$8, _M0FP27loghinm10moonleague18ical__escape__text(clean_loc));
+      _M0FP27loghinm10moonleague25write__ical__folded__line(sb, _string_builder$8.val);
+    }
+  }
+  _M0FP27loghinm10moonleague25write__ical__folded__line(sb, "END:VEVENT");
+  return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE2Ok(undefined);
+}
+function _M0FP27loghinm10moonleague21match__result__suffix(status) {
+  switch (status.$tag) {
+    case 0: {
+      return "";
+    }
+    case 1: {
+      const _Completed = status;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = " (";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _p$2 = ":";
+      _string_builder.val = `${_string_builder.val}${_p$2}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _a);
+      const _p$3 = ")";
+      _string_builder.val = `${_string_builder.val}${_p$3}`;
+      return _string_builder.val;
+    }
+    default: {
+      const _Forfeit = status;
+      const _w = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$4 = " (FF ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$4}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _h$2);
+      const _p$5 = ":";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$5}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a$2);
+      const _p$6 = ", ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _w);
+      const _p$7 = " wins)";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+      return _string_builder$2.val;
+    }
+  }
+}
+function _M0FP27loghinm10moonleague21match__status__detail(m) {
+  const _bind = m.status;
+  switch (_bind.$tag) {
+    case 0: {
+      return "Status: Pending";
+    }
+    case 1: {
+      const _Completed = _bind;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const w = _h > _a ? m.home : m.away;
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = "Status: Completed (";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _p$2 = ":";
+      _string_builder.val = `${_string_builder.val}${_p$2}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _a);
+      const _p$3 = ", Winner: ";
+      _string_builder.val = `${_string_builder.val}${_p$3}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, w);
+      const _p$4 = ")";
+      _string_builder.val = `${_string_builder.val}${_p$4}`;
+      return _string_builder.val;
+    }
+    default: {
+      const _Forfeit = _bind;
+      const _w = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$5 = "Status: Forfeit (";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$5}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _h$2);
+      const _p$6 = ":";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a$2);
+      const _p$7 = ", Winner: ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _w);
+      const _p$8 = ")";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$8}`;
+      return _string_builder$2.val;
+    }
+  }
+}
+function _M0FP27loghinm10moonleague23bracket__result__suffix(status) {
+  switch (status.$tag) {
+    case 0: {
+      return "";
+    }
+    case 1: {
+      return "";
+    }
+    case 2: {
+      const _Completed = status;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = " (";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _p$2 = ":";
+      _string_builder.val = `${_string_builder.val}${_p$2}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _a);
+      const _p$3 = ")";
+      _string_builder.val = `${_string_builder.val}${_p$3}`;
+      return _string_builder.val;
+    }
+    default: {
+      const _Forfeit = status;
+      const _w = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$4 = " (FF ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$4}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _h$2);
+      const _p$5 = ":";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$5}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a$2);
+      const _p$6 = ", ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _w);
+      const _p$7 = " wins)";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+      return _string_builder$2.val;
+    }
+  }
+}
+function _M0FP27loghinm10moonleague18de__result__suffix(status) {
+  switch (status.$tag) {
+    case 0: {
+      return "";
+    }
+    case 1: {
+      return "";
+    }
+    case 2: {
+      return "";
+    }
+    case 3: {
+      return "";
+    }
+    case 4: {
+      const _Completed = status;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = " (";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _p$2 = ":";
+      _string_builder.val = `${_string_builder.val}${_p$2}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _a);
+      const _p$3 = ")";
+      _string_builder.val = `${_string_builder.val}${_p$3}`;
+      return _string_builder.val;
+    }
+    default: {
+      const _Forfeit = status;
+      const _w = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$4 = " (FF ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$4}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _h$2);
+      const _p$5 = ":";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$5}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a$2);
+      const _p$6 = ", ";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _w);
+      const _p$7 = " wins)";
+      _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+      return _string_builder$2.val;
+    }
+  }
+}
+function _M0FP27loghinm10moonleague26export__round__robin__ical(schedule, options) {
+  const _bind = _M0FP27loghinm10moonleague23validate__ical__options(options);
+  let dtstamp;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    dtstamp = _Ok._0;
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0FP27loghinm10moonleague19write__ical__header(sb, options);
+  let _tmp = 0;
+  while (true) {
+    const r = _tmp;
+    if (r < schedule.rounds.len) {
+      const _bind$2 = schedule.rounds;
+      if (r < 0 || r >= _bind$2.len) {
+        $panic();
+      }
+      const sr = _bind$2.buf[r];
+      let slot = 0;
+      let _tmp$2 = 0;
+      while (true) {
+        const j = _tmp$2;
+        if (j < sr.matches.len) {
+          _L: {
+            const _bind$3 = sr.matches;
+            if (j < 0 || j >= _bind$3.len) {
+              $panic();
+            }
+            const m = _bind$3.buf[j];
+            if (!options.include_completed && _M0MP27loghinm10moonleague5Match11is__decided(m)) {
+              break _L;
+            }
+            let round_tag;
+            if (schedule.double_leg) {
+              const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              const _p = "Leg ";
+              _string_builder.val = `${_string_builder.val}${_p}`;
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.leg);
+              const _p$2 = " R";
+              _string_builder.val = `${_string_builder.val}${_p$2}`;
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+              round_tag = _string_builder.val;
+            } else {
+              const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              const _p = "R";
+              _string_builder.val = `${_string_builder.val}${_p}`;
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+              round_tag = _string_builder.val;
+            }
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p = "[";
+            _string_builder.val = `${_string_builder.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, round_tag);
+            const _p$2 = "] ";
+            _string_builder.val = `${_string_builder.val}${_p$2}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, m.home);
+            const _p$3 = " vs ";
+            _string_builder.val = `${_string_builder.val}${_p$3}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, m.away);
+            const _p$4 = " (BO";
+            _string_builder.val = `${_string_builder.val}${_p$4}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.format.best_of);
+            const _p$5 = ")";
+            _string_builder.val = `${_string_builder.val}${_p$5}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague21match__result__suffix(m.status));
+            const summary = _string_builder.val;
+            const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$6 = "MoonLeague Round-Robin\nMatch #";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.id);
+            const _p$7 = " | ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, round_tag);
+            const _p$8 = " | BO";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$8}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.format.best_of);
+            const _p$9 = "\n";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$9}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, m.home);
+            const _p$10 = " vs ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$10}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, m.away);
+            const _p$11 = "\n";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$11}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _M0FP27loghinm10moonleague21match__status__detail(m));
+            const desc = _string_builder$2.val;
+            const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$12 = "moonleague-rr-m";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$12}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.id);
+            const _bind$4 = _M0FP27loghinm10moonleague18write__ical__event(sb, options, dtstamp, _string_builder$3.val, r, slot, summary, desc, "CONFIRMED", "MoonLeague,Round-Robin");
+            if (_bind$4.$tag === 1) {
+            } else {
+              const _Err = _bind$4;
+              const _err = _Err._0;
+              return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+            }
+            slot = slot + 1 | 0;
+            break _L;
+          }
+          _tmp$2 = j + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp = r + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  _M0FP27loghinm10moonleague19write__ical__footer(sb);
+  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(sb.val);
+}
+function _M0FP27loghinm10moonleague19export__swiss__ical(tournament, options) {
+  const _bind = _M0FP27loghinm10moonleague23validate__ical__options(options);
+  let dtstamp;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    dtstamp = _Ok._0;
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0FP27loghinm10moonleague19write__ical__header(sb, options);
+  let _tmp = 0;
+  while (true) {
+    const r = _tmp;
+    if (r < tournament.rounds.len) {
+      const _bind$2 = tournament.rounds;
+      if (r < 0 || r >= _bind$2.len) {
+        $panic();
+      }
+      const sr = _bind$2.buf[r];
+      let slot = 0;
+      let _tmp$2 = 0;
+      while (true) {
+        const j = _tmp$2;
+        if (j < sr.matches.len) {
+          _L: {
+            const _bind$3 = sr.matches;
+            if (j < 0 || j >= _bind$3.len) {
+              $panic();
+            }
+            const m = _bind$3.buf[j];
+            if (!options.include_completed && _M0MP27loghinm10moonleague5Match11is__decided(m)) {
+              break _L;
+            }
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p = "[Swiss R";
+            _string_builder.val = `${_string_builder.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+            const _p$2 = "] ";
+            _string_builder.val = `${_string_builder.val}${_p$2}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, m.home);
+            const _p$3 = " vs ";
+            _string_builder.val = `${_string_builder.val}${_p$3}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, m.away);
+            const _p$4 = " (BO";
+            _string_builder.val = `${_string_builder.val}${_p$4}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.format.best_of);
+            const _p$5 = ")";
+            _string_builder.val = `${_string_builder.val}${_p$5}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague21match__result__suffix(m.status));
+            const summary = _string_builder.val;
+            const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$6 = "MoonLeague Swiss-System\nMatch #";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.id);
+            const _p$7 = " | Round ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, sr.round);
+            const _p$8 = "/";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$8}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, tournament.total_rounds);
+            const _p$9 = " | BO";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$9}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.format.best_of);
+            const _p$10 = "\n";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$10}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, m.home);
+            const _p$11 = " vs ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$11}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, m.away);
+            const _p$12 = "\n";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$12}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _M0FP27loghinm10moonleague21match__status__detail(m));
+            const desc = _string_builder$2.val;
+            const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$13 = "moonleague-swiss-r";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$13}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, sr.round);
+            const _p$14 = "-m";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$14}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.id);
+            const _bind$4 = _M0FP27loghinm10moonleague18write__ical__event(sb, options, dtstamp, _string_builder$3.val, r, slot, summary, desc, "CONFIRMED", "MoonLeague,Swiss");
+            if (_bind$4.$tag === 1) {
+            } else {
+              const _Err = _bind$4;
+              const _err = _Err._0;
+              return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+            }
+            slot = slot + 1 | 0;
+            break _L;
+          }
+          _tmp$2 = j + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp = r + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  _M0FP27loghinm10moonleague19write__ical__footer(sb);
+  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(sb.val);
+}
+function _M0FP27loghinm10moonleague27write__single__elim__events(sb, bracket, options, dtstamp, uid_prefix, round_offset, stage_label) {
+  const _bind = [];
+  const round_slots = _M0MPB3Map3MapGiiE(new _M0TPB9ArrayViewGUiiEE(_bind, 0, 0), undefined);
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < bracket.matches.len) {
+      _L: {
+        const _bind$2 = bracket.matches;
+        if (i < 0 || i >= _bind$2.len) {
+          $panic();
+        }
+        const m = _bind$2.buf[i];
+        if (_M0MP27loghinm10moonleague12BracketMatch7is__bye(m)) {
+          break _L;
+        }
+        if (!options.include_completed && _M0MP27loghinm10moonleague12BracketMatch11is__decided(m)) {
+          break _L;
+        }
+        const _bind$3 = m.home;
+        let has_tbd;
+        if (_bind$3 === undefined) {
+          has_tbd = true;
+        } else {
+          const _bind$4 = m.away;
+          has_tbd = _bind$4 === undefined;
+        }
+        if (!options.include_tbd && has_tbd) {
+          break _L;
+        }
+        const _bind$4 = m.home;
+        let home;
+        if (_bind$4 === undefined) {
+          home = "TBD";
+        } else {
+          const _Some = _bind$4;
+          home = _Some;
+        }
+        const _bind$5 = m.away;
+        let away;
+        if (_bind$5 === undefined) {
+          away = "TBD";
+        } else {
+          const _Some = _bind$5;
+          away = _Some;
+        }
+        const rname = _M0MP27loghinm10moonleague24SingleEliminationBracket11round__name(bracket, m.round);
+        const r_idx = round_offset + (m.round - 1 | 0) | 0;
+        const _bind$6 = _M0MPB3Map3getGiiE(round_slots, r_idx);
+        let slot;
+        if (_bind$6 === undefined) {
+          slot = 0;
+        } else {
+          const _Some = _bind$6;
+          slot = _Some;
+        }
+        _M0MPB3Map3setGiiE(round_slots, r_idx, slot + 1 | 0);
+        const status = has_tbd ? "TENTATIVE" : "CONFIRMED";
+        const _bind$7 = m.status;
+        let detail;
+        switch (_bind$7.$tag) {
+          case 0: {
+            detail = has_tbd ? "Status: Waiting for feeder match" : "Status: Pending";
+            break;
+          }
+          case 1: {
+            const _Bye = _bind$7;
+            const _w = _Bye._0;
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p = "Status: BYE (";
+            _string_builder.val = `${_string_builder.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, _w);
+            const _p$2 = ")";
+            _string_builder.val = `${_string_builder.val}${_p$2}`;
+            detail = _string_builder.val;
+            break;
+          }
+          case 2: {
+            const _Completed = _bind$7;
+            const _h = _Completed._0;
+            const _a = _Completed._1;
+            const _bind$8 = _M0MP27loghinm10moonleague12BracketMatch6winner(m);
+            let w;
+            if (_bind$8 === undefined) {
+              w = "";
+            } else {
+              const _Some = _bind$8;
+              w = _Some;
+            }
+            const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$3 = "Status: Completed (";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$3}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _h);
+            const _p$4 = ":";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$4}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a);
+            const _p$5 = ", Winner: ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$5}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, w);
+            const _p$6 = ")";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+            detail = _string_builder$2.val;
+            break;
+          }
+          default: {
+            const _Forfeit = _bind$7;
+            const _w$2 = _Forfeit._0;
+            const _h$2 = _Forfeit._1;
+            const _a$2 = _Forfeit._2;
+            const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$7 = "Status: Forfeit (";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$7}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _h$2);
+            const _p$8 = ":";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$8}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _a$2);
+            const _p$9 = ", Winner: ";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$9}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, _w$2);
+            const _p$10 = ")";
+            _string_builder$3.val = `${_string_builder$3.val}${_p$10}`;
+            detail = _string_builder$3.val;
+          }
+        }
+        const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$11 = "[";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$11}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, rname);
+        const _p$12 = "] ";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$12}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, home);
+        const _p$13 = " vs ";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$13}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, away);
+        const _p$14 = " (BO";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$14}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+        const _p$15 = ")";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$15}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, _M0FP27loghinm10moonleague23bracket__result__suffix(m.status));
+        const summary = _string_builder$4.val;
+        const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, stage_label);
+        const _p$16 = "\nMatch #";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$16}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, m.id);
+        const _p$17 = " | ";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$17}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, rname);
+        const _p$18 = " (Pos ";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$18}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, m.position);
+        const _p$19 = ") | BO";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$19}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, m.format.best_of);
+        const _p$20 = "\n";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$20}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, home);
+        const _p$21 = " vs ";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$21}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, away);
+        const _p$22 = "\n";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$22}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, detail);
+        const desc = _string_builder$5.val;
+        const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$6, uid_prefix);
+        const _p$23 = "-m";
+        _string_builder$6.val = `${_string_builder$6.val}${_p$23}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, m.id);
+        const _bind$9 = _M0FP27loghinm10moonleague18write__ical__event(sb, options, dtstamp, _string_builder$6.val, r_idx, slot, summary, desc, status, "MoonLeague,Playoffs,Single-Elimination");
+        if (_bind$9.$tag === 1) {
+        } else {
+          const _Err = _bind$9;
+          const _err = _Err._0;
+          return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+        }
+        break _L;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE2Ok(undefined);
+}
+function _M0FP27loghinm10moonleague21export__bracket__ical(bracket, options) {
+  const _bind = _M0FP27loghinm10moonleague23validate__ical__options(options);
+  let dtstamp;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    dtstamp = _Ok._0;
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0FP27loghinm10moonleague19write__ical__header(sb, options);
+  const _bind$2 = _M0FP27loghinm10moonleague27write__single__elim__events(sb, bracket, options, dtstamp, "moonleague-se", 0, "MoonLeague Single-Elimination");
+  if (_bind$2.$tag === 1) {
+  } else {
+    const _Err = _bind$2;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  _M0FP27loghinm10moonleague19write__ical__footer(sb);
+  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(sb.val);
+}
+function _M0FP27loghinm10moonleague24de__chronological__round(bracket, m) {
+  const gf_round = bracket.wb_rounds >= (bracket.lb_rounds + 1 | 0) ? bracket.wb_rounds : bracket.lb_rounds + 1 | 0;
+  const _bind = m.side;
+  switch (_bind) {
+    case 0: {
+      return m.round - 1 | 0;
+    }
+    case 1: {
+      return m.round;
+    }
+    case 2: {
+      return gf_round;
+    }
+    default: {
+      return gf_round + 1 | 0;
+    }
+  }
+}
+function _M0FP27loghinm10moonleague27write__double__elim__events(sb, bracket, options, dtstamp, uid_prefix, round_offset, stage_label) {
+  const _bind = [];
+  const round_slots = _M0MPB3Map3MapGiiE(new _M0TPB9ArrayViewGUiiEE(_bind, 0, 0), undefined);
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < bracket.matches.len) {
+      _L: {
+        const _bind$2 = bracket.matches;
+        if (i < 0 || i >= _bind$2.len) {
+          $panic();
+        }
+        const m = _bind$2.buf[i];
+        _L$2: {
+          _L$3: {
+            const _bind$3 = m.status;
+            switch (_bind$3.$tag) {
+              case 1: {
+                break _L$3;
+              }
+              case 2: {
+                break _L$3;
+              }
+              case 3: {
+                break _L$3;
+              }
+            }
+            break _L$2;
+          }
+          break _L;
+        }
+        if (!options.include_completed && _M0MP27loghinm10moonleague15DoubleElimMatch11is__decided(m)) {
+          break _L;
+        }
+        const _bind$3 = m.home;
+        const _bind$4 = m.away;
+        let has_tbd;
+        if (_bind$3.$tag === 2) {
+          if (_bind$4.$tag === 2) {
+            has_tbd = false;
+          } else {
+            has_tbd = true;
+          }
+        } else {
+          has_tbd = true;
+        }
+        if (!options.include_tbd && has_tbd) {
+          break _L;
+        }
+        const _bind$5 = m.home;
+        let home;
+        switch (_bind$5.$tag) {
+          case 2: {
+            const _Team = _bind$5;
+            home = _Team._0;
+            break;
+          }
+          case 1: {
+            home = "BYE";
+            break;
+          }
+          default: {
+            home = "TBD";
+          }
+        }
+        const _bind$6 = m.away;
+        let away;
+        switch (_bind$6.$tag) {
+          case 2: {
+            const _Team$2 = _bind$6;
+            away = _Team$2._0;
+            break;
+          }
+          case 1: {
+            away = "BYE";
+            break;
+          }
+          default: {
+            away = "TBD";
+          }
+        }
+        const rname = _M0MP27loghinm10moonleague24DoubleEliminationBracket11round__name(bracket, m.side, m.round);
+        const r_idx = round_offset + _M0FP27loghinm10moonleague24de__chronological__round(bracket, m) | 0;
+        const _bind$7 = _M0MPB3Map3getGiiE(round_slots, r_idx);
+        let slot;
+        if (_bind$7 === undefined) {
+          slot = 0;
+        } else {
+          const _Some = _bind$7;
+          slot = _Some;
+        }
+        _M0MPB3Map3setGiiE(round_slots, r_idx, slot + 1 | 0);
+        const status = has_tbd ? "TENTATIVE" : "CONFIRMED";
+        const _bind$8 = m.status;
+        let detail;
+        switch (_bind$8.$tag) {
+          case 0: {
+            detail = has_tbd ? "Status: Waiting for feeder match" : "Status: Pending";
+            break;
+          }
+          case 4: {
+            const _Completed = _bind$8;
+            const _h = _Completed._0;
+            const _a = _Completed._1;
+            const _bind$9 = _M0MP27loghinm10moonleague15DoubleElimMatch6winner(m);
+            let w;
+            if (_bind$9 === undefined) {
+              w = "";
+            } else {
+              const _Some = _bind$9;
+              w = _Some;
+            }
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p = "Status: Completed (";
+            _string_builder.val = `${_string_builder.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+            const _p$2 = ":";
+            _string_builder.val = `${_string_builder.val}${_p$2}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder, _a);
+            const _p$3 = ", Winner: ";
+            _string_builder.val = `${_string_builder.val}${_p$3}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, w);
+            const _p$4 = ")";
+            _string_builder.val = `${_string_builder.val}${_p$4}`;
+            detail = _string_builder.val;
+            break;
+          }
+          case 5: {
+            const _Forfeit = _bind$8;
+            const _w = _Forfeit._0;
+            const _h$2 = _Forfeit._1;
+            const _a$2 = _Forfeit._2;
+            const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p$5 = "Status: Forfeit (";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$5}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _h$2);
+            const _p$6 = ":";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$6}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a$2);
+            const _p$7 = ", Winner: ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _w);
+            const _p$8 = ")";
+            _string_builder$2.val = `${_string_builder$2.val}${_p$8}`;
+            detail = _string_builder$2.val;
+            break;
+          }
+          case 1: {
+            detail = "";
+            break;
+          }
+          case 2: {
+            detail = "";
+            break;
+          }
+          default: {
+            detail = "";
+          }
+        }
+        const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$9 = "[";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$9}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, rname);
+        const _p$10 = "] ";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$10}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, home);
+        const _p$11 = " vs ";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$11}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, away);
+        const _p$12 = " (BO";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$12}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.format.best_of);
+        const _p$13 = ")";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$13}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, _M0FP27loghinm10moonleague18de__result__suffix(m.status));
+        const summary = _string_builder$3.val;
+        const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, stage_label);
+        const _p$14 = "\nMatch #";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$14}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.id);
+        const _p$15 = " | ";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$15}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, rname);
+        const _p$16 = " (Pos ";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$16}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.position);
+        const _p$17 = ") | BO";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$17}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+        const _p$18 = "\n";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$18}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, home);
+        const _p$19 = " vs ";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$19}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, away);
+        const _p$20 = "\n";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$20}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, detail);
+        const desc = _string_builder$4.val;
+        const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$5, uid_prefix);
+        const _p$21 = "-m";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$21}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, m.id);
+        const _bind$10 = _M0FP27loghinm10moonleague18write__ical__event(sb, options, dtstamp, _string_builder$5.val, r_idx, slot, summary, desc, status, "MoonLeague,Playoffs,Double-Elimination");
+        if (_bind$10.$tag === 1) {
+        } else {
+          const _Err = _bind$10;
+          const _err = _Err._0;
+          return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+        }
+        break _L;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return new _M0DTPB6ResultGuRP27loghinm10moonleague11LeagueErrorE2Ok(undefined);
+}
+function _M0FP27loghinm10moonleague33export__double__elimination__ical(bracket, options) {
+  const _bind = _M0FP27loghinm10moonleague23validate__ical__options(options);
+  let dtstamp;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    dtstamp = _Ok._0;
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0FP27loghinm10moonleague19write__ical__header(sb, options);
+  const _bind$2 = _M0FP27loghinm10moonleague27write__double__elim__events(sb, bracket, options, dtstamp, "moonleague-de", 0, "MoonLeague Double-Elimination");
+  if (_bind$2.$tag === 1) {
+  } else {
+    const _Err = _bind$2;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  _M0FP27loghinm10moonleague19write__ical__footer(sb);
+  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(sb.val);
+}
+function _M0FP27loghinm10moonleague26export__group__stage__ical(tournament, options) {
+  const _bind = _M0FP27loghinm10moonleague23validate__ical__options(options);
+  let dtstamp;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    dtstamp = _Ok._0;
+  } else {
+    const _Err = _bind;
+    const _err = _Err._0;
+    return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+  }
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0FP27loghinm10moonleague19write__ical__header(sb, options);
+  const _bind$2 = [];
+  const round_slots = _M0MPB3Map3MapGiiE(new _M0TPB9ArrayViewGUiiEE(_bind$2, 0, 0), undefined);
+  let max_group_rounds = 0;
+  let _tmp = 0;
+  while (true) {
+    const gi = _tmp;
+    if (gi < tournament.groups.len) {
+      const _bind$3 = tournament.groups;
+      if (gi < 0 || gi >= _bind$3.len) {
+        $panic();
+      }
+      const g = _bind$3.buf[gi];
+      const num_rounds = g.schedule.rounds.len;
+      if (num_rounds > max_group_rounds) {
+        max_group_rounds = num_rounds;
+      }
+      let _tmp$2 = 0;
+      while (true) {
+        const r = _tmp$2;
+        if (r < num_rounds) {
+          const _bind$4 = g.schedule.rounds;
+          if (r < 0 || r >= _bind$4.len) {
+            $panic();
+          }
+          const sr = _bind$4.buf[r];
+          let _tmp$3 = 0;
+          while (true) {
+            const j = _tmp$3;
+            if (j < sr.matches.len) {
+              _L: {
+                const _bind$5 = sr.matches;
+                if (j < 0 || j >= _bind$5.len) {
+                  $panic();
+                }
+                const m = _bind$5.buf[j];
+                if (!options.include_completed && _M0MP27loghinm10moonleague5Match11is__decided(m)) {
+                  break _L;
+                }
+                const _bind$6 = _M0MPB3Map3getGiiE(round_slots, r);
+                let slot;
+                if (_bind$6 === undefined) {
+                  slot = 0;
+                } else {
+                  const _Some = _bind$6;
+                  slot = _Some;
+                }
+                _M0MPB3Map3setGiiE(round_slots, r, slot + 1 | 0);
+                const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+                const _p = "[";
+                _string_builder.val = `${_string_builder.val}${_p}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder, g.name);
+                const _p$2 = " R";
+                _string_builder.val = `${_string_builder.val}${_p$2}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+                const _p$3 = "] ";
+                _string_builder.val = `${_string_builder.val}${_p$3}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder, m.home);
+                const _p$4 = " vs ";
+                _string_builder.val = `${_string_builder.val}${_p$4}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder, m.away);
+                const _p$5 = " (BO";
+                _string_builder.val = `${_string_builder.val}${_p$5}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.format.best_of);
+                const _p$6 = ")";
+                _string_builder.val = `${_string_builder.val}${_p$6}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP27loghinm10moonleague21match__result__suffix(m.status));
+                const summary = _string_builder.val;
+                const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+                const _p$7 = "MoonLeague Group Stage (";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$7}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, g.name);
+                const _p$8 = ")\nMatch #";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$8}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.id);
+                const _p$9 = " | Leg ";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$9}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, sr.leg);
+                const _p$10 = " Round ";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$10}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, sr.round);
+                const _p$11 = " | BO";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$11}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.format.best_of);
+                const _p$12 = "\n";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$12}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, m.home);
+                const _p$13 = " vs ";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$13}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, m.away);
+                const _p$14 = "\n";
+                _string_builder$2.val = `${_string_builder$2.val}${_p$14}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _M0FP27loghinm10moonleague21match__status__detail(m));
+                const desc = _string_builder$2.val;
+                const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+                const _p$15 = "moonleague-gs-g";
+                _string_builder$3.val = `${_string_builder$3.val}${_p$15}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, g.index);
+                const _p$16 = "-m";
+                _string_builder$3.val = `${_string_builder$3.val}${_p$16}`;
+                _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.id);
+                const _tmp$4 = _string_builder$3.val;
+                const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+                const _p$17 = "MoonLeague,Group-Stage,";
+                _string_builder$4.val = `${_string_builder$4.val}${_p$17}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder$4, _M0FP27loghinm10moonleague18ical__escape__text(g.name));
+                const _bind$7 = _M0FP27loghinm10moonleague18write__ical__event(sb, options, dtstamp, _tmp$4, r, slot, summary, desc, "CONFIRMED", _string_builder$4.val);
+                if (_bind$7.$tag === 1) {
+                } else {
+                  const _Err = _bind$7;
+                  const _err = _Err._0;
+                  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+                }
+                break _L;
+              }
+              _tmp$3 = j + 1 | 0;
+              continue;
+            } else {
+              break;
+            }
+          }
+          _tmp$2 = r + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp = gi + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$3 = tournament.playoffs;
+  if (_bind$3 === undefined) {
+  } else {
+    const _Some = _bind$3;
+    const _x = _Some;
+    if (_x.$tag === 0) {
+      const _Single = _x;
+      const _b = _Single._0;
+      const _bind$4 = _M0FP27loghinm10moonleague27write__single__elim__events(sb, _b, options, dtstamp, "moonleague-gs-po", max_group_rounds, "MoonLeague Playoffs (Single-Elimination)");
+      if (_bind$4.$tag === 1) {
+      } else {
+        const _Err = _bind$4;
+        const _err = _Err._0;
+        return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+      }
+    } else {
+      const _Double = _x;
+      const _b = _Double._0;
+      const _bind$4 = _M0FP27loghinm10moonleague27write__double__elim__events(sb, _b, options, dtstamp, "moonleague-gs-po", max_group_rounds, "MoonLeague Playoffs (Double-Elimination)");
+      if (_bind$4.$tag === 1) {
+      } else {
+        const _Err = _bind$4;
+        const _err = _Err._0;
+        return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+      }
+    }
+  }
+  _M0FP27loghinm10moonleague19write__ical__footer(sb);
+  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(sb.val);
+}
+function _M0MP27loghinm10moonleague18RoundRobinSchedule8to__ical(self, options) {
+  return _M0FP27loghinm10moonleague26export__round__robin__ical(self, options);
+}
+function _M0MP27loghinm10moonleague15SwissTournament8to__ical(self, options) {
+  return _M0FP27loghinm10moonleague19export__swiss__ical(self, options);
+}
+function _M0MP27loghinm10moonleague24SingleEliminationBracket8to__ical(self, options) {
+  return _M0FP27loghinm10moonleague21export__bracket__ical(self, options);
+}
+function _M0MP27loghinm10moonleague24DoubleEliminationBracket8to__ical(self, options) {
+  return _M0FP27loghinm10moonleague33export__double__elimination__ical(self, options);
+}
+function _M0MP27loghinm10moonleague20GroupStageTournament8to__ical(self, options) {
+  return _M0FP27loghinm10moonleague26export__group__stage__ical(self, options);
+}
 function _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_per_group, group_format, group_double_leg, standings_config, playoff_format, playoff_series_format, playoff_finals_format) {
   if (group_count < 1) {
     const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -17625,7 +19449,7 @@ function _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_p
     return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig(_string_builder.val));
   }
   if ((Math.imul(group_count, advance_per_group) | 0) < 2) {
-    return _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5276;
+    return _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5750;
   }
   if (group_format.best_of < 1 || (group_format.best_of % 2 | 0) === 0) {
     return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError13InvalidBestOf(group_format.best_of));
@@ -17639,7 +19463,7 @@ function _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_p
   return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE2Ok(new _M0TP27loghinm10moonleague16GroupStageConfig(group_count, advance_per_group, group_format, group_double_leg, standings_config, playoff_format, playoff_series_format, playoff_finals_format));
 }
 function _M0MP27loghinm10moonleague16GroupStageConfig21default__single__elim(group_count, advance_per_group) {
-  return _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_per_group, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, false, _M0MP27loghinm10moonleague15StandingsConfig7default(), _M0DTP27loghinm10moonleague13PlayoffFormat17SingleElimination__, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3588);
+  return _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_per_group, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, false, _M0MP27loghinm10moonleague15StandingsConfig7default(), _M0DTP27loghinm10moonleague13PlayoffFormat17SingleElimination__, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591);
 }
 function _M0MP27loghinm10moonleague24DoubleEliminationBracket12is__complete(self) {
   const _bind = _M0MP27loghinm10moonleague24DoubleEliminationBracket8champion(self);
@@ -17663,7 +19487,7 @@ function _M0MP27loghinm10moonleague14PlayoffBracket12is__complete(self) {
 function _M0FP27loghinm10moonleague20group__display__name(index) {
   if (index >= 1 && index <= 26) {
     const _tmp = index - 1 | 0;
-    const letter = _tmp >>> 0 < _M0FP27loghinm10moonleague20group__display__nameN7lettersS5298.length ? _M0FP27loghinm10moonleague20group__display__nameN7lettersS5298.charCodeAt(_tmp) : $oob();
+    const letter = _tmp >>> 0 < _M0FP27loghinm10moonleague20group__display__nameN7lettersS5772.length ? _M0FP27loghinm10moonleague20group__display__nameN7lettersS5772.charCodeAt(_tmp) : $oob();
     const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
     const _p = "Group ";
     _string_builder.val = `${_string_builder.val}${_p}`;
@@ -18075,7 +19899,7 @@ function _M0FP27loghinm10moonleague26hungarian__min__assignment(cost) {
       }
       p.buf[0] = i;
       let j0 = 0;
-      const minv = _M0MPC15array5Array4makeGlE(n + 1 | 0, _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5422);
+      const minv = _M0MPC15array5Array4makeGlE(n + 1 | 0, _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5896);
       const used = _M0MPC15array5Array4makeGbE(n + 1 | 0, false);
       while (true) {
         const _bind = j0;
@@ -18088,7 +19912,7 @@ function _M0FP27loghinm10moonleague26hungarian__min__assignment(cost) {
           $panic();
         }
         const i0 = p.buf[_bind$2];
-        let delta = _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5422;
+        let delta = _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5896;
         let j1 = 0;
         let _tmp$2 = 1;
         while (true) {
@@ -19845,6 +21669,1112 @@ function _M0MP27loghinm10moonleague24DoubleEliminationBracket20is__reset__trigge
     }
   }
 }
+function _M0FP27loghinm10moonleague20is__formula__trigger(ch) {
+  return ch === 61 || (ch === 43 || (ch === 45 || (ch === 64 || (ch === 9 || ch === 13))));
+}
+function _M0FP27loghinm10moonleague21needs__formula__guard(text) {
+  let first = true;
+  const _bind = text.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$2 = text.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = text.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      _L$2: {
+        if (first) {
+          first = false;
+          if (_M0FP27loghinm10moonleague20is__formula__trigger(_decoded_char)) {
+            return true;
+          }
+        }
+        if (_decoded_char === 32 || (_decoded_char === 9 || (_decoded_char === 13 || _decoded_char === 10))) {
+          break _L$2;
+        }
+        return _M0FP27loghinm10moonleague20is__formula__trigger(_decoded_char);
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return false;
+}
+function _M0FP27loghinm10moonleague16csv__quote__cell(raw, opts) {
+  let needs_quotes = false;
+  const _bind = raw.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$2 = raw.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = raw.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      if (_decoded_char === opts.delimiter || (_decoded_char === 34 || (_decoded_char === 10 || _decoded_char === 13))) {
+        needs_quotes = true;
+        break;
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (!needs_quotes) {
+    return raw;
+  }
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  _M0IPB13StringBuilderPB6Logger11write__char(sb, 34);
+  const _bind$2 = raw.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _string_index = _tmp$2;
+    if (_string_index < _bind$2) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$3 = raw.charCodeAt(_string_index);
+        if (_bind$3 >= 55296 && _bind$3 <= 56319 && (_string_index + 1 | 0) < _bind$2) {
+          const _bind$4 = raw.charCodeAt(_string_index + 1 | 0);
+          if (_bind$4 >= 56320 && _bind$4 <= 57343) {
+            const _tmp$3 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$3 - 55296 | 0, 1024) | 0) + _bind$4 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$3;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$3 = _string_index + 1 | 0;
+            const _p = _bind$3;
+            _decoded_next_string_index = _tmp$3;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$3 = _string_index + 1 | 0;
+          const _p = _bind$3;
+          _decoded_next_string_index = _tmp$3;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      if (_decoded_char === 34) {
+        const _p = "\"\"";
+        sb.val = `${sb.val}${_p}`;
+      } else {
+        _M0IPB13StringBuilderPB6Logger11write__char(sb, _decoded_char);
+      }
+      _tmp$2 = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  _M0IPB13StringBuilderPB6Logger11write__char(sb, 34);
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague15csv__text__cell(value, opts) {
+  const safe = opts.sanitize_formulas && _M0FP27loghinm10moonleague21needs__formula__guard(value) ? `'${value}` : value;
+  return _M0FP27loghinm10moonleague16csv__quote__cell(safe, opts);
+}
+function _M0FP27loghinm10moonleague14csv__num__cell(value, opts) {
+  return _M0FP27loghinm10moonleague16csv__quote__cell(value, opts);
+}
+function _M0FP27loghinm10moonleague15write__csv__row(sb, cells, opts) {
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < cells.len) {
+      if (i > 0) {
+        _M0IPB13StringBuilderPB6Logger11write__char(sb, opts.delimiter);
+      }
+      if (i < 0 || i >= cells.len) {
+        $panic();
+      }
+      const _p = cells.buf[i];
+      sb.val = `${sb.val}${_p}`;
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _p = opts.crlf ? "\r\n" : "\n";
+  sb.val = `${sb.val}${_p}`;
+}
+function _M0FP27loghinm10moonleague26csv__match__status__fields(m) {
+  const _bind = m.status;
+  switch (_bind.$tag) {
+    case 0: {
+      return _M0FP27loghinm10moonleague26csv__match__status__fieldsN5tupleS6487;
+    }
+    case 1: {
+      const _Completed = _bind;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const winner = _h > _a ? m.home : m.away;
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _tmp = _string_builder.val;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a);
+      return { _0: "completed", _1: _tmp, _2: _string_builder$2.val, _3: winner };
+    }
+    default: {
+      const _Forfeit = _bind;
+      const _winner = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _h$2);
+      const _tmp$2 = _string_builder$3.val;
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, _a$2);
+      return { _0: "forfeit", _1: _tmp$2, _2: _string_builder$4.val, _3: _winner };
+    }
+  }
+}
+function _M0FP27loghinm10moonleague28csv__bracket__status__fields(m) {
+  const _bind = m.status;
+  switch (_bind.$tag) {
+    case 0: {
+      return _M0MP27loghinm10moonleague12BracketMatch12is__playable(m) ? _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6502 : _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6503;
+    }
+    case 1: {
+      const _Bye = _bind;
+      const _winner = _Bye._0;
+      return { _0: "bye", _1: "", _2: "", _3: _winner };
+    }
+    case 2: {
+      const _Completed = _bind;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const _bind$2 = _M0MP27loghinm10moonleague12BracketMatch6winner(m);
+      let winner;
+      if (_bind$2 === undefined) {
+        winner = "";
+      } else {
+        const _Some = _bind$2;
+        winner = _Some;
+      }
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _tmp = _string_builder.val;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a);
+      return { _0: "completed", _1: _tmp, _2: _string_builder$2.val, _3: winner };
+    }
+    default: {
+      const _Forfeit = _bind;
+      const _winner$2 = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _h$2);
+      const _tmp$2 = _string_builder$3.val;
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, _a$2);
+      return { _0: "forfeit", _1: _tmp$2, _2: _string_builder$4.val, _3: _winner$2 };
+    }
+  }
+}
+function _M0FP27loghinm10moonleague23csv__de__status__fields(m) {
+  const _bind = m.status;
+  switch (_bind.$tag) {
+    case 0: {
+      return _M0MP27loghinm10moonleague15DoubleElimMatch12is__playable(m) ? _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6522 : _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6523;
+    }
+    case 1: {
+      const _Bye = _bind;
+      const _winner = _Bye._0;
+      return { _0: "bye", _1: "", _2: "", _3: _winner };
+    }
+    case 2: {
+      return _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6524;
+    }
+    case 3: {
+      return _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6525;
+    }
+    case 4: {
+      const _Completed = _bind;
+      const _h = _Completed._0;
+      const _a = _Completed._1;
+      const _bind$2 = _M0MP27loghinm10moonleague15DoubleElimMatch6winner(m);
+      let winner;
+      if (_bind$2 === undefined) {
+        winner = "";
+      } else {
+        const _Some = _bind$2;
+        winner = _Some;
+      }
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, _h);
+      const _tmp = _string_builder.val;
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a);
+      return { _0: "completed", _1: _tmp, _2: _string_builder$2.val, _3: winner };
+    }
+    default: {
+      const _Forfeit = _bind;
+      const _winner$2 = _Forfeit._0;
+      const _h$2 = _Forfeit._1;
+      const _a$2 = _Forfeit._2;
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _h$2);
+      const _tmp$2 = _string_builder$3.val;
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, _a$2);
+      return { _0: "forfeit", _1: _tmp$2, _2: _string_builder$4.val, _3: _winner$2 };
+    }
+  }
+}
+function _M0FP27loghinm10moonleague19csv__de__side__name(side) {
+  switch (side) {
+    case 0: {
+      return "winners";
+    }
+    case 1: {
+      return "losers";
+    }
+    case 2: {
+      return "grand_final";
+    }
+    default: {
+      return "grand_final_reset";
+    }
+  }
+}
+function _M0FP27loghinm10moonleague19csv__de__slot__name(slot) {
+  switch (slot.$tag) {
+    case 2: {
+      const _Team = slot;
+      return _Team._0;
+    }
+    case 1: {
+      return "BYE";
+    }
+    default: {
+      return "";
+    }
+  }
+}
+function _M0FP27loghinm10moonleague30export__standings__csv_2einner(rows, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["rank", "team", "played", "wins", "losses", "forfeit_losses", "points", "games_won", "games_lost", "game_diff"], 10), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < rows.len) {
+      if (i < 0 || i >= rows.len) {
+        $panic();
+      }
+      const r = rows.buf[i];
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, r.rank);
+      const _tmp$2 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+      const _tmp$3 = _M0FP27loghinm10moonleague15csv__text__cell(r.team, options);
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, r.played);
+      const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, r.wins);
+      const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, r.losses);
+      const _tmp$6 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options);
+      const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, r.forfeit_losses);
+      const _tmp$7 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$5.val, options);
+      const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, r.points);
+      const _tmp$8 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$6.val, options);
+      const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, r.games_won);
+      const _tmp$9 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$7.val, options);
+      const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, r.games_lost);
+      const _tmp$10 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$8.val, options);
+      const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, r.game_diff);
+      _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$2, _tmp$3, _tmp$4, _tmp$5, _tmp$6, _tmp$7, _tmp$8, _tmp$9, _tmp$10, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$9.val, options)], 10), options);
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague22export__standings__csv(rows, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0FP27loghinm10moonleague30export__standings__csv_2einner(rows, options);
+}
+function _M0FP27loghinm10moonleague37export__swiss__standings__csv_2einner(rows, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["rank", "seed", "team", "played", "wins", "losses", "byes", "forfeit_losses", "points", "buchholz", "median_buchholz", "games_won", "games_lost", "game_diff"], 14), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < rows.len) {
+      if (i < 0 || i >= rows.len) {
+        $panic();
+      }
+      const r = rows.buf[i];
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, r.rank);
+      const _tmp$2 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, r.seed);
+      const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+      const _tmp$4 = _M0FP27loghinm10moonleague15csv__text__cell(r.team, options);
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, r.played);
+      const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, r.wins);
+      const _tmp$6 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options);
+      const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, r.losses);
+      const _tmp$7 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$5.val, options);
+      const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, r.byes);
+      const _tmp$8 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$6.val, options);
+      const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, r.forfeit_losses);
+      const _tmp$9 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$7.val, options);
+      const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, r.points);
+      const _tmp$10 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$8.val, options);
+      const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, r.buchholz);
+      const _tmp$11 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$9.val, options);
+      const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, r.median_buchholz);
+      const _tmp$12 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$10.val, options);
+      const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, r.games_won);
+      const _tmp$13 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$11.val, options);
+      const _string_builder$12 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, r.games_lost);
+      const _tmp$14 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$12.val, options);
+      const _string_builder$13 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, r.game_diff);
+      _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$2, _tmp$3, _tmp$4, _tmp$5, _tmp$6, _tmp$7, _tmp$8, _tmp$9, _tmp$10, _tmp$11, _tmp$12, _tmp$13, _tmp$14, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$13.val, options)], 14), options);
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague29export__swiss__standings__csv(rows, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0FP27loghinm10moonleague37export__swiss__standings__csv_2einner(rows, options);
+}
+function _M0FP27loghinm10moonleague33export__round__robin__csv_2einner(schedule, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["match_id", "round", "leg", "home", "away", "best_of", "status", "home_score", "away_score", "winner"], 10), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const r = _tmp;
+    if (r < schedule.rounds.len) {
+      const _bind = schedule.rounds;
+      if (r < 0 || r >= _bind.len) {
+        $panic();
+      }
+      const sr = _bind.buf[r];
+      let _tmp$2 = 0;
+      while (true) {
+        const j = _tmp$2;
+        if (j < sr.matches.len) {
+          const _bind$2 = sr.matches;
+          if (j < 0 || j >= _bind$2.len) {
+            $panic();
+          }
+          const m = _bind$2.buf[j];
+          const _bind$3 = _M0FP27loghinm10moonleague26csv__match__status__fields(m);
+          const _status = _bind$3._0;
+          const _hs = _bind$3._1;
+          const _as_ = _bind$3._2;
+          const _winner = _bind$3._3;
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+          const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+          const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+          const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+          const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.leg);
+          const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+          const _tmp$6 = _M0FP27loghinm10moonleague15csv__text__cell(m.home, options);
+          const _tmp$7 = _M0FP27loghinm10moonleague15csv__text__cell(m.away, options);
+          const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+          _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$3, _tmp$4, _tmp$5, _tmp$6, _tmp$7, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options)], 10), options);
+          _tmp$2 = j + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const _bind$2 = sr.bye_team;
+      if (_bind$2 === undefined) {
+      } else {
+        const _Some = _bind$2;
+        const _team = _Some;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+        const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+        const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, sr.leg);
+        const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+        const _tmp$5 = _M0FP27loghinm10moonleague15csv__text__cell(_team, options);
+        const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, schedule.format.best_of);
+        _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["", _tmp$3, _tmp$4, _tmp$5, "BYE", _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options), "bye", "", "", _M0FP27loghinm10moonleague15csv__text__cell(_team, options)], 10), options);
+      }
+      _tmp = r + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague26export__swiss__csv_2einner(tournament, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["match_id", "round", "home", "away", "best_of", "status", "home_score", "away_score", "winner"], 9), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const r = _tmp;
+    if (r < tournament.rounds.len) {
+      const _bind = tournament.rounds;
+      if (r < 0 || r >= _bind.len) {
+        $panic();
+      }
+      const sr = _bind.buf[r];
+      let _tmp$2 = 0;
+      while (true) {
+        const j = _tmp$2;
+        if (j < sr.matches.len) {
+          const _bind$2 = sr.matches;
+          if (j < 0 || j >= _bind$2.len) {
+            $panic();
+          }
+          const m = _bind$2.buf[j];
+          const _bind$3 = _M0FP27loghinm10moonleague26csv__match__status__fields(m);
+          const _status = _bind$3._0;
+          const _hs = _bind$3._1;
+          const _as_ = _bind$3._2;
+          const _winner = _bind$3._3;
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+          const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+          const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+          const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+          const _tmp$5 = _M0FP27loghinm10moonleague15csv__text__cell(m.home, options);
+          const _tmp$6 = _M0FP27loghinm10moonleague15csv__text__cell(m.away, options);
+          const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.format.best_of);
+          _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$3, _tmp$4, _tmp$5, _tmp$6, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options)], 9), options);
+          _tmp$2 = j + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const _bind$2 = sr.bye_team;
+      if (_bind$2 === undefined) {
+      } else {
+        const _Some = _bind$2;
+        const _team = _Some;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+        const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+        const _tmp$4 = _M0FP27loghinm10moonleague15csv__text__cell(_team, options);
+        const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, tournament.format.best_of);
+        _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["", _tmp$3, _tmp$4, "BYE", _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options), "bye", "", "", _M0FP27loghinm10moonleague15csv__text__cell(_team, options)], 9), options);
+      }
+      _tmp = r + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague28export__bracket__csv_2einner(bracket, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["match_id", "round", "round_name", "position", "home", "away", "best_of", "status", "home_score", "away_score", "winner", "next_match_id", "next_slot"], 13), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < bracket.matches.len) {
+      const _bind = bracket.matches;
+      if (i < 0 || i >= _bind.len) {
+        $panic();
+      }
+      const m = _bind.buf[i];
+      const _bind$2 = _M0FP27loghinm10moonleague28csv__bracket__status__fields(m);
+      const _status = _bind$2._0;
+      const _hs = _bind$2._1;
+      const _as_ = _bind$2._2;
+      const _winner = _bind$2._3;
+      const missing_label = _M0MP27loghinm10moonleague12BracketMatch7is__bye(m) ? "BYE" : "";
+      const _bind$3 = m.home;
+      let home;
+      if (_bind$3 === undefined) {
+        home = missing_label;
+      } else {
+        const _Some = _bind$3;
+        home = _Some;
+      }
+      const _bind$4 = m.away;
+      let away;
+      if (_bind$4 === undefined) {
+        away = missing_label;
+      } else {
+        const _Some = _bind$4;
+        away = _Some;
+      }
+      let next_id;
+      let next_slot;
+      _L: {
+        const _bind$5 = m.next_match_id;
+        if (_bind$5 === undefined) {
+          next_id = "";
+          next_slot = "";
+          break _L;
+        } else {
+          const _Some = _bind$5;
+          const _nid = _Some;
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder, _nid);
+          next_id = _string_builder.val;
+          next_slot = m.next_is_home ? "home" : "away";
+          break _L;
+        }
+      }
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+      const _tmp$2 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+      const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+      const _tmp$4 = _M0FP27loghinm10moonleague15csv__text__cell(_M0MP27loghinm10moonleague24SingleEliminationBracket11round__name(bracket, m.round), options);
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.position);
+      const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+      const _tmp$6 = _M0FP27loghinm10moonleague15csv__text__cell(home, options);
+      const _tmp$7 = _M0FP27loghinm10moonleague15csv__text__cell(away, options);
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+      _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$2, _tmp$3, _tmp$4, _tmp$5, _tmp$6, _tmp$7, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options), _M0FP27loghinm10moonleague14csv__num__cell(next_id, options), _M0FP27loghinm10moonleague15csv__text__cell(next_slot, options)], 13), options);
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague40export__double__elimination__csv_2einner(bracket, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["match_id", "side", "round", "round_name", "position", "home", "away", "best_of", "status", "home_score", "away_score", "winner", "winner_next_match_id", "loser_next_match_id"], 14), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < bracket.matches.len) {
+      const _bind = bracket.matches;
+      if (i < 0 || i >= _bind.len) {
+        $panic();
+      }
+      const m = _bind.buf[i];
+      const _bind$2 = _M0FP27loghinm10moonleague23csv__de__status__fields(m);
+      const _status = _bind$2._0;
+      const _hs = _bind$2._1;
+      const _as_ = _bind$2._2;
+      const _winner = _bind$2._3;
+      const _bind$3 = m.winner_next_match_id;
+      let w_next;
+      if (_bind$3 === undefined) {
+        w_next = "";
+      } else {
+        const _Some = _bind$3;
+        const _nid = _Some;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, _nid);
+        w_next = _string_builder.val;
+      }
+      const _bind$4 = m.loser_next_match_id;
+      let l_next;
+      if (_bind$4 === undefined) {
+        l_next = "";
+      } else {
+        const _Some = _bind$4;
+        const _nid = _Some;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, _nid);
+        l_next = _string_builder.val;
+      }
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+      const _tmp$2 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+      const _tmp$3 = _M0FP27loghinm10moonleague15csv__text__cell(_M0FP27loghinm10moonleague19csv__de__side__name(m.side), options);
+      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+      const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+      const _tmp$5 = _M0FP27loghinm10moonleague15csv__text__cell(_M0MP27loghinm10moonleague24DoubleEliminationBracket11round__name(bracket, m.side, m.round), options);
+      const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.position);
+      const _tmp$6 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+      const _tmp$7 = _M0FP27loghinm10moonleague15csv__text__cell(_M0FP27loghinm10moonleague19csv__de__slot__name(m.home), options);
+      const _tmp$8 = _M0FP27loghinm10moonleague15csv__text__cell(_M0FP27loghinm10moonleague19csv__de__slot__name(m.away), options);
+      const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+      _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$2, _tmp$3, _tmp$4, _tmp$5, _tmp$6, _tmp$7, _tmp$8, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options), _M0FP27loghinm10moonleague14csv__num__cell(w_next, options), _M0FP27loghinm10moonleague14csv__num__cell(l_next, options)], 14), options);
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague33export__group__stage__csv_2einner(tournament, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["stage", "group", "side", "match_id", "round", "round_name", "leg", "position", "home", "away", "best_of", "status", "home_score", "away_score", "winner"], 15), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const gi = _tmp;
+    if (gi < tournament.groups.len) {
+      const _bind = tournament.groups;
+      if (gi < 0 || gi >= _bind.len) {
+        $panic();
+      }
+      const g = _bind.buf[gi];
+      let _tmp$2 = 0;
+      while (true) {
+        const r = _tmp$2;
+        if (r < g.schedule.rounds.len) {
+          const _bind$2 = g.schedule.rounds;
+          if (r < 0 || r >= _bind$2.len) {
+            $panic();
+          }
+          const sr = _bind$2.buf[r];
+          let _tmp$3 = 0;
+          while (true) {
+            const j = _tmp$3;
+            if (j < sr.matches.len) {
+              const _bind$3 = sr.matches;
+              if (j < 0 || j >= _bind$3.len) {
+                $panic();
+              }
+              const m = _bind$3.buf[j];
+              const _bind$4 = _M0FP27loghinm10moonleague26csv__match__status__fields(m);
+              const _status = _bind$4._0;
+              const _hs = _bind$4._1;
+              const _as_ = _bind$4._2;
+              const _winner = _bind$4._3;
+              const _tmp$4 = _M0FP27loghinm10moonleague15csv__text__cell(g.name, options);
+              const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+              const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+              const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+              const _tmp$6 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+              const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, g.name);
+              const _p = " Round ";
+              _string_builder$3.val = `${_string_builder$3.val}${_p}`;
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.round);
+              const _tmp$7 = _M0FP27loghinm10moonleague15csv__text__cell(_string_builder$3.val, options);
+              const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.leg);
+              const _tmp$8 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options);
+              const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, j + 1 | 0);
+              const _tmp$9 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$5.val, options);
+              const _tmp$10 = _M0FP27loghinm10moonleague15csv__text__cell(m.home, options);
+              const _tmp$11 = _M0FP27loghinm10moonleague15csv__text__cell(m.away, options);
+              const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+              _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, m.format.best_of);
+              _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["group_stage", _tmp$4, "group", _tmp$5, _tmp$6, _tmp$7, _tmp$8, _tmp$9, _tmp$10, _tmp$11, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$6.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options)], 15), options);
+              _tmp$3 = j + 1 | 0;
+              continue;
+            } else {
+              break;
+            }
+          }
+          const _bind$3 = sr.bye_team;
+          if (_bind$3 === undefined) {
+          } else {
+            const _Some = _bind$3;
+            const _team = _Some;
+            const _tmp$4 = _M0FP27loghinm10moonleague15csv__text__cell(g.name, options);
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder, sr.round);
+            const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+            const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, g.name);
+            const _p = " Round ";
+            _string_builder$2.val = `${_string_builder$2.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, sr.round);
+            const _tmp$6 = _M0FP27loghinm10moonleague15csv__text__cell(_string_builder$2.val, options);
+            const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, sr.leg);
+            const _tmp$7 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+            const _tmp$8 = _M0FP27loghinm10moonleague15csv__text__cell(_team, options);
+            const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, g.schedule.format.best_of);
+            _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["group_stage", _tmp$4, "group", "", _tmp$5, _tmp$6, _tmp$7, "", _tmp$8, "BYE", _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options), "bye", "", "", _M0FP27loghinm10moonleague15csv__text__cell(_team, options)], 15), options);
+          }
+          _tmp$2 = r + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp = gi + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind = tournament.playoffs;
+  if (_bind === undefined) {
+  } else {
+    const _Some = _bind;
+    const _x = _Some;
+    if (_x.$tag === 0) {
+      const _Single = _x;
+      const _b = _Single._0;
+      let _tmp$2 = 0;
+      while (true) {
+        const i = _tmp$2;
+        if (i < _b.matches.len) {
+          const _bind$2 = _b.matches;
+          if (i < 0 || i >= _bind$2.len) {
+            $panic();
+          }
+          const m = _bind$2.buf[i];
+          const _bind$3 = _M0FP27loghinm10moonleague28csv__bracket__status__fields(m);
+          const _status = _bind$3._0;
+          const _hs = _bind$3._1;
+          const _as_ = _bind$3._2;
+          const _winner = _bind$3._3;
+          const missing_label = _M0MP27loghinm10moonleague12BracketMatch7is__bye(m) ? "BYE" : "";
+          const _bind$4 = m.home;
+          let home;
+          if (_bind$4 === undefined) {
+            home = missing_label;
+          } else {
+            const _Some$2 = _bind$4;
+            home = _Some$2;
+          }
+          const _bind$5 = m.away;
+          let away;
+          if (_bind$5 === undefined) {
+            away = missing_label;
+          } else {
+            const _Some$2 = _bind$5;
+            away = _Some$2;
+          }
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+          const _tmp$3 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+          const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+          const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+          const _tmp$5 = _M0FP27loghinm10moonleague15csv__text__cell(_M0MP27loghinm10moonleague24SingleEliminationBracket11round__name(_b, m.round), options);
+          const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.position);
+          const _tmp$6 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+          const _tmp$7 = _M0FP27loghinm10moonleague15csv__text__cell(home, options);
+          const _tmp$8 = _M0FP27loghinm10moonleague15csv__text__cell(away, options);
+          const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+          _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["playoffs", "", "single", _tmp$3, _tmp$4, _tmp$5, "1", _tmp$6, _tmp$7, _tmp$8, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options)], 15), options);
+          _tmp$2 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+    } else {
+      const _Double = _x;
+      const _b = _Double._0;
+      let _tmp$2 = 0;
+      while (true) {
+        const i = _tmp$2;
+        if (i < _b.matches.len) {
+          const _bind$2 = _b.matches;
+          if (i < 0 || i >= _bind$2.len) {
+            $panic();
+          }
+          const m = _bind$2.buf[i];
+          const _bind$3 = _M0FP27loghinm10moonleague23csv__de__status__fields(m);
+          const _status = _bind$3._0;
+          const _hs = _bind$3._1;
+          const _as_ = _bind$3._2;
+          const _winner = _bind$3._3;
+          const _tmp$3 = _M0FP27loghinm10moonleague15csv__text__cell(_M0FP27loghinm10moonleague19csv__de__side__name(m.side), options);
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder, m.id);
+          const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+          const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, m.round);
+          const _tmp$5 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+          const _tmp$6 = _M0FP27loghinm10moonleague15csv__text__cell(_M0MP27loghinm10moonleague24DoubleEliminationBracket11round__name(_b, m.side, m.round), options);
+          const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, m.position);
+          const _tmp$7 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+          const _tmp$8 = _M0FP27loghinm10moonleague15csv__text__cell(_M0FP27loghinm10moonleague19csv__de__slot__name(m.home), options);
+          const _tmp$9 = _M0FP27loghinm10moonleague15csv__text__cell(_M0FP27loghinm10moonleague19csv__de__slot__name(m.away), options);
+          const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, m.format.best_of);
+          _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["playoffs", "", _tmp$3, _tmp$4, _tmp$5, _tmp$6, "1", _tmp$7, _tmp$8, _tmp$9, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options), _M0FP27loghinm10moonleague15csv__text__cell(_status, options), _M0FP27loghinm10moonleague14csv__num__cell(_hs, options), _M0FP27loghinm10moonleague14csv__num__cell(_as_, options), _M0FP27loghinm10moonleague15csv__text__cell(_winner, options)], 15), options);
+          _tmp$2 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+    }
+  }
+  return sb.val;
+}
+function _M0FP27loghinm10moonleague44export__group__stage__standings__csv_2einner(tournament, options) {
+  const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  if (options.include_header) {
+    _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE(["group", "rank", "team", "played", "wins", "losses", "forfeit_losses", "points", "games_won", "games_lost", "game_diff"], 11), options);
+  }
+  let _tmp = 0;
+  while (true) {
+    const gi = _tmp;
+    if (gi < tournament.groups.len) {
+      const _bind = tournament.groups;
+      if (gi < 0 || gi >= _bind.len) {
+        $panic();
+      }
+      const g = _bind.buf[gi];
+      const _bind$2 = _M0MP27loghinm10moonleague20GroupStageTournament16group__standings(tournament, g.index);
+      let rows;
+      if (_bind$2.$tag === 1) {
+        const _Ok = _bind$2;
+        rows = _Ok._0;
+      } else {
+        const _Err = _bind$2;
+        const _err = _Err._0;
+        return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE3Err(_err);
+      }
+      let _tmp$2 = 0;
+      while (true) {
+        const i = _tmp$2;
+        if (i < rows.len) {
+          if (i < 0 || i >= rows.len) {
+            $panic();
+          }
+          const r = rows.buf[i];
+          const _tmp$3 = _M0FP27loghinm10moonleague15csv__text__cell(g.name, options);
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder, r.rank);
+          const _tmp$4 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder.val, options);
+          const _tmp$5 = _M0FP27loghinm10moonleague15csv__text__cell(r.team, options);
+          const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, r.played);
+          const _tmp$6 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$2.val, options);
+          const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, r.wins);
+          const _tmp$7 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$3.val, options);
+          const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, r.losses);
+          const _tmp$8 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$4.val, options);
+          const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, r.forfeit_losses);
+          const _tmp$9 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$5.val, options);
+          const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, r.points);
+          const _tmp$10 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$6.val, options);
+          const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, r.games_won);
+          const _tmp$11 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$7.val, options);
+          const _string_builder$8 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$8, r.games_lost);
+          const _tmp$12 = _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$8.val, options);
+          const _string_builder$9 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          _M0MPB13StringBuilder13write__objectGiE(_string_builder$9, r.game_diff);
+          _M0FP27loghinm10moonleague15write__csv__row(sb, new _M0TPB5ArrayGsE([_tmp$3, _tmp$4, _tmp$5, _tmp$6, _tmp$7, _tmp$8, _tmp$9, _tmp$10, _tmp$11, _tmp$12, _M0FP27loghinm10moonleague14csv__num__cell(_string_builder$9.val, options)], 11), options);
+          _tmp$2 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp = gi + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return new _M0DTPB6ResultGsRP27loghinm10moonleague11LeagueErrorE2Ok(sb.val);
+}
+function _M0MP27loghinm10moonleague18RoundRobinSchedule15to__csv_2einner(self, options) {
+  return _M0FP27loghinm10moonleague33export__round__robin__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague18RoundRobinSchedule7to__csv(self, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0MP27loghinm10moonleague18RoundRobinSchedule15to__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague15SwissTournament15to__csv_2einner(self, options) {
+  return _M0FP27loghinm10moonleague26export__swiss__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague15SwissTournament7to__csv(self, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0MP27loghinm10moonleague15SwissTournament15to__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague24SingleEliminationBracket15to__csv_2einner(self, options) {
+  return _M0FP27loghinm10moonleague28export__bracket__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague24SingleEliminationBracket7to__csv(self, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0MP27loghinm10moonleague24SingleEliminationBracket15to__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague24DoubleEliminationBracket15to__csv_2einner(self, options) {
+  return _M0FP27loghinm10moonleague40export__double__elimination__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague24DoubleEliminationBracket7to__csv(self, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0MP27loghinm10moonleague24DoubleEliminationBracket15to__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague20GroupStageTournament15to__csv_2einner(self, options) {
+  return _M0FP27loghinm10moonleague33export__group__stage__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague20GroupStageTournament7to__csv(self, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0MP27loghinm10moonleague20GroupStageTournament15to__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague20GroupStageTournament26to__standings__csv_2einner(self, options) {
+  return _M0FP27loghinm10moonleague44export__group__stage__standings__csv_2einner(self, options);
+}
+function _M0MP27loghinm10moonleague20GroupStageTournament18to__standings__csv(self, options$46$opt) {
+  let options;
+  if (options$46$opt === undefined) {
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+  } else {
+    const _Some = options$46$opt;
+    options = _Some;
+  }
+  return _M0MP27loghinm10moonleague20GroupStageTournament26to__standings__csv_2einner(self, options);
+}
 function _M0FP27loghinm10moonleague15stringify__json(json, indent) {
   if (indent === undefined) {
     return _M0MPC14json4Json17stringify_2einner(json, false, 0, undefined);
@@ -19927,10 +22857,10 @@ function _M0FP27loghinm10moonleague13expect__int32(val, path) {
 function _M0FP27loghinm10moonleague12expect__bool(val, path) {
   switch (val.$tag) {
     case 1: {
-      return _M0FP27loghinm10moonleague12expect__boolN6constrS6000;
+      return _M0FP27loghinm10moonleague12expect__boolN6constrS6859;
     }
     case 2: {
-      return _M0FP27loghinm10moonleague12expect__boolN6constrS6001;
+      return _M0FP27loghinm10moonleague12expect__boolN6constrS6860;
     }
     default: {
       return new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema(path, "expected boolean"));
@@ -20067,22 +22997,22 @@ function _M0FP27loghinm10moonleague22tiebreaker__to__string(tb) {
 function _M0FP27loghinm10moonleague24tiebreaker__from__string(s, path) {
   switch (s) {
     case "MatchPoints": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6044;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6903;
     }
     case "MatchWins": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6045;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6904;
     }
     case "GameDiff": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6046;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6905;
     }
     case "GamesWon": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6047;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6906;
     }
     case "HeadToHead": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6048;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6907;
     }
     case "NameAsc": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6049;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6908;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -22659,31 +25589,31 @@ function _M0FP27loghinm10moonleague29swiss__tiebreaker__to__string(tb) {
 function _M0FP27loghinm10moonleague31swiss__tiebreaker__from__string(s, path) {
   switch (s) {
     case "MatchPoints": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6941;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7800;
     }
     case "Buchholz": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6942;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7801;
     }
     case "MedianBuchholz": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6943;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7802;
     }
     case "MatchWins": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6944;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7803;
     }
     case "GameDiff": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6945;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7804;
     }
     case "GamesWon": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6946;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7805;
     }
     case "HeadToHead": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6947;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7806;
     }
     case "SeedAsc": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6948;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7807;
     }
     case "NameAsc": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS6949;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7808;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -23655,16 +26585,16 @@ function _M0FP27loghinm10moonleague25bracket__side__to__string(side) {
 function _M0FP27loghinm10moonleague27bracket__side__from__string(s, path) {
   switch (s) {
     case "Winners": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7282;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8141;
     }
     case "Losers": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7283;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8142;
     }
     case "GrandFinal": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7284;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8143;
     }
     case "GrandFinalReset": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS7285;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8144;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -24452,9 +27382,9 @@ function _M0FP27loghinm10moonleague33decode__double__elimination__json(input) {
       break;
     }
   }
-  _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS7417);
+  _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8276);
   if (allow_reset) {
-    _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS7418);
+    _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8277);
   }
   if (m_arr.len !== expected_coords.len) {
     const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -25514,7 +28444,7 @@ function _M0MP27loghinm10moonleague24DoubleEliminationBracket16to__json__string(
   return _M0FP27loghinm10moonleague33encode__double__elimination__json(self, indent);
 }
 function _M0FP27loghinm10moonleague21prefix__schema__error(err, prefix) {
-  if (err.$tag === 23) {
+  if (err.$tag === 24) {
     const _InvalidSchema = err;
     const _path = _InvalidSchema._0;
     const _detail = _InvalidSchema._1;
@@ -26133,7 +29063,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
         const _err = _Err._0;
         return new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_err);
       }
-      if (_M0IPC16string10StringViewPB2Eq5equal(_M0MPC16string6String4trim(name, undefined), _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS7966)) {
+      if (_M0IPC16string10StringViewPB2Eq5equal(_M0MPC16string6String4trim(name, undefined), _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS8825)) {
         const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
         _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, gp);
         const _p$3 = ".name";
@@ -26363,12 +29293,12 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
   let playoffs;
   if (playoffs_json.$tag === 0) {
     if (playoff_seeds.len !== 0) {
-      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7968;
+      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8827;
     }
     playoffs = undefined;
   } else {
     if (!all_groups_complete) {
-      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7970;
+      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8829;
     }
     if (playoff_seeds.len !== expected_qualifiers) {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -26412,7 +29342,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
     }
     const expected_seeds = _M0FP27loghinm10moonleague37compute__cross__group__playoff__seeds(all_rows, config.advance_per_group);
     if (_M0IP016_24default__implPB2Eq10not__equalGRPB5ArrayGsEE(playoff_seeds, expected_seeds)) {
-      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7972;
+      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8831;
     }
     const _bind$17 = _M0FP27loghinm10moonleague14expect__object(playoffs_json, "$.playoffs");
     let pobj;
@@ -26460,7 +29390,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               return new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague21prefix__schema__error(_err, "$.playoffs.bracket"));
             }
             if (b.teams.len !== playoff_seeds.len) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7974;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8833;
             }
             let _tmp$5 = 0;
             while (true) {
@@ -26496,10 +29426,10 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               }
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.format, config.playoff_series_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7976;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8835;
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.finals_format, config.playoff_finals_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7978;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8837;
             }
             playoffs = new _M0DTP27loghinm10moonleague14PlayoffBracket6Single(b);
           } else {
@@ -26520,7 +29450,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               return new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague21prefix__schema__error(_err, "$.playoffs.bracket"));
             }
             if (b.teams.len !== playoff_seeds.len) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7980;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8839;
             }
             let _tmp$5 = 0;
             while (true) {
@@ -26556,14 +29486,14 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               }
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.format, config.playoff_series_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7982;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8841;
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.finals_format, config.playoff_finals_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7984;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8843;
             }
             const _p = b.allow_reset;
             if (!(_p === _allow_reset)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS7986;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8845;
             }
             playoffs = new _M0DTP27loghinm10moonleague14PlayoffBracket6Double(b);
           } else {
@@ -26646,6 +29576,26 @@ function _M0FP37loghinm10moonleague11web__bridge9int__json(n) {
   const _p = n + 0;
   const _p$2 = undefined;
   return new _M0DTPC14json4Json6Number(_p, _p$2);
+}
+function _M0FP37loghinm10moonleague11web__bridge19demo__ical__options(title) {
+  const _bind = _M0MP27loghinm10moonleague11UtcDateTime3new(2026, 12, 30, 12, 0, 0);
+  let start;
+  if (_bind.$tag === 1) {
+    const _Ok = _bind;
+    start = _Ok._0;
+  } else {
+    start = $panic("unreachable valid demo UtcDateTime");
+  }
+  return _M0MP27loghinm10moonleague11IcalOptions15default_2einner(start, title, undefined);
+}
+function _M0FP37loghinm10moonleague11web__bridge22ical__result__to__json(res) {
+  if (res.$tag === 1) {
+    const _Ok = res;
+    const _ics = _Ok._0;
+    return new _M0DTPC14json4Json6String(_ics);
+  } else {
+    return _M0DTPC14json4Json4Null__;
+  }
 }
 function _M0FP37loghinm10moonleague11web__bridge17svg__options__for(theme, title) {
   const _p = _M0MPC16string6String4trim(title, undefined);
@@ -26786,7 +29736,7 @@ function _M0FP37loghinm10moonleague11web__bridge11slot__label(slot) {
       return _name;
     }
     case 1: {
-      return _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS8234;
+      return _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS9100;
     }
     default: {
       return undefined;
@@ -27032,10 +29982,14 @@ function _M0FP37loghinm10moonleague11web__bridge25build__single__elim__view(b, t
   const _p$3 = "single_elim";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$3));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$4 = _M0MP27loghinm10moonleague24SingleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS8271);
+  const _p$4 = _M0MP27loghinm10moonleague24SingleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS9137);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$4));
   const _p$5 = _M0MP27loghinm10moonleague24SingleEliminationBracket12to__markdown(b);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(_p$5));
+  const _p$6 = _M0MP27loghinm10moonleague24SingleEliminationBracket7to__csv(b, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "csv", new _M0DTPC14json4Json6String(_p$6));
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "standings_csv", _M0DTPC14json4Json4Null__);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "ical", _M0FP37loghinm10moonleague11web__bridge22ical__result__to__json(_M0MP27loghinm10moonleague24SingleEliminationBracket8to__ical(b, _M0FP37loghinm10moonleague11web__bridge19demo__ical__options(effective_title))));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "svg", new _M0DTPC14json4Json6String(svg));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "summary", new _M0DTPC14json4Json6Object(summary));
   return _M0FP37loghinm10moonleague11web__bridge8ok__json(new _M0DTPC14json4Json6Object(data));
@@ -27110,10 +30064,14 @@ function _M0FP37loghinm10moonleague11web__bridge25build__double__elim__view(b, t
   const _p$5 = "double_elim";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$5));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$6 = _M0MP27loghinm10moonleague24DoubleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS8287);
+  const _p$6 = _M0MP27loghinm10moonleague24DoubleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS9153);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$6));
   const _p$7 = _M0MP27loghinm10moonleague24DoubleEliminationBracket12to__markdown(b);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(_p$7));
+  const _p$8 = _M0MP27loghinm10moonleague24DoubleEliminationBracket7to__csv(b, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "csv", new _M0DTPC14json4Json6String(_p$8));
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "standings_csv", _M0DTPC14json4Json4Null__);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "ical", _M0FP37loghinm10moonleague11web__bridge22ical__result__to__json(_M0MP27loghinm10moonleague24DoubleEliminationBracket8to__ical(b, _M0FP37loghinm10moonleague11web__bridge19demo__ical__options(effective_title))));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "svg", new _M0DTPC14json4Json6String(svg));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "summary", new _M0DTPC14json4Json6Object(summary));
   return _M0FP37loghinm10moonleague11web__bridge8ok__json(new _M0DTPC14json4Json6Object(data));
@@ -27359,15 +30317,28 @@ function _M0FP37loghinm10moonleague11web__bridge25build__group__stage__view(gs, 
   _M0MPB3Map3setGsRPC14json4JsonE(summary, "total_matches", _M0FP37loghinm10moonleague11web__bridge9int__json(group_total + playoff_total | 0));
   _M0MPB3Map3setGsRPC14json4JsonE(summary, "groups", new _M0DTPC14json4Json5Array(groups_arr));
   _M0MPB3Map3setGsRPC14json4JsonE(summary, "matches", playoff_matches_json);
-  const _bind$5 = [];
-  const data = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$5, 0, 0), undefined);
+  const _bind$5 = _M0MP27loghinm10moonleague20GroupStageTournament18to__standings__csv(gs, undefined);
+  let standings_csv_json;
+  if (_bind$5.$tag === 1) {
+    const _Ok = _bind$5;
+    const _s = _Ok._0;
+    standings_csv_json = new _M0DTPC14json4Json6String(_s);
+  } else {
+    standings_csv_json = _M0DTPC14json4Json4Null__;
+  }
+  const _bind$6 = [];
+  const data = _M0MPB3Map3MapGsRPC14json4JsonE(new _M0TPB9ArrayViewGUsRPC14json4JsonEE(_bind$6, 0, 0), undefined);
   const _p$8 = "group_stage";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$8));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$9 = _M0MP27loghinm10moonleague20GroupStageTournament16to__json__string(gs, _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS8304);
+  const _p$9 = _M0MP27loghinm10moonleague20GroupStageTournament16to__json__string(gs, _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS9170);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$9));
   const _p$10 = _M0MP27loghinm10moonleague20GroupStageTournament12to__markdown(gs);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(_p$10));
+  const _p$11 = _M0MP27loghinm10moonleague20GroupStageTournament7to__csv(gs, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "csv", new _M0DTPC14json4Json6String(_p$11));
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "standings_csv", standings_csv_json);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "ical", _M0FP37loghinm10moonleague11web__bridge22ical__result__to__json(_M0MP27loghinm10moonleague20GroupStageTournament8to__ical(gs, _M0FP37loghinm10moonleague11web__bridge19demo__ical__options(effective_title))));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "svg", svg_json);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "summary", new _M0DTPC14json4Json6Object(summary));
   return _M0FP37loghinm10moonleague11web__bridge8ok__json(new _M0DTPC14json4Json6Object(data));
@@ -27489,9 +30460,14 @@ function _M0FP37loghinm10moonleague11web__bridge18build__swiss__view(t, title) {
   const _p$3 = "swiss";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$3));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$4 = _M0MP27loghinm10moonleague15SwissTournament16to__json__string(t, _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS8371);
+  const _p$4 = _M0MP27loghinm10moonleague15SwissTournament16to__json__string(t, _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS9241);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$4));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(full_md));
+  const _p$5 = _M0MP27loghinm10moonleague15SwissTournament7to__csv(t, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "csv", new _M0DTPC14json4Json6String(_p$5));
+  const _p$6 = _M0FP27loghinm10moonleague29export__swiss__standings__csv(rows, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "standings_csv", new _M0DTPC14json4Json6String(_p$6));
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "ical", _M0FP37loghinm10moonleague11web__bridge22ical__result__to__json(_M0MP27loghinm10moonleague15SwissTournament8to__ical(t, _M0FP37loghinm10moonleague11web__bridge19demo__ical__options(effective_title))));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "svg", _M0DTPC14json4Json4Null__);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "summary", new _M0DTPC14json4Json6Object(summary));
   return _M0FP37loghinm10moonleague11web__bridge8ok__json(new _M0DTPC14json4Json6Object(data));
@@ -27624,9 +30600,14 @@ function _M0FP37loghinm10moonleague11web__bridge25build__round__robin__view(rr, 
   const _p$4 = "round_robin";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$4));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$5 = _M0MP27loghinm10moonleague18RoundRobinSchedule16to__json__string(rr, _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS8406);
+  const _p$5 = _M0MP27loghinm10moonleague18RoundRobinSchedule16to__json__string(rr, _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS9276);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$5));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(full_md));
+  const _p$6 = _M0MP27loghinm10moonleague18RoundRobinSchedule7to__csv(rr, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "csv", new _M0DTPC14json4Json6String(_p$6));
+  const _p$7 = _M0FP27loghinm10moonleague22export__standings__csv(rows, undefined);
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "standings_csv", new _M0DTPC14json4Json6String(_p$7));
+  _M0MPB3Map3setGsRPC14json4JsonE(data, "ical", _M0FP37loghinm10moonleague11web__bridge22ical__result__to__json(_M0MP27loghinm10moonleague18RoundRobinSchedule8to__ical(rr, _M0FP37loghinm10moonleague11web__bridge19demo__ical__options(effective_title))));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "svg", _M0DTPC14json4Json4Null__);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "summary", new _M0DTPC14json4Json6Object(summary));
   return _M0FP37loghinm10moonleague11web__bridge8ok__json(new _M0DTPC14json4Json6Object(data));
@@ -27712,7 +30693,7 @@ function _M0FP37loghinm10moonleague11web__bridge16get__opt__string(obj, key, def
   return default$$;
 }
 function _M0FP37loghinm10moonleague11web__bridge15engine__version() {
-  return "0.5.0";
+  return "0.6.0";
 }
 function _M0FP37loghinm10moonleague11web__bridge15schema__version() {
   return 1;
@@ -27826,7 +30807,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge25build__group__stage__view(gs, theme, "MoonLeague — 8-Team Group Stage → Playoffs");
     }
     case "double_elim_reset_6": {
-      const _bind$6 = _M0FP27loghinm10moonleague44generate__double__elimination__with__options(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3588, true);
+      const _bind$6 = _M0FP27loghinm10moonleague44generate__double__elimination__with__options(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591, true);
       let de;
       if (_bind$6.$tag === 1) {
         const _Ok = _bind$6;
@@ -27887,7 +30868,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge25build__double__elim__view(de, theme, "MoonLeague — 6-Team Double-Elimination (Reset Ready)");
     }
     case "single_elim_8": {
-      const _bind$7 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "HLE", "G2", "TES", "TL", "FLY"], 8), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3588);
+      const _bind$7 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "HLE", "G2", "TES", "TL", "FLY"], 8), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591);
       let b;
       if (_bind$7.$tag === 1) {
         const _Ok = _bind$7;
@@ -27922,7 +30903,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge25build__single__elim__view(b, theme, "MoonLeague — 8-Team Single-Elimination Playoffs");
     }
     case "swiss_6": {
-      const _bind$10 = _M0FP27loghinm10moonleague15generate__swiss(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), 3, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, _M0MP27loghinm10moonleague11SwissConfig7default());
+      const _bind$10 = _M0FP27loghinm10moonleague15generate__swiss(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), 3, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague11SwissConfig7default());
       let sw;
       if (_bind$10.$tag === 1) {
         const _Ok = _bind$10;
@@ -27937,7 +30918,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
         $panic();
       }
       const r1 = _bind$11.buf[0].matches;
-      let scores_buf = [_M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS8479, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS8480, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS8481];
+      let scores_buf = [_M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9349, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9350, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9351];
       let scores_len = 3;
       let _tmp$7 = 0;
       while (true) {
@@ -28004,7 +30985,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge18build__swiss__view(sw, "MoonLeague — 6-Team Swiss-System (Round 2 Live)");
     }
     case "round_robin_5": {
-      const _bind$15 = _M0FP27loghinm10moonleague22generate__round__robin(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL"], 5), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, false);
+      const _bind$15 = _M0FP27loghinm10moonleague22generate__round__robin(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL"], 5), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, false);
       let rr;
       if (_bind$15.$tag === 1) {
         const _Ok = _bind$15;
@@ -28832,7 +31813,7 @@ function _M0FP37loghinm10moonleague11web__bridge20advance__stage__json(kind, sta
                   if (_bind$4.$tag === 1) {
                     const _Ok$3 = _bind$4;
                     const _seeds = _Ok$3._0;
-                    const _bind$5 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(_seeds, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3587, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3588);
+                    const _bind$5 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(_seeds, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591);
                     if (_bind$5.$tag === 1) {
                       const _Ok$4 = _bind$5;
                       const _b = _Ok$4._0;

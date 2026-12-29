@@ -16,7 +16,7 @@
         <div class="brand-copy">
           <div class="brand-title-row">
             <h1>MoonLeague</h1>
-            <span class="pill pill-accent" id="engine-version">v0.5.0</span>
+            <span class="pill pill-accent" id="engine-version">v0.6.0</span>
             <span class="pill pill-subtle" data-i18n="badgeZeroBackend">纯前端 · 零后端</span>
           </div>
           <p class="brand-sub" data-i18n="tagline">纯 MoonBit 赛程引擎实时驱动 · 内置 SVG 渲染与零 panic 边界守卫</p>
@@ -214,13 +214,15 @@ FLY</textarea>
       <!-- Collapsible Data / Exports / Strict JSON Verification -->
       <details class="panel collapsible" id="export-panel">
         <summary class="collapsible-summary">
-          <span class="summary-title" data-i18n="exportTitle">导出与严格 JSON v1 状态校验（SVG / Markdown / JSON）</span>
+          <span class="summary-title" data-i18n="exportTitle">导出与严格 JSON v1 状态校验（Markdown / CSV / iCalendar / JSON / SVG）</span>
           <span class="pill pill-subtle" data-i18n="expandHint">展开 / 收起</span>
         </summary>
         <div class="export-body">
           <div class="export-bar">
             <div class="segmented" role="tablist">
               <button type="button" class="seg-btn active" data-export-tab="markdown">Markdown</button>
+              <button type="button" class="seg-btn" data-export-tab="csv">CSV</button>
+              <button type="button" class="seg-btn" data-export-tab="ical">iCal (.ics)</button>
               <button type="button" class="seg-btn" data-export-tab="json">JSON v1</button>
               <button type="button" class="seg-btn" data-export-tab="svg">SVG</button>
             </div>

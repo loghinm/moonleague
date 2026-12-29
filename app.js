@@ -38,7 +38,7 @@ const I18N = {
     fieldTeams: "参赛队伍（每行一队，按种子顺位排列）",
     fillXss: "填入 XSS 注入测试队名",
     createBtn: "生成赛事",
-    exportTitle: "导出与严格 JSON v1 状态校验（SVG / Markdown / JSON）",
+    exportTitle: "导出与严格 JSON v1 状态校验（Markdown / CSV / iCalendar / JSON / SVG）",
     copyBtn: "复制",
     downloadBtn: "下载文件",
     importJsonBtn: "校验并导入此 JSON",
@@ -113,7 +113,7 @@ const I18N = {
     fieldTeams: "Teams (one per line, seeded order)",
     fillXss: "Fill XSS Test Team Name",
     createBtn: "Create Tournament",
-    exportTitle: "Export & Strict JSON v1 State Verification (SVG / Markdown / JSON)",
+    exportTitle: "Export & Strict JSON v1 State Verification (Markdown / CSV / iCalendar / JSON / SVG)",
     copyBtn: "Copy",
     downloadBtn: "Download",
     importJsonBtn: "Validate & Import JSON",
@@ -698,6 +698,14 @@ function renderExportBox() {
     box.readOnly = true;
     box.value = v.svg || t("svgUnavailable");
     importBtn.classList.add("hidden");
+  } else if (state.exportTab === "csv") {
+    box.readOnly = true;
+    box.value = v.csv || "";
+    importBtn.classList.add("hidden");
+  } else if (state.exportTab === "ical") {
+    box.readOnly = true;
+    box.value = v.ical || "";
+    importBtn.classList.add("hidden");
   } else {
     box.readOnly = true;
     box.value = v.markdown;
@@ -904,13 +912,26 @@ function initEvents() {
 
   $("btn-download-export").addEventListener("click", () => {
     if (!state.view) return;
-    const ext = state.exportTab === "json" ? "json" : state.exportTab === "svg" ? "svg" : "md";
+    const ext =
+      state.exportTab === "json"
+        ? "json"
+        : state.exportTab === "svg"
+          ? "svg"
+          : state.exportTab === "csv"
+            ? "csv"
+            : state.exportTab === "ical"
+              ? "ics"
+              : "md";
     const mime =
       ext === "json"
         ? "application/json;charset=utf-8"
         : ext === "svg"
           ? "image/svg+xml;charset=utf-8"
-          : "text/markdown;charset=utf-8";
+          : ext === "csv"
+            ? "text/csv;charset=utf-8"
+            : ext === "ics"
+              ? "text/calendar;charset=utf-8"
+              : "text/markdown;charset=utf-8";
     downloadText(`moonleague-${state.view.kind}.${ext}`, $("export-box").value, mime);
   });
 
