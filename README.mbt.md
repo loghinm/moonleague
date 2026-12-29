@@ -26,9 +26,9 @@ moon run cmd/main
 | `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series (`1:0` in BO3), `> k` scores (`3:0` in BO3), and overwriting decided matches; separates `Completed` vs `Forfeit` |
 | Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team `BYE` guarantees every team rests strictly once per leg; double-leg flips `(home, away)` symmetrically |
 | Standings & Tiebreakers | `standings.mbt`, `standings_test.mbt` | Done | Configurable scoring & tiebreakers, cycle-safe Head-to-Head mini-table (breaks `A > B > C > A` cycles deterministically without infinite recursion), partial-season & forfeit-penalty support |
-| Single-Elimination Bracket | `bracket.mbt` *(next)* | Planned | Non-power-of-2 seed-aware first-round byes (no bye-vs-bye), automatic advancement, immutable completed nodes |
-| Markdown Renderer | `render.mbt` *(next)* | Planned | Zero-dependency Markdown tables for schedules, standings, and brackets |
-| JSON Import / Export | `codec.mbt` *(v0.1)* | Planned | Structured tournament state serialization & schema error reporting |
+| Single-Elimination Bracket | `bracket.mbt`, `bracket_test.mbt` | Done | Non-power-of-2 seed-aware first-round byes (zero bye-vs-bye), automatic advancement, distinct `Bye` / `Completed` / `Forfeit` states, immutable decided nodes, configurable finals format |
+| Markdown Renderer | `render.mbt`, `render_test.mbt` | Done | Zero-dependency GFM Markdown tables for standings, schedules, and brackets with cell escaping (`\|`, `\\`, newlines) |
+| JSON Import / Export | `codec.mbt` *(next)* | Planned | Structured tournament state serialization & schema error reporting |
 
 ## Project Layout
 
@@ -40,6 +40,8 @@ moonleague/
 ├── score.mbt             # BO(2k-1) score validation & forfeit recording
 ├── round_robin.mbt       # Circle/Berger single & double round-robin scheduler + match updates
 ├── standings.mbt         # Configurable standings & cycle-safe HeadToHead tiebreakers
+├── bracket.mbt           # Single-elimination bracket with seed-aware byes & advancement
+├── render.mbt            # Zero-dependency GFM Markdown renderers
 ├── *_test.mbt            # Blackbox boundary & invariant unit tests
 └── cmd/main/main.mbt     # Runnable CLI demo
 ```

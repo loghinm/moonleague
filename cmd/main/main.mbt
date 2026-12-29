@@ -38,12 +38,35 @@ fn main {
               )
               match sched2.standings(@moonleague.StandingsConfig::default()) {
                 Ok(rows) => {
-                  println("Partial-season standings (after Round 1):")
-                  for i = 0; i < rows.length(); i = i + 1 {
-                    let row = rows[i]
-                    println(
-                      "  #\{row.rank} \{row.team} | P:\{row.played} W:\{row.wins} L:\{row.losses} Pts:\{row.points} GD:\{row.game_diff}",
-                    )
+                  println("\nPartial-season standings (Markdown):")
+                  println(@moonleague.render_standings_markdown(rows))
+                  match @moonleague.top_seeds_from_standings(rows, 3) {
+                    Ok(seeds) =>
+                      match
+                        @moonleague.generate_single_elimination_with_finals(
+                          seeds,
+                          @moonleague.SeriesFormat::bo3(),
+                          @moonleague.SeriesFormat::bo5(),
+                        ) {
+                        Ok(b0) =>
+                          match b0.record_result(2, 2, 1) {
+                            Ok(b1) =>
+                              match b1.record_result(3, 3, 2) {
+                                Ok(b2) => {
+                                  println(
+                                    "\nTop-3 Playoffs (Seed #1 BYE, BO3 / Final BO5):",
+                                  )
+                                  println(b2.to_markdown())
+                                }
+                                Err(err) =>
+                                  println("Final error: " + err.message())
+                              }
+                            Err(err) =>
+                              println("Semifinal error: " + err.message())
+                          }
+                        Err(err) => println("Bracket error: " + err.message())
+                      }
+                    Err(err) => println("Seeding error: " + err.message())
                   }
                 }
                 Err(err) => println("Standings error: " + err.message())
