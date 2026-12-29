@@ -153,6 +153,66 @@ pub fn render_bracket_markdown(bracket : SingleEliminationBracket) -> String {
 }
 
 ///|
+/// Render computed Swiss-system standings (including Seed, BYEs, Buchholz, and
+/// Median-Buchholz) as a zero-dependency GitHub Flavored Markdown (GFM) table.
+pub fn render_swiss_standings_markdown(
+  rows : Array[SwissStandingRow],
+) -> String {
+  let sb = StringBuilder()
+  sb.write_string(
+    "| Rank | Seed | Team | P | W | L | BYE | FF | Pts | BH | MBH | GW | GL | GD |\n",
+  )
+  sb.write_string(
+    "| ---: | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+  )
+  for i = 0; i < rows.length(); i = i + 1 {
+    let row = rows[i]
+    let team = escape_md_cell(row.team)
+    let gd = format_signed_int(row.game_diff)
+    sb.write_string(
+      "\n| \{row.rank} | \{row.seed} | \{team} | \{row.played} | \{row.wins} | \{row.losses} | \{row.byes} | \{row.forfeit_losses} | \{row.points} | \{row.buchholz} | \{row.median_buchholz} | \{row.games_won} | \{row.games_lost} | \{gd} |",
+    )
+  }
+  sb.to_string()
+}
+
+///|
+/// Render a Swiss-system tournament's paired rounds as structured GitHub
+/// Flavored Markdown grouped by round, including BYE annotations and match
+/// statuses.
+pub fn render_swiss_tournament_markdown(tournament : SwissTournament) -> String {
+  let sb = StringBuilder()
+  sb.write_string(
+    "## Swiss Tournament (\{tournament.teams.length()} teams, \{tournament.rounds.length()}/\{tournament.total_rounds} rounds, BO\{tournament.format.best_of})",
+  )
+  for r = 0; r < tournament.rounds.length(); r = r + 1 {
+    let sr = tournament.rounds[r]
+    sb.write_string("\n\n### Round \{sr.round}")
+    match sr.bye_team {
+      Some(team) => sb.write_string(" — BYE: \{escape_md_cell(team)}")
+      None => ()
+    }
+    sb.write_string("\n\n| Match | Home | Score | Away | Status |\n")
+    sb.write_string("| ---: | :--- | :---: | :--- | :--- |")
+    for j = 0; j < sr.matches.length(); j = j + 1 {
+      let m = sr.matches[j]
+      let home = escape_md_cell(m.home)
+      let away = escape_md_cell(m.away)
+      let (score, status) = match m.status {
+        Pending => ("vs", "Pending")
+        Completed(h, a) => ("\{h} - \{a}", "Completed")
+        Forfeit(winner, h, a) =>
+          ("\{h} - \{a}", "Forfeit (Winner: \{escape_md_cell(winner)})")
+      }
+      sb.write_string(
+        "\n| #\{m.id} | \{home} | \{score} | \{away} | \{status} |",
+      )
+    }
+  }
+  sb.to_string()
+}
+
+///|
 /// Convenience method to render this schedule directly to Markdown.
 pub fn RoundRobinSchedule::to_markdown(self : RoundRobinSchedule) -> String {
   render_schedule_markdown(self)
@@ -164,4 +224,10 @@ pub fn SingleEliminationBracket::to_markdown(
   self : SingleEliminationBracket,
 ) -> String {
   render_bracket_markdown(self)
+}
+
+///|
+/// Convenience method to render this Swiss tournament directly to Markdown.
+pub fn SwissTournament::to_markdown(self : SwissTournament) -> String {
+  render_swiss_tournament_markdown(self)
 }

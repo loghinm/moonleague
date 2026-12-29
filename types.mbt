@@ -17,6 +17,10 @@ pub(all) enum LeagueError {
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
   BracketMatchNotReady(Int32)
+  InvalidSwissRounds(Int32, Int32)
+  SwissRoundIncomplete(Int32)
+  SwissTournamentComplete(Int32)
+  SwissPairingImpossible(Int32)
   InvalidJson(String)
   InvalidSchema(String, String)
 }
@@ -47,6 +51,18 @@ pub fn LeagueError::message(self : LeagueError) -> String {
     UnknownMatchId(match_id) => "Match #\{match_id} was not found in schedule"
     BracketMatchNotReady(match_id) =>
       "Bracket match #\{match_id} is not ready: both participants must be determined first"
+    InvalidSwissRounds(requested, max_allowed) =>
+      if max_allowed > 0 {
+        "Invalid Swiss round count \{requested}: must be between 1 and \{max_allowed}"
+      } else {
+        "Invalid Swiss round count \{requested}: must be at least 1"
+      }
+    SwissRoundIncomplete(round) =>
+      "Swiss round #\{round} still has pending matches; complete all matches before pairing the next round"
+    SwissTournamentComplete(total_rounds) =>
+      "Swiss tournament has already reached its configured \{total_rounds} rounds"
+    SwissPairingImpossible(round) =>
+      "Unable to generate a rematch-free Swiss pairing for round #\{round}"
     InvalidJson(detail) => "Invalid JSON: \{detail}"
     InvalidSchema(path, detail) => "Invalid schema at \{path}: \{detail}"
   }

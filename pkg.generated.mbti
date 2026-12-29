@@ -10,6 +10,8 @@ pub fn codec_schema_version() -> Int32
 
 pub fn compute_standings(Array[Team], Array[Match], StandingsConfig) -> Result[Array[StandingRow], LeagueError]
 
+pub fn compute_swiss_standings(Array[Team], Array[SwissRound], SwissConfig) -> Result[Array[SwissStandingRow], LeagueError]
+
 pub fn decode_bracket_json(String) -> Result[SingleEliminationBracket, LeagueError]
 
 pub fn decode_round_robin_json(String) -> Result[RoundRobinSchedule, LeagueError]
@@ -17,6 +19,12 @@ pub fn decode_round_robin_json(String) -> Result[RoundRobinSchedule, LeagueError
 pub fn decode_standings_config_json(String) -> Result[StandingsConfig, LeagueError]
 
 pub fn decode_standings_json(String) -> Result[Array[StandingRow], LeagueError]
+
+pub fn decode_swiss_config_json(String) -> Result[SwissConfig, LeagueError]
+
+pub fn decode_swiss_standings_json(String) -> Result[Array[SwissStandingRow], LeagueError]
+
+pub fn decode_swiss_tournament_json(String) -> Result[SwissTournament, LeagueError]
 
 pub fn encode_bracket_json(SingleEliminationBracket, indent? : Int32) -> String
 
@@ -26,11 +34,21 @@ pub fn encode_standings_config_json(StandingsConfig, indent? : Int32) -> String
 
 pub fn encode_standings_json(Array[StandingRow], indent? : Int32) -> String
 
+pub fn encode_swiss_config_json(SwissConfig, indent? : Int32) -> String
+
+pub fn encode_swiss_standings_json(Array[SwissStandingRow], indent? : Int32) -> String
+
+pub fn encode_swiss_tournament_json(SwissTournament, indent? : Int32) -> String
+
 pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
 
 pub fn generate_single_elimination(Array[String], SeriesFormat) -> Result[SingleEliminationBracket, LeagueError]
 
 pub fn generate_single_elimination_with_finals(Array[String], SeriesFormat, SeriesFormat) -> Result[SingleEliminationBracket, LeagueError]
+
+pub fn generate_swiss(Array[String], Int32, SeriesFormat, SwissConfig) -> Result[SwissTournament, LeagueError]
+
+pub fn max_swiss_rounds(Int32) -> Int32
 
 pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
 
@@ -42,7 +60,13 @@ pub fn render_schedule_markdown(RoundRobinSchedule) -> String
 
 pub fn render_standings_markdown(Array[StandingRow]) -> String
 
+pub fn render_swiss_standings_markdown(Array[SwissStandingRow]) -> String
+
+pub fn render_swiss_tournament_markdown(SwissTournament) -> String
+
 pub fn top_seeds_from_standings(Array[StandingRow], Int32) -> Result[Array[String], LeagueError]
+
+pub fn top_seeds_from_swiss_standings(Array[SwissStandingRow], Int32) -> Result[Array[String], LeagueError]
 
 pub fn validate_score(SeriesFormat, Int32, Int32) -> Result[MatchStatus, LeagueError]
 
@@ -94,6 +118,10 @@ pub(all) enum LeagueError {
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
   BracketMatchNotReady(Int32)
+  InvalidSwissRounds(Int32, Int32)
+  SwissRoundIncomplete(Int32)
+  SwissTournamentComplete(Int32)
+  SwissPairingImpossible(Int32)
   InvalidJson(String)
   InvalidSchema(String, String)
 }
@@ -198,6 +226,75 @@ pub(all) struct StandingsConfig {
 }
 pub fn StandingsConfig::default() -> Self
 pub fn StandingsConfig::to_json_string(Self, indent? : Int32) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SwissConfig {
+  win_points : Int32
+  loss_points : Int32
+  forfeit_loss_points : Int32
+  bye_points : Int32
+  tiebreakers : Array[SwissTiebreaker]
+}
+pub fn SwissConfig::default() -> Self
+pub fn SwissConfig::to_json_string(Self, indent? : Int32) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SwissRound {
+  round : Int32
+  matches : Array[Match]
+  bye_team : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SwissStandingRow {
+  rank : Int32
+  seed : Int32
+  team : String
+  played : Int32
+  wins : Int32
+  losses : Int32
+  byes : Int32
+  forfeit_losses : Int32
+  points : Int32
+  buchholz : Int32
+  median_buchholz : Int32
+  games_won : Int32
+  games_lost : Int32
+  game_diff : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SwissTiebreaker {
+  MatchPoints
+  Buchholz
+  MedianBuchholz
+  MatchWins
+  GameDiff
+  GamesWon
+  HeadToHead
+  SeedAsc
+  NameAsc
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SwissTournament {
+  teams : Array[Team]
+  total_rounds : Int32
+  format : SeriesFormat
+  config : SwissConfig
+  rounds : Array[SwissRound]
+}
+pub fn SwissTournament::all_matches(Self) -> Array[Match]
+pub fn SwissTournament::current_round(Self) -> Int32
+pub fn SwissTournament::is_complete(Self) -> Bool
+pub fn SwissTournament::pair_next_round(Self) -> Result[Self, LeagueError]
+pub fn SwissTournament::pending_matches(Self) -> Array[Match]
+pub fn SwissTournament::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn SwissTournament::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn SwissTournament::standings(Self) -> Result[Array[SwissStandingRow], LeagueError]
+pub fn SwissTournament::to_json_string(Self, indent? : Int32) -> String
+pub fn SwissTournament::to_markdown(Self) -> String
+pub fn SwissTournament::total_matches(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Team {

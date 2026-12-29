@@ -1604,12 +1604,737 @@ pub fn decode_bracket_json(
 }
 
 ///|
+fn swiss_tiebreaker_to_string(tb : SwissTiebreaker) -> String {
+  match tb {
+    MatchPoints => "MatchPoints"
+    Buchholz => "Buchholz"
+    MedianBuchholz => "MedianBuchholz"
+    MatchWins => "MatchWins"
+    GameDiff => "GameDiff"
+    GamesWon => "GamesWon"
+    HeadToHead => "HeadToHead"
+    SeedAsc => "SeedAsc"
+    NameAsc => "NameAsc"
+  }
+}
+
+///|
+fn swiss_tiebreaker_from_string(
+  s : String,
+  path : String,
+) -> Result[SwissTiebreaker, LeagueError] {
+  match s {
+    "MatchPoints" => Ok(MatchPoints)
+    "Buchholz" => Ok(Buchholz)
+    "MedianBuchholz" => Ok(MedianBuchholz)
+    "MatchWins" => Ok(MatchWins)
+    "GameDiff" => Ok(GameDiff)
+    "GamesWon" => Ok(GamesWon)
+    "HeadToHead" => Ok(HeadToHead)
+    "SeedAsc" => Ok(SeedAsc)
+    "NameAsc" => Ok(NameAsc)
+    _ => Err(InvalidSchema(path, "unknown swiss tiebreaker \"\{s}\""))
+  }
+}
+
+///|
+fn swiss_config_to_json_object(config : SwissConfig) -> Map[String, Json] {
+  let obj : Map[String, Json] = Map([])
+  obj["win_points"] = Json::number(config.win_points.to_double())
+  obj["loss_points"] = Json::number(config.loss_points.to_double())
+  obj["forfeit_loss_points"] = Json::number(
+    config.forfeit_loss_points.to_double(),
+  )
+  obj["bye_points"] = Json::number(config.bye_points.to_double())
+  let tbs : Array[Json] = []
+  for i = 0; i < config.tiebreakers.length(); i = i + 1 {
+    tbs.push(Json::string(swiss_tiebreaker_to_string(config.tiebreakers[i])))
+  }
+  obj["tiebreakers"] = Json::array(tbs)
+  obj
+}
+
+///|
+fn swiss_config_from_object(
+  obj : Map[String, Json],
+  path : String,
+) -> Result[SwissConfig, LeagueError] {
+  let wp_j = match expect_field(obj, "win_points", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let lp_j = match expect_field(obj, "loss_points", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let fp_j = match expect_field(obj, "forfeit_loss_points", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let bp_j = match expect_field(obj, "bye_points", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let tb_j = match expect_field(obj, "tiebreakers", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let win_points = match expect_int32(wp_j, "\{path}.win_points") {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let loss_points = match expect_int32(lp_j, "\{path}.loss_points") {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let forfeit_loss_points = match
+    expect_int32(fp_j, "\{path}.forfeit_loss_points") {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let bye_points = match expect_int32(bp_j, "\{path}.bye_points") {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let tb_arr = match expect_array(tb_j, "\{path}.tiebreakers") {
+    Ok(a) => a
+    Err(err) => return Err(err)
+  }
+  let tiebreakers : Array[SwissTiebreaker] = []
+  for i = 0; i < tb_arr.length(); i = i + 1 {
+    let ep = "\{path}.tiebreakers[\{i}]"
+    let s = match expect_string(tb_arr[i], ep) {
+      Ok(v) => v
+      Err(err) => return Err(err)
+    }
+    let tb = match swiss_tiebreaker_from_string(s, ep) {
+      Ok(v) => v
+      Err(err) => return Err(err)
+    }
+    tiebreakers.push(tb)
+  }
+  Ok({ win_points, loss_points, forfeit_loss_points, bye_points, tiebreakers, })
+}
+
+///|
+fn swiss_standing_row_to_json(row : SwissStandingRow) -> Json {
+  let obj : Map[String, Json] = Map([])
+  obj["rank"] = Json::number(row.rank.to_double())
+  obj["seed"] = Json::number(row.seed.to_double())
+  obj["team"] = Json::string(row.team)
+  obj["played"] = Json::number(row.played.to_double())
+  obj["wins"] = Json::number(row.wins.to_double())
+  obj["losses"] = Json::number(row.losses.to_double())
+  obj["byes"] = Json::number(row.byes.to_double())
+  obj["forfeit_losses"] = Json::number(row.forfeit_losses.to_double())
+  obj["points"] = Json::number(row.points.to_double())
+  obj["buchholz"] = Json::number(row.buchholz.to_double())
+  obj["median_buchholz"] = Json::number(row.median_buchholz.to_double())
+  obj["games_won"] = Json::number(row.games_won.to_double())
+  obj["games_lost"] = Json::number(row.games_lost.to_double())
+  obj["game_diff"] = Json::number(row.game_diff.to_double())
+  Json::object(obj)
+}
+
+///|
+fn swiss_round_to_json(sr : SwissRound) -> Json {
+  let obj : Map[String, Json] = Map([])
+  obj["round"] = Json::number(sr.round.to_double())
+  obj["bye_team"] = match sr.bye_team {
+    Some(name) => Json::string(name)
+    None => Json::null()
+  }
+  let ms : Array[Json] = []
+  for i = 0; i < sr.matches.length(); i = i + 1 {
+    ms.push(match_to_json(sr.matches[i]))
+  }
+  obj["matches"] = Json::array(ms)
+  Json::object(obj)
+}
+
+///|
+/// Encode a `SwissConfig` to a deterministic JSON string with schema envelope.
+pub fn encode_swiss_config_json(
+  config : SwissConfig,
+  indent? : Int32,
+) -> String {
+  let obj = swiss_config_to_json_object(config)
+  obj["schema_version"] = Json::number(codec_schema_version().to_double())
+  obj["kind"] = Json::string("swiss_config")
+  stringify_json(Json::object(obj), indent)
+}
+
+///|
+/// Decode and validate a `SwissConfig` from a JSON string.
+pub fn decode_swiss_config_json(
+  input : String,
+) -> Result[SwissConfig, LeagueError] {
+  let root = match parse_json_strict(input) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let obj = match expect_object(root, "$") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  match validate_envelope(obj, "swiss_config") {
+    Ok(_) => ()
+    Err(err) => return Err(err)
+  }
+  swiss_config_from_object(obj, "$")
+}
+
+///|
+/// Encode computed `SwissStandingRow` entries to a deterministic JSON string.
+pub fn encode_swiss_standings_json(
+  rows : Array[SwissStandingRow],
+  indent? : Int32,
+) -> String {
+  let obj : Map[String, Json] = Map([])
+  obj["schema_version"] = Json::number(codec_schema_version().to_double())
+  obj["kind"] = Json::string("swiss_standings")
+  let arr : Array[Json] = []
+  for i = 0; i < rows.length(); i = i + 1 {
+    arr.push(swiss_standing_row_to_json(rows[i]))
+  }
+  obj["rows"] = Json::array(arr)
+  stringify_json(Json::object(obj), indent)
+}
+
+///|
+fn expect_field_int32(
+  obj : Map[String, Json],
+  key : String,
+  path : String,
+) -> Result[Int32, LeagueError] {
+  match expect_field(obj, key, path) {
+    Ok(v) => expect_int32(v, "\{path}.\{key}")
+    Err(err) => Err(err)
+  }
+}
+
+///|
+fn expect_field_string(
+  obj : Map[String, Json],
+  key : String,
+  path : String,
+) -> Result[String, LeagueError] {
+  match expect_field(obj, key, path) {
+    Ok(v) => expect_string(v, "\{path}.\{key}")
+    Err(err) => Err(err)
+  }
+}
+
+///|
+/// Decode and strictly validate a Swiss standings JSON snapshot.
+pub fn decode_swiss_standings_json(
+  input : String,
+) -> Result[Array[SwissStandingRow], LeagueError] {
+  let root = match parse_json_strict(input) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let obj = match expect_object(root, "$") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  match validate_envelope(obj, "swiss_standings") {
+    Ok(_) => ()
+    Err(err) => return Err(err)
+  }
+  let rows_j = match expect_field(obj, "rows", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let arr = match expect_array(rows_j, "$.rows") {
+    Ok(a) => a
+    Err(err) => return Err(err)
+  }
+  let rows : Array[SwissStandingRow] = []
+  let seen_teams : Map[String, Bool] = Map([])
+  for i = 0; i < arr.length(); i = i + 1 {
+    let p = "$.rows[\{i}]"
+    let robj = match expect_object(arr[i], p) {
+      Ok(o) => o
+      Err(err) => return Err(err)
+    }
+    let rank = match expect_field_int32(robj, "rank", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let seed = match expect_field_int32(robj, "seed", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let team = match expect_field_string(robj, "team", p) {
+      Ok(s) => s
+      Err(err) => return Err(err)
+    }
+    let played = match expect_field_int32(robj, "played", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let wins = match expect_field_int32(robj, "wins", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let losses = match expect_field_int32(robj, "losses", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let byes = match expect_field_int32(robj, "byes", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let forfeit_losses = match expect_field_int32(robj, "forfeit_losses", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let points = match expect_field_int32(robj, "points", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let buchholz = match expect_field_int32(robj, "buchholz", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let median_buchholz = match expect_field_int32(robj, "median_buchholz", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let games_won = match expect_field_int32(robj, "games_won", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let games_lost = match expect_field_int32(robj, "games_lost", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    let game_diff = match expect_field_int32(robj, "game_diff", p) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    if rank != i + 1 {
+      return Err(
+        InvalidSchema(
+          "\{p}.rank",
+          "expected sequential rank \{i + 1}, got \{rank}",
+        ),
+      )
+    }
+    if seed < 1 {
+      return Err(InvalidSchema("\{p}.seed", "seed must be >= 1, got \{seed}"))
+    }
+    let trimmed = team.trim().to_owned()
+    if trimmed.is_empty() {
+      return Err(EmptyTeamName(i))
+    }
+    if trimmed != team {
+      return Err(
+        InvalidSchema(
+          "\{p}.team",
+          "team name must not have leading or trailing whitespace",
+        ),
+      )
+    }
+    if seen_teams.contains(team) {
+      return Err(DuplicateTeamName(team))
+    }
+    seen_teams[team] = true
+    if played < 0 ||
+      wins < 0 ||
+      losses < 0 ||
+      byes < 0 ||
+      forfeit_losses < 0 ||
+      games_won < 0 ||
+      games_lost < 0 {
+      return Err(InvalidSchema(p, "counts must be non-negative"))
+    }
+    if played != wins + losses {
+      return Err(
+        InvalidSchema(
+          p,
+          "played (\{played}) must equal wins (\{wins}) + losses (\{losses})",
+        ),
+      )
+    }
+    if forfeit_losses > losses {
+      return Err(
+        InvalidSchema(
+          p,
+          "forfeit_losses (\{forfeit_losses}) cannot exceed losses (\{losses})",
+        ),
+      )
+    }
+    if game_diff != games_won - games_lost {
+      return Err(
+        InvalidSchema(
+          p,
+          "game_diff (\{game_diff}) must equal games_won - games_lost (\{games_won - games_lost})",
+        ),
+      )
+    }
+    rows.push({
+      rank,
+      seed,
+      team,
+      played,
+      wins,
+      losses,
+      byes,
+      forfeit_losses,
+      points,
+      buchholz,
+      median_buchholz,
+      games_won,
+      games_lost,
+      game_diff,
+    })
+  }
+  Ok(rows)
+}
+
+///|
+/// Encode a `SwissTournament` to a deterministic JSON string with schema envelope.
+pub fn encode_swiss_tournament_json(
+  tournament : SwissTournament,
+  indent? : Int32,
+) -> String {
+  let obj : Map[String, Json] = Map([])
+  obj["schema_version"] = Json::number(codec_schema_version().to_double())
+  obj["kind"] = Json::string("swiss_tournament")
+  let teams_arr : Array[Json] = []
+  for i = 0; i < tournament.teams.length(); i = i + 1 {
+    teams_arr.push(team_to_json(tournament.teams[i]))
+  }
+  obj["teams"] = Json::array(teams_arr)
+  obj["total_rounds"] = Json::number(tournament.total_rounds.to_double())
+  obj["format"] = series_format_to_json(tournament.format)
+  obj["config"] = Json::object(swiss_config_to_json_object(tournament.config))
+  let rounds_arr : Array[Json] = []
+  for i = 0; i < tournament.rounds.length(); i = i + 1 {
+    rounds_arr.push(swiss_round_to_json(tournament.rounds[i]))
+  }
+  obj["rounds"] = Json::array(rounds_arr)
+  stringify_json(Json::object(obj), indent)
+}
+
+///|
+/// Decode and strictly validate a `SwissTournament` from JSON.
+///
+/// Enforces:
+/// - Strict JSON parsing (rejects syntax errors and duplicate object keys)
+/// - Schema version and `kind == "swiss_tournament"`
+/// - Valid teams, `total_rounds` within `1 .. max_swiss_rounds(N)`, valid
+///   `SeriesFormat`, and valid `SwissConfig`
+/// - Sequential rounds `1 .. k` (`1 <= k <= total_rounds`), with all rounds
+///   prior to the latest round fully decided
+/// - Exact BYE presence (none for even `N`, unique eligible team for odd `N`,
+///   at most one BYE per team across all rounds)
+/// - Zero rematches across rounds, unique positive match IDs, exact `N / 2`
+///   matches per round, every team accounted for strictly once per round, and
+///   valid BO(2k-1) scores / forfeits
+pub fn decode_swiss_tournament_json(
+  input : String,
+) -> Result[SwissTournament, LeagueError] {
+  let root = match parse_json_strict(input) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let obj = match expect_object(root, "$") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  match validate_envelope(obj, "swiss_tournament") {
+    Ok(_) => ()
+    Err(err) => return Err(err)
+  }
+  let teams_j = match expect_field(obj, "teams", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let tr_j = match expect_field(obj, "total_rounds", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let fmt_j = match expect_field(obj, "format", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let cfg_j = match expect_field(obj, "config", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let rounds_j = match expect_field(obj, "rounds", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let teams = match teams_from_json(teams_j, "$.teams") {
+    Ok(t) => t
+    Err(err) => return Err(err)
+  }
+  let total_rounds = match expect_int32(tr_j, "$.total_rounds") {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let max_allowed = max_swiss_rounds(teams.length())
+  if total_rounds < 1 || total_rounds > max_allowed {
+    return Err(InvalidSwissRounds(total_rounds, max_allowed))
+  }
+  let format = match series_format_from_json(fmt_j, "$.format") {
+    Ok(f) => f
+    Err(err) => return Err(err)
+  }
+  let cfg_obj = match expect_object(cfg_j, "$.config") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  let config = match swiss_config_from_object(cfg_obj, "$.config") {
+    Ok(c) => c
+    Err(err) => return Err(err)
+  }
+  let rounds_arr = match expect_array(rounds_j, "$.rounds") {
+    Ok(a) => a
+    Err(err) => return Err(err)
+  }
+  if rounds_arr.length() < 1 || rounds_arr.length() > total_rounds {
+    return Err(
+      InvalidSchema(
+        "$.rounds",
+        "expected between 1 and \{total_rounds} paired rounds, got \{rounds_arr.length()}",
+      ),
+    )
+  }
+  let team_set : Map[String, Bool] = Map([])
+  for i = 0; i < teams.length(); i = i + 1 {
+    team_set[teams[i].name] = true
+  }
+  let seen_match_ids : Map[Int32, Bool] = Map([])
+  let seen_pairs : Map[String, Bool] = Map([])
+  let seen_byes : Map[String, Bool] = Map([])
+  let rounds : Array[SwissRound] = []
+  let expected_matches_per_round = teams.length() / 2
+  let is_odd = teams.length() % 2 == 1
+  for r = 0; r < rounds_arr.length(); r = r + 1 {
+    let rp = "$.rounds[\{r}]"
+    let robj = match expect_object(rounds_arr[r], rp) {
+      Ok(o) => o
+      Err(err) => return Err(err)
+    }
+    let round_j = match expect_field(robj, "round", rp) {
+      Ok(v) => v
+      Err(err) => return Err(err)
+    }
+    let bye_j = match expect_field(robj, "bye_team", rp) {
+      Ok(v) => v
+      Err(err) => return Err(err)
+    }
+    let matches_j = match expect_field(robj, "matches", rp) {
+      Ok(v) => v
+      Err(err) => return Err(err)
+    }
+    let round_num = match expect_int32(round_j, "\{rp}.round") {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    if round_num != r + 1 {
+      return Err(
+        InvalidSchema(
+          "\{rp}.round",
+          "expected sequential round \{r + 1}, got \{round_num}",
+        ),
+      )
+    }
+    let bye_team = match expect_optional_string(bye_j, "\{rp}.bye_team") {
+      Ok(b) => b
+      Err(err) => return Err(err)
+    }
+    let used_in_round : Map[String, Bool] = Map([])
+    match bye_team {
+      Some(bt) => {
+        if !is_odd {
+          return Err(
+            InvalidSchema(
+              "\{rp}.bye_team",
+              "even-team Swiss round cannot have a bye_team",
+            ),
+          )
+        }
+        if !team_set.contains(bt) {
+          return Err(UnknownTeamInMatch(bt))
+        }
+        if seen_byes.contains(bt) {
+          return Err(
+            InvalidSchema(
+              "\{rp}.bye_team",
+              "team \"\{bt}\" cannot receive more than one BYE",
+            ),
+          )
+        }
+        seen_byes[bt] = true
+        used_in_round[bt] = true
+      }
+      None =>
+        if is_odd {
+          return Err(
+            InvalidSchema(
+              "\{rp}.bye_team",
+              "odd-team Swiss round must assign a bye_team",
+            ),
+          )
+        }
+    }
+    let m_arr = match expect_array(matches_j, "\{rp}.matches") {
+      Ok(a) => a
+      Err(err) => return Err(err)
+    }
+    if m_arr.length() != expected_matches_per_round {
+      return Err(
+        InvalidSchema(
+          "\{rp}.matches",
+          "expected \{expected_matches_per_round} matches in round \{round_num}, got \{m_arr.length()}",
+        ),
+      )
+    }
+    let matches : Array[Match] = []
+    for j = 0; j < m_arr.length(); j = j + 1 {
+      let mp = "\{rp}.matches[\{j}]"
+      let mobj = match expect_object(m_arr[j], mp) {
+        Ok(o) => o
+        Err(err) => return Err(err)
+      }
+      let id = match expect_field_int32(mobj, "id", mp) {
+        Ok(n) => n
+        Err(err) => return Err(err)
+      }
+      if id < 1 {
+        return Err(
+          InvalidSchema("\{mp}.id", "match id must be >= 1, got \{id}"),
+        )
+      }
+      if seen_match_ids.contains(id) {
+        return Err(InvalidSchema("\{mp}.id", "duplicate match id \{id}"))
+      }
+      seen_match_ids[id] = true
+      let m_round = match expect_field_int32(mobj, "round", mp) {
+        Ok(n) => n
+        Err(err) => return Err(err)
+      }
+      if m_round != round_num {
+        return Err(
+          InvalidSchema(
+            "\{mp}.round",
+            "match round \{m_round} does not match parent round \{round_num}",
+          ),
+        )
+      }
+      let m_leg = match expect_field_int32(mobj, "leg", mp) {
+        Ok(n) => n
+        Err(err) => return Err(err)
+      }
+      if m_leg != 1 {
+        return Err(
+          InvalidSchema("\{mp}.leg", "Swiss match leg must be 1, got \{m_leg}"),
+        )
+      }
+      let home = match expect_field_string(mobj, "home", mp) {
+        Ok(s) => s
+        Err(err) => return Err(err)
+      }
+      let away = match expect_field_string(mobj, "away", mp) {
+        Ok(s) => s
+        Err(err) => return Err(err)
+      }
+      if !team_set.contains(home) {
+        return Err(UnknownTeamInMatch(home))
+      }
+      if !team_set.contains(away) {
+        return Err(UnknownTeamInMatch(away))
+      }
+      if home == away {
+        return Err(SelfMatchNotAllowed(home))
+      }
+      if used_in_round.contains(home) {
+        return Err(
+          InvalidSchema(
+            "\{mp}.home",
+            "team \"\{home}\" appears more than once in round \{round_num}",
+          ),
+        )
+      }
+      if used_in_round.contains(away) {
+        return Err(
+          InvalidSchema(
+            "\{mp}.away",
+            "team \"\{away}\" appears more than once in round \{round_num}",
+          ),
+        )
+      }
+      used_in_round[home] = true
+      used_in_round[away] = true
+      let pair_key = canonical_unordered_pair(home, away)
+      if seen_pairs.contains(pair_key) {
+        return Err(
+          InvalidSchema(
+            mp,
+            "duplicate Swiss pairing between \"\{home}\" and \"\{away}\"",
+          ),
+        )
+      }
+      seen_pairs[pair_key] = true
+      let m_fmt_j = match expect_field(mobj, "format", mp) {
+        Ok(v) => v
+        Err(err) => return Err(err)
+      }
+      let m_format = match series_format_from_json(m_fmt_j, "\{mp}.format") {
+        Ok(f) => f
+        Err(err) => return Err(err)
+      }
+      let st_j = match expect_field(mobj, "status", mp) {
+        Ok(v) => v
+        Err(err) => return Err(err)
+      }
+      let status = match
+        match_status_from_json(st_j, m_format, home, away, "\{mp}.status") {
+        Ok(st) => st
+        Err(err) => return Err(err)
+      }
+      if r + 1 < rounds_arr.length() &&
+        !(status is Completed(_, _)) &&
+        !(status is Forfeit(_, _, _)) {
+        return Err(SwissRoundIncomplete(round_num))
+      }
+      matches.push({
+        id,
+        round: m_round,
+        leg: m_leg,
+        home,
+        away,
+        format: m_format,
+        status,
+      })
+    }
+    rounds.push({ round: round_num, matches, bye_team, })
+  }
+  Ok({ teams, total_rounds, format, config, rounds, })
+}
+
+///|
 /// Convenience method to serialize this `StandingsConfig` to JSON.
 pub fn StandingsConfig::to_json_string(
   self : StandingsConfig,
   indent? : Int32,
 ) -> String {
   encode_standings_config_json(self, indent?)
+}
+
+///|
+/// Convenience method to serialize this `SwissConfig` to JSON.
+pub fn SwissConfig::to_json_string(
+  self : SwissConfig,
+  indent? : Int32,
+) -> String {
+  encode_swiss_config_json(self, indent?)
 }
 
 ///|
@@ -1628,4 +2353,13 @@ pub fn SingleEliminationBracket::to_json_string(
   indent? : Int32,
 ) -> String {
   encode_bracket_json(self, indent?)
+}
+
+///|
+/// Convenience method to serialize this `SwissTournament` to JSON.
+pub fn SwissTournament::to_json_string(
+  self : SwissTournament,
+  indent? : Int32,
+) -> String {
+  encode_swiss_tournament_json(self, indent?)
 }
