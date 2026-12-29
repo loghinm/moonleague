@@ -1,100 +1,125 @@
 ///|
+fn[T] unwrap_or_abort(res : Result[T, @moonleague.LeagueError]) -> T {
+  match res {
+    Ok(v) => v
+    Err(err) => abort("MoonLeague error: " + err.message())
+  }
+}
+
+///|
 fn main {
-  println("MoonLeague v" + @moonleague.version())
-  let teams = ["T1", "GenG", "BLG", "G2", "TL"]
-  match
+  println("============================================================")
+  println(
+    "MoonLeague v\{@moonleague.version()} — End-to-End Tournament Engine Demo",
+  )
+  println("============================================================")
+
+  // ------------------------------------------------------------------
+  // Stage 1: 6-Team, 3-Round BO3 Swiss-System Stage (Buchholz Ranking)
+  // ------------------------------------------------------------------
+  let swiss_teams = ["T1", "GenG", "BLG", "G2", "TL", "FLY"]
+  let mut swiss = unwrap_or_abort(
+    @moonleague.generate_swiss(
+      swiss_teams,
+      3,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SwissConfig::default(),
+    ),
+  )
+  println(
+    "\n[Stage 1] Swiss-System Qualifier (6 teams, 3 rounds, BO3, Buchholz tiebreakers)",
+  )
+
+  // Deterministic sample match results across 3 Swiss rounds
+  let round_scores : Array[Array[(Int32, Int32)]] = [
+    [(2, 0), (2, 1), (2, 1)],
+    [(2, 1), (1, 2), (2, 0)],
+    [(2, 0), (2, 1), (0, 2)],
+  ]
+  for r = 0; r < 3; r = r + 1 {
+    let matches = swiss.rounds[r].matches
+    for j = 0; j < matches.length(); j = j + 1 {
+      let (hs, as_) = round_scores[r][j]
+      swiss = unwrap_or_abort(swiss.record_result(matches[j].id, hs, as_))
+    }
+    if r < 2 {
+      swiss = unwrap_or_abort(swiss.pair_next_round())
+    }
+  }
+
+  println(swiss.to_markdown())
+  let swiss_rows = unwrap_or_abort(swiss.standings())
+  println("\nFinal Swiss Standings (with Buchholz & Median-Buchholz):")
+  println(@moonleague.render_swiss_standings_markdown(swiss_rows))
+
+  let swiss_json = swiss.to_json_string()
+  let swiss_restored = unwrap_or_abort(
+    @moonleague.decode_swiss_tournament_json(swiss_json),
+  )
+  println(
+    "Swiss JSON round-trip verified (schema v\{@moonleague.codec_schema_version()}, \{swiss_json.length()} bytes, equal=\{swiss_restored == swiss})",
+  )
+
+  // ------------------------------------------------------------------
+  // Stage 2: Top-4 Playoffs Single-Elimination Bracket (BO3 / Final BO5)
+  // ------------------------------------------------------------------
+  let playoff_seeds = unwrap_or_abort(
+    @moonleague.top_seeds_from_swiss_standings(swiss_rows, 4),
+  )
+  println(
+    "\n[Stage 2] Top-4 Playoffs Bracket (BO3 Semifinals, BO5 Grand Final)",
+  )
+  let mut bracket = unwrap_or_abort(
+    @moonleague.generate_single_elimination_with_finals(
+      playoff_seeds,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+    ),
+  )
+  bracket = unwrap_or_abort(bracket.record_result(1, 2, 1))
+  bracket = unwrap_or_abort(bracket.record_result(2, 2, 0))
+  bracket = unwrap_or_abort(bracket.record_result(3, 3, 2))
+  println(bracket.to_markdown())
+
+  let champ = match bracket.champion() {
+    Some(name) => name
+    None => "TBD"
+  }
+  let runner = match bracket.runner_up() {
+    Some(name) => name
+    None => "TBD"
+  }
+  println("Champion: \{champ} | Runner-up: \{runner}")
+
+  let bracket_json = bracket.to_json_string()
+  let bracket_restored = unwrap_or_abort(
+    @moonleague.decode_bracket_json(bracket_json),
+  )
+  println(
+    "Playoffs JSON round-trip verified (schema v\{@moonleague.codec_schema_version()}, \{bracket_json.length()} bytes, equal=\{bracket_restored == bracket})",
+  )
+
+  // ------------------------------------------------------------------
+  // Stage 3: Odd-Team Round-Robin + Explicit Boundary Guard Check
+  // ------------------------------------------------------------------
+  println("\n[Stage 3] 5-Team Round-Robin Snapshot & Boundary Guard")
+  let rr0 = unwrap_or_abort(
     @moonleague.generate_round_robin(
-      teams,
+      ["T1", "GenG", "BLG", "G2", "TL"],
       @moonleague.SeriesFormat::bo3(),
       false,
-    ) {
-    Err(err) => println("Schedule error: " + err.message())
-    Ok(sched) => {
-      println(
-        "Generated single round-robin (BO3): \{sched.teams.length()} teams, \{sched.rounds.length()} rounds, \{sched.total_matches()} matches",
-      )
-      for r = 0; r < sched.rounds.length(); r = r + 1 {
-        let sr = sched.rounds[r]
-        let bye_str = match sr.bye_team {
-          Some(name) => " | BYE: " + name
-          None => ""
-        }
-        println("Round \{sr.round}\{bye_str}")
-        for j = 0; j < sr.matches.length(); j = j + 1 {
-          let m = sr.matches[j]
-          println("  #\{m.id}: \{m.home} vs \{m.away}")
-        }
-      }
-      // Demonstrate BO3 score validation, boundary rejection, and partial-season standings
-      let m1 = sched.rounds[0].matches[0]
-      let m2 = sched.rounds[0].matches[1]
-      match sched.record_result(m1.id, 2, 1) {
-        Ok(sched1) => {
-          println("Sample BO3 result on #\{m1.id}: \{m1.home} 2-1 \{m1.away}")
-          match sched1.record_result(m2.id, 2, 0) {
-            Ok(sched2) => {
-              println(
-                "Sample BO3 result on #\{m2.id}: \{m2.home} 2-0 \{m2.away}",
-              )
-              match sched2.standings(@moonleague.StandingsConfig::default()) {
-                Ok(rows) => {
-                  println("\nPartial-season standings (Markdown):")
-                  println(@moonleague.render_standings_markdown(rows))
-                  match @moonleague.top_seeds_from_standings(rows, 3) {
-                    Ok(seeds) =>
-                      match
-                        @moonleague.generate_single_elimination_with_finals(
-                          seeds,
-                          @moonleague.SeriesFormat::bo3(),
-                          @moonleague.SeriesFormat::bo5(),
-                        ) {
-                        Ok(b0) =>
-                          match b0.record_result(2, 2, 1) {
-                            Ok(b1) =>
-                              match b1.record_result(3, 3, 2) {
-                                Ok(b2) => {
-                                  println(
-                                    "\nTop-3 Playoffs (Seed #1 BYE, BO3 / Final BO5):",
-                                  )
-                                  println(b2.to_markdown())
-                                  let json_str = b2.to_json_string()
-                                  match
-                                    @moonleague.decode_bracket_json(json_str) {
-                                    Ok(restored) =>
-                                      println(
-                                        "\nJSON round-trip verified (v\{@moonleague.codec_schema_version()}, \{json_str.length()} bytes, equal=\{restored == b2})",
-                                      )
-                                    Err(err) =>
-                                      println(
-                                        "JSON round-trip error: " +
-                                        err.message(),
-                                      )
-                                  }
-                                }
-                                Err(err) =>
-                                  println("Final error: " + err.message())
-                              }
-                            Err(err) =>
-                              println("Semifinal error: " + err.message())
-                          }
-                        Err(err) => println("Bracket error: " + err.message())
-                      }
-                    Err(err) => println("Seeding error: " + err.message())
-                  }
-                }
-                Err(err) => println("Standings error: " + err.message())
-              }
-            }
-            Err(err) => println("Unexpected error: " + err.message())
-          }
-        }
-        Err(err) => println("Unexpected error: " + err.message())
-      }
-      match @moonleague.record_match_result(m1, 3, 0) {
-        Ok(_) => ()
-        Err(err) =>
-          println("Boundary check (BO3 3:0 rejected): " + err.message())
-      }
-    }
+    ),
+  )
+  let m1 = rr0.rounds[0].matches[0]
+  let rr1 = unwrap_or_abort(rr0.record_result(m1.id, 2, 1))
+  let rr_rows = unwrap_or_abort(
+    rr1.standings(@moonleague.StandingsConfig::default()),
+  )
+  println(
+    "Round-Robin: \{rr1.teams.length()} teams, \{rr1.rounds.length()} rounds, \{rr1.total_matches()} matches (top row: #\{rr_rows[0].rank} \{rr_rows[0].team}, \{rr_rows[0].points} pts)",
+  )
+  match @moonleague.record_match_result(m1, 3, 0) {
+    Ok(_) => ()
+    Err(err) => println("Boundary check (BO3 3:0 rejected): " + err.message())
   }
 }

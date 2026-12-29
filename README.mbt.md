@@ -1,16 +1,32 @@
 # MoonLeague (`loghinm/moonleague`)
 
+> **Language / 语言**: English & Bilingual | [简体中文完整文档 (README_zh.md)](README_zh.md)
+
 Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
+纯逻辑、零第三方依赖的 **MoonBit** 电竞与体育赛事联赛引擎（全平台支持 `wasm` / `wasm-gc` / `js` / `native`）。
 
-## Overview
+## Overview / 项目简介
 
-`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering round-robin scheduling, generalized `BO(2k-1)` match validation, league standings with cycle-safe tiebreakers, single-elimination brackets, Markdown reporting, and strict JSON import/export.
+`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering **Swiss-system pairing & Buchholz tiebreakers**, **round-robin scheduling**, **generalized `BO(2k-1)` match validation**, **league standings with cycle-safe Head-to-Head tiebreakers**, **single-elimination playoffs brackets**, **GFM Markdown reporting**, and **strict schema-versioned JSON import/export**.
 
-- **100% pure core library**: zero external dependencies, zero I/O in `loghinm/moonleague`, portable across `wasm`, `wasm-gc`, `js`, and `native` targets.
-- **Explicit error modeling**: every public API returns `Result[T, LeagueError]` instead of panicking on malformed user inputs.
-- **Thin CLI shell**: `cmd/main` isolates console output from the pure domain engine.
+`MoonLeague` 为赛事与联赛系统提供确定性、零异常崩溃的核心算法库，完整覆盖：**瑞士轮（Swiss-system）确定性配对与 Buchholz 破同分引擎**、单/双循环赛程生成、泛化 `BO(2k-1)` 比分与弃权状态机、防死循环相互战绩积分榜、单败淘汰季后赛树、GFM Markdown 报表渲染以及严格 JSON 往返编解码。
 
-## Quick Start
+- **100% pure core library / 纯核心库**：零第三方依赖、零核心层 I/O，可无缝编译运行于 `wasm`、`wasm-gc`、`js` 与 `native`。
+- **Explicit error modeling / 显式边界错误处理**：所有公开 API 均返回 `Result[T, LeagueError]` 并附带 `.message()` 可读诊断，拒绝非法输入时不 panic。
+- **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 晋级单败淘汰季后赛（BO3/BO5）→ 冠军产出」完整闭环。
+
+## Swiss-System Pairing & Tiebreaker Rules / 瑞士轮配对与破同分规则
+
+1. **Deterministic Score-Group Pairing（同分优先 + FIDE Dutch Slide）**：每轮基于当前积分榜排序，优先在同分档内采用上半区对下半区（FIDE Dutch slide）配对；跨分档浮动时严格最小化积分差 `|pts(u) - pts(v)|`，同差值优先匹配更高排名对手。
+2. **Strict Rematch Avoidance（严格避免重复对阵 + 剪枝回溯）**：任意两支队伍在整届瑞士轮中至多交手一次。搜索器内置度为 0 拦截、度为 1 强制邻居冲突检测以及 BFS 连通分量奇偶剪枝，在贪心陷入死局时自动确定性回溯寻找无重复对阵完美匹配。
+3. **Fair Odd-Team BYE（奇数队公平轮空）**：奇数队参赛时，每轮仅产生 1 个 `BYE`，优先分配给**当前排名最低且尚未轮空**的队伍（若导致其余队伍无法无重配对则向上回溯）；每队整届至多轮空 1 次，轮空得分独立计入 `byes` 而不虚增 `played` 或伪造小局比分。
+4. **Side Balance（主客场平衡）**：跨轮追踪各队主/客场差值，自动平衡先手/主场分配。
+5. **Buchholz & Median-Buchholz（对手分与中位对手分破同分）**：
+   - `Buchholz` = 已完赛实际对手的当前总积分之和（轮空轮不引入虚拟对手）；
+   - `MedianBuchholz`（Cut-1）= 当实际完赛场次 `>= 3` 时去掉 1 个最高对手分与 1 个最低对手分后的总和，否则为 `0`；
+   - 默认排序链：`MatchPoints -> Buchholz -> MedianBuchholz -> GameDiff -> GamesWon -> HeadToHead -> SeedAsc -> NameAsc`。
+
+## Quick Start / 快速开始
 
 ```sh
 moon check --deny-warn
@@ -18,11 +34,76 @@ moon test
 moon run cmd/main
 ```
 
-## Usage Examples
+## Usage Examples (Compiler-Verified via `moon test`) / 编译器验证使用示例
 
-All code blocks below are verified by `moon test`.
+All code blocks below are executed automatically by `moon test`.
+以下代码示例均通过 `mbt check` 接入 `moon test`，每次构建自动验证。
 
-### 1. Round-Robin Schedule, Standings & Markdown Report
+### 1. Swiss-System Stage, Buchholz Standings & Playoff Progression / 瑞士轮、Buchholz 破同分与季后赛晋级
+
+```mbt check
+///|
+test "readme swiss pairing buchholz playoffs and json" {
+  let mut t = match
+    @moonleague.generate_swiss(
+      ["T1", "GenG", "BLG", "G2", "TL", "FLY"],
+      3,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SwissConfig::default(),
+    ) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+
+  for r = 0; r < 3; r = r + 1 {
+    let ms = t.rounds[r].matches
+    for j = 0; j < ms.length(); j = j + 1 {
+      t = match t.record_result(ms[j].id, 2, j % 2) {
+        Ok(next) => next
+        Err(err) => abort(err.message())
+      }
+    }
+    if r < 2 {
+      t = match t.pair_next_round() {
+        Ok(next) => next
+        Err(err) => abort(err.message())
+      }
+    }
+  }
+
+  assert_eq(t.is_complete(), true)
+  let rows = match t.standings() {
+    Ok(r) => r
+    Err(err) => abort(err.message())
+  }
+  assert_eq(
+    @moonleague.render_swiss_standings_markdown(rows).contains("| BH | MBH |"),
+    true,
+  )
+  assert_eq(
+    @moonleague.decode_swiss_tournament_json(t.to_json_string(indent=2)),
+    Ok(t),
+  )
+
+  // Advance top 4 Swiss qualifiers directly into a BO3/BO5 playoff bracket
+  let seeds = match @moonleague.top_seeds_from_swiss_standings(rows, 4) {
+    Ok(s) => s
+    Err(err) => abort(err.message())
+  }
+  let bracket = match
+    @moonleague.generate_single_elimination_with_finals(
+      seeds,
+      @moonleague.SeriesFormat::bo3(),
+      @moonleague.SeriesFormat::bo5(),
+    ) {
+    Ok(b) => b
+    Err(err) => abort(err.message())
+  }
+  assert_eq(bracket.playable_matches().length(), 2)
+}
+```
+
+### 2. Round-Robin Schedule, Standings & Markdown Report / 循环赛、积分榜与 Markdown 报表
 
 ```mbt check
 ///|
@@ -39,7 +120,6 @@ test "readme round-robin standings and markdown" {
   assert_eq(sched.rounds.length(), 3)
   assert_eq(sched.total_matches(), 3)
 
-  // Record a normal BO3 result and a walkover forfeit immutably
   let m1 = sched.all_matches()[0]
   let m2 = sched.all_matches()[1]
   let sched = match sched.record_result(m1.id, 2, 1) {
@@ -51,7 +131,6 @@ test "readme round-robin standings and markdown" {
     Err(err) => abort(err.message())
   }
 
-  // Compute partial-season standings and render GFM Markdown
   let rows = match sched.standings(@moonleague.StandingsConfig::default()) {
     Ok(r) => r
     Err(err) => abort(err.message())
@@ -68,13 +147,11 @@ test "readme round-robin standings and markdown" {
 }
 ```
 
-### 2. Top-Seeded Single-Elimination Playoffs & Strict JSON Round-Trip
+### 3. Top-Seeded Single-Elimination Playoffs & Strict JSON Round-Trip / 单败淘汰季后赛与严格 JSON 往返
 
 ```mbt check
 ///|
 test "readme playoffs bracket and json round-trip" {
-  // 3-team playoffs: seed #1 receives an automatic Round 1 BYE,
-  // semifinals are BO3, and the championship final is BO5.
   let b0 = match
     @moonleague.generate_single_elimination_with_finals(
       ["T1", "GenG", "BLG"],
@@ -98,18 +175,16 @@ test "readme playoffs bracket and json round-trip" {
   assert_eq(b2.champion(), Some("T1"))
   assert_eq(b2.runner_up(), Some("GenG"))
 
-  // Schema-versioned JSON serialization and strict round-trip validation
   let payload = b2.to_json_string(indent=2)
   assert_eq(@moonleague.decode_bracket_json(payload), Ok(b2))
 }
 ```
 
-### 3. Explicit Boundary Rejection Guarantees
+### 4. Explicit Boundary Rejection Guarantees / 显式边界拦截保障
 
 ```mbt check
 ///|
 test "readme boundary rejections" {
-  // Even BO formats and impossible BO3 scores are rejected explicitly
   assert_eq(
     @moonleague.SeriesFormat::new(2),
     Err(@moonleague.LeagueError::InvalidBestOf(2)),
@@ -123,7 +198,6 @@ test "readme boundary rejections" {
     Err(@moonleague.LeagueError::DrawNotAllowed(1)),
   )
 
-  // Duplicate JSON keys are rejected strictly during decode
   let dup_json = "{\"schema_version\":1,\"schema_version\":1,\"kind\":\"standings_config\"}"
   assert_eq(
     match @moonleague.decode_standings_config_json(dup_json) {
@@ -135,36 +209,41 @@ test "readme boundary rejections" {
 }
 ```
 
-## Implemented Modules & Boundary Guarantees
+## Implemented Modules & Boundary Guarantees / 核心模块总览
 
 | Module | File(s) | Status | Key Invariants & Edge Cases Covered |
 | --- | --- | --- | --- |
-| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit `LeagueError` with `.message()`, `SeriesFormat::new` rejects non-positive/even `BO`, `validate_teams` rejects `< 2` teams, blank/whitespace names, and duplicates |
-| `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series (`1:0` in BO3), `> k` scores (`3:0` in BO3), and overwriting decided matches; separates `Completed` vs `Forfeit` |
-| Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team `BYE` guarantees every team rests strictly once per leg; double-leg flips `(home, away)` symmetrically |
-| Standings & Tiebreakers | `standings.mbt`, `standings_test.mbt` | Done | Configurable scoring & tiebreakers, cycle-safe Head-to-Head mini-table (breaks `A > B > C > A` cycles deterministically without infinite recursion), partial-season & forfeit-penalty support |
-| Single-Elimination Bracket | `bracket.mbt`, `bracket_test.mbt` | Done | Non-power-of-2 seed-aware first-round byes (zero bye-vs-bye), automatic advancement, distinct `Bye` / `Completed` / `Forfeit` states, immutable decided nodes, configurable finals format |
-| Markdown Renderer | `render.mbt`, `render_test.mbt` | Done | Zero-dependency GFM Markdown tables for standings, schedules, and brackets with cell escaping (`\|`, `\\`, `\r`, `\n`) |
-| JSON Import / Export | `codec.mbt`, `codec_test.mbt` | Done | Schema-versioned (`v1`) JSON serialization for configs, standings, schedules, and brackets; rejects duplicate keys, malformed scores, round conflicts, unapplied byes, and advancement mismatches |
+| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit 19-variant `LeagueError` with `.message()`, `SeriesFormat::new`, `validate_teams` |
+| `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series, `> k` scores, overwriting decided matches; separates `Completed` vs `Forfeit` |
+| Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team single `BYE` per leg; symmetric home/away flip |
+| Standings & Tiebreakers | `standings.mbt`, `standings_test.mbt` | Done | Configurable scoring & tiebreakers, cycle-safe Head-to-Head mini-table, partial-season & forfeit-penalty support |
+| **Swiss-System & Buchholz Engine** | `swiss.mbt`, `swiss_test.mbt` | **Done (v0.2.0)** | Deterministic FIDE Dutch slide same-score pairing, pruned backtracking rematch avoidance, fair single-BYE odd-team handling, home/away side balance, Buchholz & Median-Buchholz tiebreakers, randomized invariant fuzzing |
+| Single-Elimination Bracket | `bracket.mbt`, `bracket_test.mbt` | Done | Non-power-of-2 seed-aware first-round byes (zero bye-vs-bye), automatic advancement, configurable finals format, direct seeding from Round-Robin or Swiss standings |
+| Markdown Renderer | `render.mbt`, `render_test.mbt` | Done | Zero-dependency GFM Markdown tables for standings, round-robin schedules, Swiss rounds/standings, and playoff brackets with safe cell escaping |
+| JSON Import / Export | `codec.mbt`, `codec_test.mbt` | Done | Schema-versioned (`v1`) strict JSON codecs for configs, standings, schedules, Swiss tournaments, and brackets; rejects duplicate keys, malformed scores, rematches, and structural tampering |
 
-## Project Layout
+## Project Layout / 项目目录结构
 
 ```text
 moonleague/
-├── moon.mod              # Module manifest (loghinm/moonleague v0.1.0)
-├── CHANGELOG.md          # Release changelog
-├── moonleague.mbt        # Package entrypoint & version()
-├── types.mbt             # Domain types, SeriesFormat, validate_teams, LeagueError
-├── score.mbt             # BO(2k-1) score validation & forfeit recording
-├── round_robin.mbt       # Circle/Berger single & double round-robin scheduler + match updates
-├── standings.mbt         # Configurable standings & cycle-safe HeadToHead tiebreakers
-├── bracket.mbt           # Single-elimination bracket with seed-aware byes & advancement
-├── render.mbt            # Zero-dependency GFM Markdown renderers
-├── codec.mbt             # Schema-versioned strict JSON import/export codecs
-├── *_test.mbt            # Blackbox boundary & invariant unit tests
-└── cmd/main/main.mbt     # Runnable CLI demo
+├── moon.mod              # Module manifest (loghinm/moonleague v0.2.0) / 模块清单
+├── README.md             # Bilingual homepage (symlink -> README.mbt.md) / 双语主页
+├── README_zh.md          # Complete Simplified Chinese README / 简体中文完整文档
+├── CHANGELOG.md          # Release changelog / 版本变更记录
+├── moonleague.mbt        # Package entrypoint & version() / 包入口
+├── types.mbt             # Domain types, SeriesFormat, validate_teams, LeagueError / 核心类型与错误
+├── score.mbt             # BO(2k-1) score validation & forfeit recording / 比分与弃权状态机
+├── round_robin.mbt       # Circle/Berger single & double round-robin scheduler / 循环赛程
+├── standings.mbt         # Configurable standings & cycle-safe HeadToHead tiebreakers / 积分榜
+├── swiss.mbt             # Deterministic Swiss-system pairing & Buchholz tiebreaker engine / 瑞士轮与 Buchholz
+├── bracket.mbt           # Single-elimination bracket with seed-aware byes & advancement / 单败淘汰树
+├── render.mbt            # Zero-dependency GFM Markdown renderers / Markdown 报表渲染
+├── codec.mbt             # Schema-versioned strict JSON import/export codecs / 严格 JSON 编解码
+├── *_test.mbt            # Blackbox boundary & randomized invariant tests / 黑盒与随机不变量测试
+├── docs/releases/        # Versioned GitHub Release notes / 发布说明
+└── cmd/main/main.mbt     # End-to-end runnable tournament pipeline demo / 端到端命令行演示
 ```
 
-## License
+## License / 开源协议
 
 Apache-2.0
