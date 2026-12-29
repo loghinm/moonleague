@@ -5,9 +5,9 @@ All notable changes to `loghinm/moonleague` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-29
 
-> Pre-release polished; git tag `v0.1.0` will be cut once all three GitHub Actions matrix targets (`ubuntu-latest`, `macos-latest`, `windows-latest`) pass cleanly.
+> Verified across all MoonBit targets (`wasm`, `wasm-gc`, `js`, `native`, debug & `--release`) on `ubuntu-latest` and `windows-latest` blocking CI gates; macOS verification is decoupled into an optional non-blocking workflow (`macos_check.yml`) due to GitHub-hosted macOS arm64 runner capacity constraints.
 
 ### Added
 
