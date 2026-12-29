@@ -32,6 +32,12 @@ python3 -m http.server -d demo 8080
 # Open http://localhost:8080
 ```
 
+### Demo Preview Screenshots (Desktop Light / Dark & 390px Mobile) / 演示页实测截图
+
+| Desktop — Group Stage -> Playoffs (Light) | Desktop — Double-Elimination Reset (Dark) | Mobile 390px — Responsive Touch-Pan & Zoom |
+| :---: | :---: | :---: |
+| ![Desktop Group Stage Light](docs/assets/demo_desktop_group_stage.png) | ![Desktop Double-Elimination Dark](docs/assets/demo_desktop_double_elim_dark.png) | ![Mobile 390px Responsive](docs/assets/demo_mobile_390px.png) |
+
 ## SVG Bracket Visualization Preview / SVG 淘汰树可视化预览
 
 Generated directly by `SingleEliminationBracket::to_svg()`, `DoubleEliminationBracket::to_svg()`, and `GroupStageTournament::to_playoff_svg()` with zero external dependencies and strict XML 1.0 escaping:
@@ -359,7 +365,7 @@ moonleague/
 ├── web_bridge/           # Pure MoonBit -> ESM JS bridge package & tests / 纯前端 ESM JS 桥接包
 ├── demo/                 # Zero-backend static interactive web demo (HTML/CSS/JS + compiled bridge) / 静态演示页
 ├── scripts/build_demo.sh # Reproducible script rebuilding demo/engine/moonleague_bridge.js / 演示包构建脚本
-├── docs/assets/          # Generated Light/Dark SVG bracket visual previews / 生成的 SVG 样图
+├── docs/assets/          # Generated SVG bracket previews & desktop/mobile demo screenshots / SVG 样图与演示页截图
 ├── docs/releases/        # Versioned GitHub Release notes / 发布说明
 └── cmd/main/main.mbt     # End-to-end runnable tournament pipeline demo / 端到端命令行演示
 ```

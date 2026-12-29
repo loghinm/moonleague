@@ -505,7 +505,7 @@ pub fn render_bracket_svg(
     Some(_) => 58
     None => 40
   }
-  let round_label_h : Int32 = 28
+  let round_label_h : Int32 = 34
   let top_offset = opts.padding + header_h + round_label_h
 
   let tree_height = r1_count * slot_unit - opts.row_gap
@@ -536,7 +536,7 @@ pub fn render_bracket_svg(
     let x = opts.padding + (r - 1) * col_step
     let round_label = escape_xml(bracket.round_name(r))
     sb.write_string(
-      "  <text x=\"\{x}\" y=\"\{top_offset - 14}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{round_label}</text>\n",
+      "  <text x=\"\{x}\" y=\"\{top_offset - 20}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{round_label}</text>\n",
     )
     let r_matches = bracket.matches_in_round(r)
     let step = slot_unit << (r - 1)
@@ -601,11 +601,35 @@ pub fn render_double_elimination_svg(
   let col_step = opts.box_width + opts.column_gap
   let slot_unit = opts.box_height + opts.row_gap
 
-  let header_h : Int32 = match bracket.champion() {
+  let title_text = match opts.title {
+    Some(t) => t
+    None => "Double-Elimination Bracket (\{bracket.teams.length()} Teams)"
+  }
+  let subtitle : String? = match bracket.champion() {
+    Some(champ) => {
+      let mut s = "Champion: \{champ}"
+      match bracket.runner_up() {
+        Some(ru) => s = "\{s}  |  Runner-Up: \{ru}"
+        None => ()
+      }
+      match bracket.third_place() {
+        Some(tp) => s = "\{s}  |  3rd: \{tp}"
+        None => ()
+      }
+      Some(s)
+    }
+    None =>
+      match bracket.third_place() {
+        Some(tp) => Some("3rd Place: \{tp}")
+        None => None
+      }
+  }
+
+  let header_h : Int32 = match subtitle {
     Some(_) => 58
     None => 40
   }
-  let section_label_h : Int32 = 36
+  let section_label_h : Int32 = 46
   let wb_top = opts.padding + header_h + section_label_h
 
   let wb_r1_count = bracket.bracket_size / 2
@@ -650,30 +674,6 @@ pub fn render_double_elimination_svg(
   }
   let height = content_bottom + opts.padding
 
-  let title_text = match opts.title {
-    Some(t) => t
-    None => "Double-Elimination Bracket (\{bracket.teams.length()} Teams)"
-  }
-  let subtitle : String? = match bracket.champion() {
-    Some(champ) => {
-      let mut s = "Champion: \{champ}"
-      match bracket.runner_up() {
-        Some(ru) => s = "\{s}  |  Runner-Up: \{ru}"
-        None => ()
-      }
-      match bracket.third_place() {
-        Some(tp) => s = "\{s}  |  3rd: \{tp}"
-        None => ()
-      }
-      Some(s)
-    }
-    None =>
-      match bracket.third_place() {
-        Some(tp) => Some("3rd Place: \{tp}")
-        None => None
-      }
-  }
-
   let sb = StringBuilder()
   write_svg_header(sb, width, height, title_text, subtitle, pal, opts)
 
@@ -681,13 +681,13 @@ pub fn render_double_elimination_svg(
 
   // Winners Bracket section header & match layout
   sb.write_string(
-    "  <text x=\"\{opts.padding}\" y=\"\{wb_top - 24}\" class=\"ml-font ml-section\" fill=\"\{pal.accent}\">WINNERS BRACKET</text>\n",
+    "  <text x=\"\{opts.padding}\" y=\"\{wb_top - 34}\" class=\"ml-font ml-section\" fill=\"\{pal.accent}\">WINNERS BRACKET</text>\n",
   )
   for r = 1; r <= bracket.wb_rounds; r = r + 1 {
     let x = opts.padding + (r - 1) * col_step
     let rlabel = escape_xml(bracket.round_name(Winners, r))
     sb.write_string(
-      "  <text x=\"\{x}\" y=\"\{wb_top - 10}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{rlabel}</text>\n",
+      "  <text x=\"\{x}\" y=\"\{wb_top - 20}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{rlabel}</text>\n",
     )
     let r_matches = bracket.matches_in_round(Winners, r)
     let step = slot_unit << (r - 1)
@@ -704,13 +704,13 @@ pub fn render_double_elimination_svg(
       "  <line x1=\"\{opts.padding}\" y1=\"\{wb_top + wb_height + section_gap / 2}\" x2=\"\{width - opts.padding}\" y2=\"\{wb_top + wb_height + section_gap / 2}\" stroke=\"\{pal.card_divider}\" stroke-width=\"1\" stroke-dasharray=\"4 4\" />\n",
     )
     sb.write_string(
-      "  <text x=\"\{opts.padding}\" y=\"\{lb_top - 24}\" class=\"ml-font ml-section\" fill=\"\{pal.accent}\">LOSERS BRACKET</text>\n",
+      "  <text x=\"\{opts.padding}\" y=\"\{lb_top - 34}\" class=\"ml-font ml-section\" fill=\"\{pal.accent}\">LOSERS BRACKET</text>\n",
     )
     for r = 1; r <= bracket.lb_rounds; r = r + 1 {
       let x = opts.padding + (r - 1) * col_step
       let rlabel = escape_xml(bracket.round_name(Losers, r))
       sb.write_string(
-        "  <text x=\"\{x}\" y=\"\{lb_top - 10}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{rlabel}</text>\n",
+        "  <text x=\"\{x}\" y=\"\{lb_top - 20}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{rlabel}</text>\n",
       )
       let r_matches = bracket.matches_in_round(Losers, r)
       let cnt = r_matches.length()
@@ -743,11 +743,11 @@ pub fn render_double_elimination_svg(
       let gf_y = gf_cy - opts.box_height / 2
       pos_map[gf.id] = { x: gf_x, y: gf_y, cy: gf_cy, }
       sb.write_string(
-        "  <text x=\"\{gf_x}\" y=\"\{wb_top - 24}\" class=\"ml-font ml-section\" fill=\"\{pal.accent}\">FINALS</text>\n",
+        "  <text x=\"\{gf_x}\" y=\"\{wb_top - 34}\" class=\"ml-font ml-section\" fill=\"\{pal.accent}\">FINALS</text>\n",
       )
       let glabel = escape_xml(bracket.round_name(GrandFinal, 1))
       sb.write_string(
-        "  <text x=\"\{gf_x}\" y=\"\{wb_top - 10}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{glabel}</text>\n",
+        "  <text x=\"\{gf_x}\" y=\"\{wb_top - 20}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{glabel}</text>\n",
       )
     }
     None => ()
@@ -759,7 +759,7 @@ pub fn render_double_elimination_svg(
       pos_map[reset.id] = { x: rx, y: ry, cy: gf_cy, }
       let rlabel = escape_xml(bracket.round_name(GrandFinalReset, 2))
       sb.write_string(
-        "  <text x=\"\{rx}\" y=\"\{wb_top - 10}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{rlabel}</text>\n",
+        "  <text x=\"\{rx}\" y=\"\{wb_top - 20}\" class=\"ml-font ml-round\" fill=\"\{pal.text_muted}\">\{rlabel}</text>\n",
       )
     }
     None => ()

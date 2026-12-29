@@ -16,8 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - 5 built-in showcase presets: 8-Team Group Stage -> Playoffs (Hungarian anti-clash seeding), 6-Team Double-Elimination (Grand Final Reset ready), 8-Team Single-Elimination, 6-Team Swiss-System (Buchholz + Top-4 SVG playoffs), and 5-Team Odd Round-Robin.
   - Reuses MoonBit's native SVG bracket renderer (`to_svg` / `to_playoff_svg`) with Light/Dark theme switching, one-click SVG download, zoom controls (`-` / Fit / `100%` / `+`), and mobile-first legibility floor + touch horizontal panning so wide brackets stay sharp on phone viewports.
   - Bilingual ZH/EN interface, interactive match desk (quick score buttons, manual score input to test `LeagueError` guards, forfeit `FF` controls, one-step / full simulation, stage transitions), sticky guard toast bar, Custom Tournament Builder (including one-click XSS escape test), and live Markdown / SVG / strict JSON v1 export & tamper-checked re-import.
+- **SVG Typography Spacing, Favicon & Preview Assets (`svg.mbt`, `demo/index.html`, `docs/assets/`)**:
+  - Refined vertical label clearance in `render_bracket_svg` and `render_double_elimination_svg` (including accounting for `3rd Place` subtitle height before `WINNERS BRACKET` header) so match metadata never overlaps section/round headers.
+  - Added inline SVG data-URI favicon to `demo/index.html` (zero console 404s) and added verified desktop Light/Dark and 390px mobile preview screenshots in `docs/assets/demo_*.png` embedded into both READMEs.
 - **Documentation (`README.mbt.md`, `README_zh.md`, `moon.mod`)**:
-  - Documented the static interactive demo, local serving command (`python3 -m http.server -d demo 8080`), rebuild script, and updated module/layout references.
+  - Documented the static interactive demo, preview screenshots, local serving command (`python3 -m http.server -d demo 8080`), rebuild script, and updated module/layout references.
 
 ## [0.4.0] - 2026-12-29
 

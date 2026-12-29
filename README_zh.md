@@ -48,6 +48,12 @@ python3 -m http.server -d demo 8080
 # 浏览器访问 http://localhost:8080
 ```
 
+### 演示页实测截图（桌面端亮/暗主题 + 390px 手机端）
+
+| 桌面端 — 8 队小组赛→季后赛（浅色） | 桌面端 — 6 队双败淘汰含 Reset（暗色） | 手机端 390px — 响应式触控滑动与缩放 |
+| :---: | :---: | :---: |
+| ![桌面端小组赛浅色](docs/assets/demo_desktop_group_stage.png) | ![桌面端双败暗色](docs/assets/demo_desktop_double_elim_dark.png) | ![手机端 390px 适配](docs/assets/demo_mobile_390px.png) |
+
 ---
 
 ## SVG 淘汰树可视化效果预览
@@ -253,7 +259,7 @@ moonleague/
 ├── web_bridge/           # 纯 MoonBit -> ESM JS 桥接包与单元测试
 ├── demo/                 # 零后端静态交互式演示页（HTML/CSS/JS + 编译后的静态引擎）
 ├── scripts/build_demo.sh # 可复现的一键编译同步演示引擎脚本
-├── docs/assets/          # 生成的 Light/Dark SVG 淘汰树可视化样图
+├── docs/assets/          # 生成的 Light/Dark SVG 样图与演示页桌面/手机实测截图
 ├── docs/releases/        # 各版本 GitHub Release 发布说明
 └── cmd/main/main.mbt     # 端到端完整赛事管线可运行示例
 ```
