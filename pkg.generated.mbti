@@ -10,9 +10,15 @@ pub fn compute_standings(Array[Team], Array[Match], StandingsConfig) -> Result[A
 
 pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
 
+pub fn generate_single_elimination(Array[String], SeriesFormat) -> Result[SingleEliminationBracket, LeagueError]
+
+pub fn generate_single_elimination_with_finals(Array[String], SeriesFormat, SeriesFormat) -> Result[SingleEliminationBracket, LeagueError]
+
 pub fn record_forfeit(Match, String) -> Result[Match, LeagueError]
 
 pub fn record_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
+
+pub fn top_seeds_from_standings(Array[StandingRow], Int32) -> Result[Array[String], LeagueError]
 
 pub fn validate_score(SeriesFormat, Int32, Int32) -> Result[MatchStatus, LeagueError]
 
@@ -23,6 +29,32 @@ pub fn version() -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BracketMatch {
+  id : Int32
+  round : Int32
+  position : Int32
+  home : String?
+  away : String?
+  format : SeriesFormat
+  status : BracketStatus
+  next_match_id : Int32?
+  next_is_home : Bool
+}
+pub fn BracketMatch::is_bye(Self) -> Bool
+pub fn BracketMatch::is_decided(Self) -> Bool
+pub fn BracketMatch::is_playable(Self) -> Bool
+pub fn BracketMatch::loser(Self) -> String?
+pub fn BracketMatch::winner(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BracketStatus {
+  Pending
+  Bye(String)
+  Completed(Int32, Int32)
+  Forfeit(String, Int32, Int32)
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum LeagueError {
   NotEnoughTeams(Int32)
@@ -37,6 +69,7 @@ pub(all) enum LeagueError {
   UnknownTeamInMatch(String)
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
+  BracketMatchNotReady(Int32)
 }
 pub fn LeagueError::message(Self) -> String
 
@@ -92,6 +125,25 @@ pub fn SeriesFormat::bo5() -> Self
 pub fn SeriesFormat::max_games(Self) -> Int32
 pub fn SeriesFormat::new(Int32) -> Result[Self, LeagueError]
 pub fn SeriesFormat::wins_needed(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SingleEliminationBracket {
+  teams : Array[Team]
+  bracket_size : Int32
+  total_rounds : Int32
+  format : SeriesFormat
+  finals_format : SeriesFormat
+  matches : Array[BracketMatch]
+}
+pub fn SingleEliminationBracket::champion(Self) -> String?
+pub fn SingleEliminationBracket::get_match(Self, Int32) -> BracketMatch?
+pub fn SingleEliminationBracket::is_complete(Self) -> Bool
+pub fn SingleEliminationBracket::matches_in_round(Self, Int32) -> Array[BracketMatch]
+pub fn SingleEliminationBracket::playable_matches(Self) -> Array[BracketMatch]
+pub fn SingleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn SingleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn SingleEliminationBracket::round_name(Self, Int32) -> String
+pub fn SingleEliminationBracket::runner_up(Self) -> String?
 
 #derive(Eq, @debug.Debug)
 pub(all) struct StandingRow {

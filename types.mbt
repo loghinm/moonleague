@@ -16,6 +16,7 @@ pub(all) enum LeagueError {
   UnknownTeamInMatch(String)
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
+  BracketMatchNotReady(Int32)
 }
 
 ///|
@@ -42,6 +43,8 @@ pub fn LeagueError::message(self : LeagueError) -> String {
       "Team \"\{name}\" is not a participant in this match"
     SelfMatchNotAllowed(name) => "Team \"\{name}\" cannot play against itself"
     UnknownMatchId(match_id) => "Match #\{match_id} was not found in schedule"
+    BracketMatchNotReady(match_id) =>
+      "Bracket match #\{match_id} is not ready: both participants must be determined first"
   }
 }
 
