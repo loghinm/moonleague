@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MoonLeague — Pure MoonBit Interactive Tournament Demo</title>
+  <meta name="description" content="Zero-backend static interactive tournament engine powered by MoonBit compiled to ES Module JS, featuring live SVG bracket rendering, multi-stage group-to-playoffs, Double-Elimination Reset, Swiss Buchholz, and strict Result error guards.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ML</div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1>MoonLeague</h1>
+            <span class="pill pill-accent" id="engine-version">v0.5.0</span>
+            <span class="pill pill-subtle" data-i18n="badgeZeroBackend">纯前端 · 零后端</span>
+          </div>
+          <p class="brand-sub" data-i18n="tagline">纯 MoonBit 赛程引擎实时驱动 · 内置 SVG 渲染与零 panic 边界守卫</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-lang" aria-label="Switch Language">EN</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-theme" aria-label="Toggle Theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label" data-i18n="themeDark">暗色</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Preset Selector Strip -->
+      <section class="panel preset-section" aria-label="Showcase Presets">
+        <div class="section-head">
+          <h2 data-i18n="presetsTitle">精选示例赛程</h2>
+          <span class="muted-note" data-i18n="presetsHint">点击即载入，全流程在浏览器本地运行</span>
+        </div>
+        <div class="preset-grid" id="preset-list" role="tablist"></div>
+      </section>
+
+      <!-- Live Error / Info Banner -->
+      <div id="toast-bar" class="toast-bar hidden" role="alert" aria-live="polite">
+        <span class="toast-badge" id="toast-badge">INFO</span>
+        <span class="toast-text" id="toast-text"></span>
+        <button type="button" class="toast-close" id="toast-close" aria-label="Close">×</button>
+      </div>
+
+      <!-- Active Tournament Status & Quick Actions -->
+      <section class="panel hero-bar">
+        <div class="hero-info">
+          <div class="hero-title-row">
+            <h2 id="tourney-title">MoonLeague</h2>
+            <span class="pill pill-kind" id="tourney-kind">-</span>
+            <span class="pill pill-warn hidden" id="reset-badge" data-i18n="resetTriggered">已触发 Reset 加赛</span>
+          </div>
+          <div class="stats-row" id="stats-row"></div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-sim-next" data-i18n="simNext">模拟下一场</button>
+          <button type="button" class="btn btn-secondary" id="btn-sim-all" data-i18n="simAll">一键跑完全程</button>
+          <button type="button" class="btn btn-accent hidden" id="btn-stage-action"></button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-preset" data-i18n="resetBtn">重置</button>
+        </div>
+      </section>
+
+      <!-- SVG Bracket Canvas (Shown for single_elim, double_elim, or group_stage with playoffs) -->
+      <section class="panel svg-section hidden" id="svg-section">
+        <div class="section-head svg-head">
+          <div>
+            <h3 data-i18n="svgTitle">MoonBit 实时 SVG 对阵树</h3>
+            <p class="muted-note hidden" id="svg-pan-hint" data-i18n="mobileSvgHint">左右滑动浏览对阵树，或使用缩放按钮调整大小</p>
+          </div>
+          <div class="svg-toolbar" role="toolbar" aria-label="SVG Zoom Controls">
+            <span class="pill pill-subtle zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-zoom-out" title="Zoom Out">−</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-zoom-fit" data-i18n="zoomFit">适配</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-zoom-100">100%</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-zoom-in" title="Zoom In">+</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-download-svg" data-i18n="downloadSvg">下载 SVG</button>
+          </div>
+        </div>
+        <div class="svg-viewport" id="svg-viewport">
+          <div class="svg-stage" id="svg-stage"></div>
+        </div>
+      </section>
+
+      <!-- Standings / Groups Section -->
+      <section class="panel standings-section hidden" id="standings-section">
+        <div class="section-head">
+          <h3 id="standings-title" data-i18n="standingsTitle">实时积分榜</h3>
+          <span class="muted-note" id="standings-sub"></span>
+        </div>
+        <div id="standings-body"></div>
+      </section>
+
+      <!-- Interactive Match Center -->
+      <section class="panel matches-section">
+        <div class="section-head matches-head">
+          <div>
+            <h3 data-i18n="matchesTitle">互动赛程录入台</h3>
+            <p class="muted-note" data-i18n="matchesHint">点选快捷比分即时更新 SVG；也可手动输入非法比分（如 BO3 填 3-0）实测零 panic 边界拦截</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Match Filter">
+            <button type="button" class="seg-btn active" data-filter="playable" data-i18n="filterPlayable">待进行</button>
+            <button type="button" class="seg-btn" data-filter="all" data-i18n="filterAll">全部</button>
+            <button type="button" class="seg-btn" data-filter="decided" data-i18n="filterDecided">已完赛</button>
+          </div>
+        </div>
+        <div class="match-grid" id="match-list"></div>
+      </section>
+
+      <!-- Collapsible Custom Tournament Builder -->
+      <details class="panel collapsible" id="builder-panel">
+        <summary class="collapsible-summary">
+          <span class="summary-title" data-i18n="builderTitle">自定义创建新赛事（含 XSS 安全转义实测）</span>
+          <span class="pill pill-subtle" data-i18n="expandHint">展开 / 收起</span>
+        </summary>
+        <form class="builder-form" id="builder-form">
+          <div class="form-grid">
+            <label class="field">
+              <span data-i18n="fieldKind">赛制类型</span>
+              <select id="b-kind">
+                <option value="group_stage">小组赛 → 季后赛 (Group → Playoffs)</option>
+                <option value="double_elim">双败淘汰 (Double-Elimination)</option>
+                <option value="single_elim">单败淘汰 (Single-Elimination)</option>
+                <option value="swiss">瑞士轮 (Swiss-System)</option>
+                <option value="round_robin">循环赛 (Round-Robin)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="fieldTitle">赛事标题</span>
+              <input type="text" id="b-title" placeholder="MoonLeague Cup 2026" value="MoonLeague Custom Cup">
+            </label>
+
+            <label class="field">
+              <span data-i18n="fieldBo">常规局制</span>
+              <select id="b-format-bo">
+                <option value="1">BO1</option>
+                <option value="3" selected>BO3</option>
+                <option value="5">BO5</option>
+              </select>
+            </label>
+
+            <label class="field" id="wrap-finals-bo">
+              <span data-i18n="fieldFinalsBo">总决赛局制</span>
+              <select id="b-finals-bo">
+                <option value="3">BO3</option>
+                <option value="5" selected>BO5</option>
+                <option value="7">BO7</option>
+              </select>
+            </label>
+
+            <label class="field" id="wrap-group-count">
+              <span data-i18n="fieldGroupCount">分组数量</span>
+              <input type="number" id="b-group-count" min="1" max="8" value="2">
+            </label>
+
+            <label class="field" id="wrap-advance">
+              <span data-i18n="fieldAdvance">每组晋级数</span>
+              <input type="number" id="b-advance" min="1" max="8" value="2">
+            </label>
+
+            <label class="field" id="wrap-playoff-format">
+              <span data-i18n="fieldPlayoffFmt">季后赛赛制</span>
+              <select id="b-playoff-format">
+                <option value="single_elim" selected>单败淘汰 (Single-Elim)</option>
+                <option value="double_elim">双败淘汰 (Double-Elim)</option>
+              </select>
+            </label>
+
+            <label class="field" id="wrap-swiss-rounds">
+              <span data-i18n="fieldSwissRounds">瑞士轮轮数</span>
+              <input type="number" id="b-swiss-rounds" min="1" max="15" value="3">
+            </label>
+
+            <label class="field checkbox-field" id="wrap-allow-reset">
+              <input type="checkbox" id="b-allow-reset" checked>
+              <span data-i18n="fieldAllowReset">允许双败总决赛 Reset 加赛</span>
+            </label>
+
+            <label class="field checkbox-field" id="wrap-double-leg">
+              <input type="checkbox" id="b-double-leg">
+              <span data-i18n="fieldDoubleLeg">双循环（主客场）</span>
+            </label>
+          </div>
+
+          <label class="field teams-field">
+            <div class="field-label-row">
+              <span data-i18n="fieldTeams">参赛队伍（每行一队，按种子顺位排列）</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-fill-xss" data-i18n="fillXss">填入 XSS 注入测试队名</button>
+            </div>
+            <textarea id="b-teams" rows="5">T1
+GenG
+BLG
+HLE
+G2
+TES
+TL
+FLY</textarea>
+          </label>
+
+          <div class="builder-footer">
+            <button type="submit" class="btn btn-primary" data-i18n="createBtn">生成赛事</button>
+          </div>
+        </form>
+      </details>
+
+      <!-- Collapsible Data / Exports / Strict JSON Verification -->
+      <details class="panel collapsible" id="export-panel">
+        <summary class="collapsible-summary">
+          <span class="summary-title" data-i18n="exportTitle">导出与严格 JSON v1 状态校验（SVG / Markdown / JSON）</span>
+          <span class="pill pill-subtle" data-i18n="expandHint">展开 / 收起</span>
+        </summary>
+        <div class="export-body">
+          <div class="export-bar">
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn active" data-export-tab="markdown">Markdown</button>
+              <button type="button" class="seg-btn" data-export-tab="json">JSON v1</button>
+              <button type="button" class="seg-btn" data-export-tab="svg">SVG</button>
+            </div>
+            <div class="export-actions">
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-copy-export" data-i18n="copyBtn">复制</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-download-export" data-i18n="downloadBtn">下载文件</button>
+              <button type="button" class="btn btn-secondary btn-xs hidden" id="btn-import-json" data-i18n="importJsonBtn">校验并导入此 JSON</button>
+            </div>
+          </div>
+          <textarea class="code-box" id="export-box" rows="12" spellcheck="false"></textarea>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>MoonLeague</strong> · <span data-i18n="footerDesc">纯 MoonBit 核心引擎编译为静态 ESM JS · 零外部依赖 · 零后端</span> ·
+        <span id="schema-badge">Schema v1</span>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      var bar = document.getElementById("toast-bar");
+      var badge = document.getElementById("toast-badge");
+      var text = document.getElementById("toast-text");
+      if (bar && badge && text) {
+        bar.className = "toast-bar info";
+        badge.textContent = "HTTP";
+        text.textContent =
+          "浏览器禁止 file:// 直接加载 ES Module。请在仓库目录运行 python3 -m http.server -d demo 8080 后访问 http://localhost:8080 （或通过任意静态 HTTP 服务打开）。";
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -5,6 +5,20 @@ All notable changes to `loghinm/moonleague` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-29
+
+### Added
+
+- **Pure MoonBit -> ES Module JS Bridge (`web_bridge/`, `scripts/build_demo.sh`)**:
+  - Added JS-target `foreign_library` package `loghinm/moonleague/web_bridge` (`supported_targets = "js"`, ESM output) exposing zero-panic JSON-enveloped APIs (`engine_version`, `schema_version`, `list_presets_json`, `load_preset_json`, `create_tournament_json`, `inspect_tournament_json`, `record_result_json`, `record_forfeit_json`, `advance_stage_json`) with blackbox tests in `web_bridge/bridge_test.mbt`.
+  - Added reproducible build script `scripts/build_demo.sh` compiling `--target js --release` and syncing `demo/engine/moonleague_bridge.js` (~140 KiB gzip) + TypeScript declaration files.
+- **Zero-Backend Static Interactive Web Demo (`demo/index.html`, `demo/styles.css`, `demo/app.js`)**:
+  - 5 built-in showcase presets: 8-Team Group Stage -> Playoffs (Hungarian anti-clash seeding), 6-Team Double-Elimination (Grand Final Reset ready), 8-Team Single-Elimination, 6-Team Swiss-System (Buchholz + Top-4 SVG playoffs), and 5-Team Odd Round-Robin.
+  - Reuses MoonBit's native SVG bracket renderer (`to_svg` / `to_playoff_svg`) with Light/Dark theme switching, one-click SVG download, zoom controls (`-` / Fit / `100%` / `+`), and mobile-first legibility floor + touch horizontal panning so wide brackets stay sharp on phone viewports.
+  - Bilingual ZH/EN interface, interactive match desk (quick score buttons, manual score input to test `LeagueError` guards, forfeit `FF` controls, one-step / full simulation, stage transitions), sticky guard toast bar, Custom Tournament Builder (including one-click XSS escape test), and live Markdown / SVG / strict JSON v1 export & tamper-checked re-import.
+- **Documentation (`README.mbt.md`, `README_zh.md`, `moon.mod`)**:
+  - Documented the static interactive demo, local serving command (`python3 -m http.server -d demo 8080`), rebuild script, and updated module/layout references.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added

@@ -15,6 +15,23 @@ Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 - **Explicit error modeling / 显式边界错误处理**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 24 种显式错误变体）并附带 `.message()` 可读诊断，拒绝非法输入时不 panic。
 - **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG」完整闭环。
 
+## Interactive Zero-Backend Static Web Demo (`v0.5.0`) / 纯前端零后端静态交互式演示页
+
+MoonLeague ships a **zero-backend, pure-static interactive web demo** in [`demo/`](demo/) powered directly by the MoonBit core engine compiled to an ES Module JS bridge ([`web_bridge/`](web_bridge/) -> `demo/engine/moonleague_bridge.js`, ~140 KiB gzip):
+
+- **5 Showcase Presets**: 8-Team Group Stage -> Playoffs (Hungarian anti-clash seeding), 6-Team Double-Elimination (Grand Final Reset ready), 8-Team Single-Elimination, 6-Team Swiss-System (Buchholz + Top-4 SVG playoffs), and 5-Team Odd Round-Robin.
+- **Live MoonBit SVG Bracket & Mobile Legibility**: Reuses `to_svg()` / `to_playoff_svg()` with Light/Dark theme switching, one-click SVG download, zoom toolbar (`-` / Fit / `100%` / `+`), and a mobile legibility floor with smooth touch panning so wide Double-Elimination trees stay crisp on phone screens.
+- **Interactive Match Desk & Zero-Panic Boundary Guards**: Quick BO1/BO3/BO5 score taps, forfeit (`FF`) buttons, custom score input (try `3:0` in BO3 to trigger live `LeagueError` guard banners), Custom Tournament Builder with one-click XSS injection escape verification, and live Markdown / SVG / strict JSON v1 export & tamper-checked re-import.
+
+```sh
+# Rebuild the static MoonBit -> ESM JS bridge bundle (requires MoonBit toolchain)
+./scripts/build_demo.sh
+
+# Serve the static demo locally (no backend, no npm build step required)
+python3 -m http.server -d demo 8080
+# Open http://localhost:8080
+```
+
 ## SVG Bracket Visualization Preview / SVG 淘汰树可视化预览
 
 Generated directly by `SingleEliminationBracket::to_svg()`, `DoubleEliminationBracket::to_svg()`, and `GroupStageTournament::to_playoff_svg()` with zero external dependencies and strict XML 1.0 escaping:
@@ -305,6 +322,7 @@ test "readme boundary rejections" {
 
 | Module | File(s) | Status | Key Invariants & Edge Cases Covered |
 | --- | --- | --- | --- |
+| **Static Web Demo & JS Bridge** | `web_bridge/bridge.mbt`, `web_bridge/bridge_test.mbt`, `demo/`, `scripts/build_demo.sh` | **Done (v0.5.0)** | Pure MoonBit -> ESM JS `foreign_library` (`supported_targets = "js"`), 5 interactive presets, live Light/Dark SVG viewer with mobile zoom & touch-pan legibility, bilingual ZH/EN UI, custom tournament builder with XSS escape test, live `LeagueError` score/JSON guards |
 | Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit 24-variant `LeagueError` with `.message()`, `SeriesFormat::new`, `validate_teams` |
 | `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series, `> k` scores, overwriting decided matches; separates `Completed` vs `Forfeit` |
 | Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team single `BYE` per leg; symmetric home/away flip |
@@ -321,7 +339,7 @@ test "readme boundary rejections" {
 
 ```text
 moonleague/
-├── moon.mod              # Module manifest (loghinm/moonleague v0.4.0) / 模块清单
+├── moon.mod              # Module manifest (loghinm/moonleague v0.5.0) / 模块清单
 ├── README.md             # Bilingual homepage (symlink -> README.mbt.md) / 双语主页
 ├── README_zh.md          # Complete Simplified Chinese README / 简体中文完整文档
 ├── CHANGELOG.md          # Release changelog / 版本变更记录
@@ -338,6 +356,9 @@ moonleague/
 ├── render.mbt            # Zero-dependency GFM Markdown renderers / Markdown 报表渲染
 ├── codec.mbt             # Schema-versioned strict JSON import/export codecs / 严格 JSON 编解码
 ├── *_test.mbt            # Blackbox boundary & randomized invariant tests / 黑盒与随机不变量测试
+├── web_bridge/           # Pure MoonBit -> ESM JS bridge package & tests / 纯前端 ESM JS 桥接包
+├── demo/                 # Zero-backend static interactive web demo (HTML/CSS/JS + compiled bridge) / 静态演示页
+├── scripts/build_demo.sh # Reproducible script rebuilding demo/engine/moonleague_bridge.js / 演示包构建脚本
 ├── docs/assets/          # Generated Light/Dark SVG bracket visual previews / 生成的 SVG 样图
 ├── docs/releases/        # Versioned GitHub Release notes / 发布说明
 └── cmd/main/main.mbt     # End-to-end runnable tournament pipeline demo / 端到端命令行演示

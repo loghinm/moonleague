@@ -1,0 +1,29 @@
+// Generated file, DON'T EDIT IT
+package "loghinm/moonleague/web_bridge"
+
+// Values
+pub fn advance_stage_json(String, String, String, String, String) -> String
+
+pub fn create_tournament_json(String) -> String
+
+pub fn engine_version() -> String
+
+pub fn inspect_tournament_json(String, String, String, String) -> String
+
+pub fn list_presets_json() -> String
+
+pub fn load_preset_json(String, String) -> String
+
+pub fn record_forfeit_json(String, String, Int32, String, Int32, String, String, String) -> String
+
+pub fn record_result_json(String, String, Int32, Int32, Int32, Int32, String, String, String) -> String
+
+pub fn schema_version() -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

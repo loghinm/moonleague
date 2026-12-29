@@ -96,6 +96,6 @@ test "LeagueError::message formats non-empty diagnostics for every variant" {
   for i = 0; i < errors.length(); i = i + 1 {
     assert_eq(errors[i].message().is_empty(), false)
   }
-  assert_eq(@moonleague.version(), "0.4.0")
+  assert_eq(@moonleague.version(), "0.5.0")
   assert_eq(@moonleague.codec_schema_version(), 1)
 }
