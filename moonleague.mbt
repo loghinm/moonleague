@@ -8,5 +8,5 @@
 /// 2. Every boundary error is represented explicitly via `Result[T, LeagueError]`
 ///    with no silent panics on user data.
 pub fn version() -> String {
-  "0.3.0"
+  "0.4.0"
 }

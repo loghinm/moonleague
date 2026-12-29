@@ -7,13 +7,25 @@ Pure-logic, zero-dependency tournament & league engine written in **MoonBit**.
 
 ## Overview / 项目简介
 
-`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering **double-elimination brackets with cascading BYEs & Grand Final Reset**, **Swiss-system pairing & Buchholz tiebreakers**, **round-robin scheduling**, **generalized `BO(2k-1)` match validation**, **league standings with cycle-safe Head-to-Head tiebreakers**, **single-elimination playoffs brackets**, **GFM Markdown reporting**, and **strict schema-versioned JSON import/export**.
+`MoonLeague` provides deterministic, boundary-safe core primitives for esports and sports tournament management—covering **multi-stage Group Stage -> Playoffs orchestration (serpentine seeding + optimal cross-group anti-same-group-clash seeding)**, **zero-dependency SVG bracket visualization (Light/Dark themes + strict XML 1.0 escaping)**, **double-elimination brackets with cascading BYEs & Grand Final Reset**, **Swiss-system pairing & Buchholz tiebreakers**, **round-robin scheduling**, **generalized `BO(2k-1)` match validation**, **league standings with cycle-safe Head-to-Head tiebreakers**, **single-elimination playoffs brackets**, **GFM Markdown reporting**, and **strict schema-versioned JSON import/export**.
 
-`MoonLeague` 为赛事与联赛系统提供确定性、零异常崩溃的核心算法库，完整覆盖：**双败淘汰赛制引擎（任意队数、BYE 级联、防早遇映射与总决赛 Reset 加赛）**、**瑞士轮（Swiss-system）确定性配对与 Buchholz 破同分引擎**、单/双循环赛程生成、泛化 `BO(2k-1)` 比分与弃权状态机、防死循环相互战绩积分榜、单败淘汰季后赛树、GFM Markdown 报表渲染以及严格 JSON 往返编解码。
+`MoonLeague` 为赛事与联赛系统提供确定性、零异常崩溃的核心算法库，完整覆盖：**多阶段「小组赛→淘汰赛」编排引擎（蛇形分档、独立小组循环与匈牙利算法最优跨组交叉防同组早遇种子排布）**、**零依赖纯 MoonBit SVG 淘汰树可视化渲染器（亮/暗主题与严格 XML 1.0 防注入转义）**、**双败淘汰赛制引擎（任意队数、BYE 级联、防早遇映射与总决赛 Reset 加赛）**、**瑞士轮（Swiss-system）确定性配对与 Buchholz 破同分引擎**、单/双循环赛程生成、泛化 `BO(2k-1)` 比分与弃权状态机、防死循环相互战绩积分榜、单败淘汰季后赛树、GFM Markdown 报表渲染以及严格 JSON 往返编解码。
 
 - **100% pure core library / 纯核心库**：零第三方依赖、零核心层 I/O，可无缝编译运行于 `wasm`、`wasm-gc`、`js` 与 `native`。
-- **Explicit error modeling / 显式边界错误处理**：所有公开 API 均返回 `Result[T, LeagueError]` 并附带 `.message()` 可读诊断，拒绝非法输入时不 panic。
-- **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛（BO3/BO5）→ 5 队循环赛与边界拦截 → 6 队双败淘汰（含 BYE 级联与总决赛 Reset 加赛）」完整闭环。
+- **Explicit error modeling / 显式边界错误处理**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 24 种显式错误变体）并附带 `.message()` 可读诊断，拒绝非法输入时不 panic。
+- **Judge-ready end-to-end pipeline / 端到端完整赛事管线**：`cmd/main` 演示「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG」完整闭环。
+
+## SVG Bracket Visualization Preview / SVG 淘汰树可视化预览
+
+Generated directly by `SingleEliminationBracket::to_svg()`, `DoubleEliminationBracket::to_svg()`, and `GroupStageTournament::to_playoff_svg()` with zero external dependencies and strict XML 1.0 escaping:
+
+### Single-Elimination Playoffs (Light Theme)
+
+![Single-Elimination Playoffs Light SVG](docs/assets/playoffs_single_elim.svg)
+
+### Double-Elimination with Grand Final Reset (Dark Theme)
+
+![Double-Elimination Dark SVG](docs/assets/playoffs_double_elim_dark.svg)
 
 ## Swiss-System Pairing & Tiebreaker Rules / 瑞士轮配对与破同分规则
 
@@ -216,7 +228,51 @@ test "readme double elimination reset and json" {
 }
 ```
 
-### 5. Explicit Boundary Rejection Guarantees / 显式边界拦截保障
+### 5. Multi-Stage Group Stage -> Playoffs & Zero-Dependency SVG Rendering / 多阶段小组赛→淘汰赛与 SVG 渲染
+
+```mbt check
+///|
+test "readme group stage to playoffs and svg rendering" {
+  let cfg = match @moonleague.GroupStageConfig::default_single_elim(2, 2) {
+    Ok(c) => c
+    Err(err) => abort(err.message())
+  }
+  let mut gs = match
+    @moonleague.generate_group_stage(
+      ["T1", "GenG", "BLG", "HLE", "G2", "TES", "TL", "FLY"],
+      cfg,
+    ) {
+    Ok(t) => t
+    Err(err) => abort(err.message())
+  }
+  for g = 1; g <= gs.group_count(); g = g + 1 {
+    let ms = gs.get_group(g).unwrap().schedule.all_matches()
+    for i = 0; i < ms.length(); i = i + 1 {
+      gs = match gs.record_group_result(g, ms[i].id, 2, i % 2) {
+        Ok(next) => next
+        Err(err) => abort(err.message())
+      }
+    }
+  }
+  gs = match gs.advance_to_playoffs() {
+    Ok(next) => next
+    Err(err) => abort(err.message())
+  }
+  let svg = gs
+    .to_playoff_svg(
+      options=@moonleague.SvgOptions::dark(title="Worlds Playoffs <2026>"),
+    )
+    .unwrap()
+  assert_eq(svg.has_prefix("<svg xmlns=\"http://www.w3.org/2000/svg\""), true)
+  assert_eq(svg.contains("<title>Worlds Playoffs &lt;2026&gt;</title>"), true)
+  assert_eq(
+    @moonleague.decode_group_stage_json(gs.to_json_string(indent=2)),
+    Ok(gs),
+  )
+}
+```
+
+### 6. Explicit Boundary Rejection Guarantees / 显式边界拦截保障
 
 ```mbt check
 ///|
@@ -249,21 +305,23 @@ test "readme boundary rejections" {
 
 | Module | File(s) | Status | Key Invariants & Edge Cases Covered |
 | --- | --- | --- | --- |
-| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit 19-variant `LeagueError` with `.message()`, `SeriesFormat::new`, `validate_teams` |
+| Domain Model & Validation | `types.mbt`, `moonleague_test.mbt` | Done | Explicit 24-variant `LeagueError` with `.message()`, `SeriesFormat::new`, `validate_teams` |
 | `BO(2k-1)` Score Engine | `score.mbt`, `score_test.mbt` | Done | Rejects negatives, draws, undecided series, `> k` scores, overwriting decided matches; separates `Completed` vs `Forfeit` |
 | Round-Robin Scheduler | `round_robin.mbt`, `round_robin_test.mbt` | Done | Circle/Berger rotation for single & double leg; odd-team single `BYE` per leg; symmetric home/away flip |
 | Standings & Tiebreakers | `standings.mbt`, `standings_test.mbt` | Done | Configurable scoring & tiebreakers, cycle-safe Head-to-Head mini-table, partial-season & forfeit-penalty support |
+| **Multi-Stage Group -> Playoffs** | `group_stage.mbt`, `group_stage_test.mbt` | **Done (v0.4.0)** | Serpentine seeding, independent single/double-leg RR groups, Hungarian-algorithm optimal cross-group anti-same-group-clash seeding (opposite bracket halves for 4x2), Single- & Double-Elimination playoffs, strict lifecycle guards, randomized invariant fuzzing |
+| **SVG Bracket Visualizer** | `svg.mbt`, `svg_test.mbt` | **Done (v0.4.0)** | Zero-dependency pure MoonBit SVG renderer for Single- & Double-Elimination (and `GroupStageTournament::to_playoff_svg`), Light/Dark themes, orthogonal connectors, BYE/Forfeit/Reset badges, strict XML 1.0 escaping (anti-XSS) |
 | **Double-Elimination Bracket** | `double_elim.mbt`, `double_elim_test.mbt` | **Done (v0.3.0)** | Arbitrary `N >= 2`, cascading `Bye`/`DoubleBye`, cross-bracket anti-early-rematch drop-down, configurable Grand Final Reset (`NotNeeded` vs triggered), 30-scenario `N=2..16` randomized invariant fuzzing |
 | **Swiss-System & Buchholz Engine** | `swiss.mbt`, `swiss_test.mbt` | **Done (v0.2.0)** | Deterministic FIDE Dutch slide same-score pairing, pruned backtracking rematch avoidance, fair single-BYE odd-team handling, home/away side balance, Buchholz & Median-Buchholz tiebreakers, randomized invariant fuzzing |
 | Single-Elimination Bracket | `bracket.mbt`, `bracket_test.mbt` | Done | Non-power-of-2 seed-aware first-round byes (zero bye-vs-bye), automatic advancement, configurable finals format, direct seeding from Round-Robin or Swiss standings |
-| Markdown Renderer | `render.mbt`, `render_test.mbt` | Done | Zero-dependency GFM Markdown tables for standings, round-robin schedules, Swiss rounds/standings, and single/double-elimination brackets with safe cell escaping |
-| JSON Import / Export | `codec.mbt`, `codec_test.mbt` | Done | Schema-versioned (`v1`) strict JSON codecs for configs, standings, schedules, Swiss tournaments, and single/double-elimination brackets; rejects duplicate keys, malformed scores, rematches, and structural/Reset tampering |
+| Markdown Renderer | `render.mbt`, `render_test.mbt` | Done | Zero-dependency GFM Markdown tables for standings, round-robin schedules, Swiss rounds/standings, multi-stage group tournaments, and single/double-elimination brackets with safe cell escaping |
+| JSON Import / Export | `codec.mbt`, `codec_test.mbt` | Done | Schema-versioned (`v1`) strict JSON codecs for configs, standings, schedules, Swiss tournaments, multi-stage group tournaments, and single/double-elimination brackets; rejects duplicate keys, malformed scores, rematches, and structural/seeding/Reset tampering |
 
 ## Project Layout / 项目目录结构
 
 ```text
 moonleague/
-├── moon.mod              # Module manifest (loghinm/moonleague v0.3.0) / 模块清单
+├── moon.mod              # Module manifest (loghinm/moonleague v0.4.0) / 模块清单
 ├── README.md             # Bilingual homepage (symlink -> README.mbt.md) / 双语主页
 ├── README_zh.md          # Complete Simplified Chinese README / 简体中文完整文档
 ├── CHANGELOG.md          # Release changelog / 版本变更记录
@@ -275,9 +333,12 @@ moonleague/
 ├── swiss.mbt             # Deterministic Swiss-system pairing & Buchholz tiebreaker engine / 瑞士轮与 Buchholz
 ├── bracket.mbt           # Single-elimination bracket with seed-aware byes & advancement / 单败淘汰树
 ├── double_elim.mbt       # Double-elimination bracket with BYE cascades & Grand Final Reset / 双败淘汰树
+├── group_stage.mbt       # Multi-stage Group Stage -> Playoffs orchestration engine / 多阶段小组赛→淘汰赛引擎
+├── svg.mbt               # Zero-dependency SVG bracket renderer (Light/Dark + XML escaping) / SVG 淘汰树渲染器
 ├── render.mbt            # Zero-dependency GFM Markdown renderers / Markdown 报表渲染
 ├── codec.mbt             # Schema-versioned strict JSON import/export codecs / 严格 JSON 编解码
 ├── *_test.mbt            # Blackbox boundary & randomized invariant tests / 黑盒与随机不变量测试
+├── docs/assets/          # Generated Light/Dark SVG bracket visual previews / 生成的 SVG 样图
 ├── docs/releases/        # Versioned GitHub Release notes / 发布说明
 └── cmd/main/main.mbt     # End-to-end runnable tournament pipeline demo / 端到端命令行演示
 ```

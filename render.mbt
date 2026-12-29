@@ -401,7 +401,88 @@ pub fn DoubleEliminationBracket::to_markdown(
 }
 
 ///|
+/// Render a multi-stage `GroupStageTournament` (Group Stage tables + schedules,
+/// qualified playoff seeds, and active playoff bracket if started) as GitHub
+/// Flavored Markdown.
+pub fn render_group_stage_markdown(tournament : GroupStageTournament) -> String {
+  let sb = StringBuilder()
+  let playoff_label = match tournament.config.playoff_format {
+    SingleElimination => "Single-Elimination Playoffs"
+    DoubleElimination(allow_reset) =>
+      if allow_reset {
+        "Double-Elimination Playoffs (Reset Enabled)"
+      } else {
+        "Double-Elimination Playoffs (No Reset)"
+      }
+  }
+  let legs_label = if tournament.config.group_double_leg {
+    "Double Round-Robin"
+  } else {
+    "Single Round-Robin"
+  }
+  sb.write_string(
+    "# Multi-Stage Tournament (\{tournament.teams.length()} teams, \{tournament.config.group_count} groups, Top \{tournament.config.advance_per_group} -> \{playoff_label})\n\n",
+  )
+  sb.write_string(
+    "**Group Stage Format:** \{legs_label}, BO\{tournament.config.group_format.best_of}",
+  )
+  match tournament.champion() {
+    Some(champ) => {
+      sb.write_string(" | **Champion:** \{escape_md_cell(champ)}")
+      match tournament.runner_up() {
+        Some(ru) => sb.write_string(" | **Runner-Up:** \{escape_md_cell(ru)}")
+        None => ()
+      }
+    }
+    None => ()
+  }
+
+  for i = 0; i < tournament.groups.length(); i = i + 1 {
+    let g = tournament.groups[i]
+    let status_tag = if g.is_complete() { "Complete" } else { "In Progress" }
+    sb.write_string("\n\n## \{escape_md_cell(g.name)} (\{status_tag})\n\n")
+    match tournament.group_standings(g.index) {
+      Ok(rows) => sb.write_string(render_standings_markdown(rows))
+      Err(_) => ()
+    }
+    sb.write_string("\n\n")
+    sb.write_string(render_schedule_markdown(g.schedule))
+  }
+
+  if tournament.playoff_seeds.length() > 0 {
+    sb.write_string("\n\n## Playoff Seeding\n\n")
+    sb.write_string("| Seed | Team |\n")
+    sb.write_string("| ---: | :--- |")
+    for i = 0; i < tournament.playoff_seeds.length(); i = i + 1 {
+      sb.write_string(
+        "\n| #\{i + 1} | \{escape_md_cell(tournament.playoff_seeds[i])} |",
+      )
+    }
+  }
+
+  match tournament.playoffs {
+    None => ()
+    Some(Single(b)) => {
+      sb.write_string("\n\n")
+      sb.write_string(render_bracket_markdown(b))
+    }
+    Some(Double(b)) => {
+      sb.write_string("\n\n")
+      sb.write_string(render_double_elimination_markdown(b))
+    }
+  }
+
+  sb.to_string()
+}
+
+///|
 /// Convenience method to render this Swiss tournament directly to Markdown.
 pub fn SwissTournament::to_markdown(self : SwissTournament) -> String {
   render_swiss_tournament_markdown(self)
+}
+
+///|
+/// Convenience method to render this multi-stage group tournament directly to Markdown.
+pub fn GroupStageTournament::to_markdown(self : GroupStageTournament) -> String {
+  render_group_stage_markdown(self)
 }

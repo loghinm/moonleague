@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 766 398" width="766" height="398" role="img" aria-label="MoonLeague — Group Stage to Top-8 Playoffs (BO3 / Final BO5)">
+  <title>MoonLeague — Group Stage to Top-8 Playoffs (BO3 / Final BO5)</title>
+  <style>
+    .ml-font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .ml-title { font-size: 16px; font-weight: 700; }
+    .ml-sub { font-size: 12px; font-weight: 600; }
+    .ml-section { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+    .ml-round { font-size: 11px; font-weight: 600; }
+    .ml-team { font-size: 12px; font-weight: 500; }
+    .ml-winner { font-size: 12px; font-weight: 700; }
+    .ml-score { font-size: 11px; font-weight: 700; }
+    .ml-meta { font-size: 9px; font-weight: 600; }
+  </style>
+  <rect x="0" y="0" width="766" height="398" rx="12" fill="#f8fafc" />
+  <text x="24" y="40" class="ml-font ml-title" fill="#0f172a">MoonLeague — Group Stage to Top-8 Playoffs (BO3 / Final BO5)</text>
+  <text x="24" y="58" class="ml-font ml-sub" fill="#2563eb">Champion: HLE  |  Runner-Up: LNG</text>
+  <text x="24" y="96" class="ml-font ml-round" fill="#64748b">Quarterfinals</text>
+  <text x="278" y="96" class="ml-font ml-round" fill="#64748b">Semifinals</text>
+  <text x="532" y="96" class="ml-font ml-round" fill="#64748b">Final</text>
+  <path d="M 234 137 H 256 V 172 H 278" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 234 207 H 256 V 172 H 278" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 234 277 H 256 V 312 H 278" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 234 347 H 256 V 312 H 278" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 488 172 H 510 V 242 H 532" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 488 312 H 510 V 242 H 532" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-match-id="1">
+    <rect x="24" y="110" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="25" y="111" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="24" y1="137" x2="234" y2="137" stroke="#e2e8f0" stroke-width="1" />
+    <text x="34" y="127" class="ml-font ml-winner" fill="#0f172a">FLY</text>
+    <text x="34" y="154" class="ml-font ml-team" fill="#0f172a">T1</text>
+    <rect x="202" y="111" width="31" height="26" rx="4" fill="#2563eb" />
+    <rect x="202" y="137" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <text x="218" y="127" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">2</text>
+    <text x="218" y="154" text-anchor="middle" class="ml-font ml-score" fill="#64748b">0</text>
+    <text x="26" y="106" class="ml-font ml-meta" fill="#64748b">M1 · BO3</text>
+  </g>
+  <g data-match-id="2">
+    <rect x="24" y="180" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="25" y="207" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="24" y1="207" x2="234" y2="207" stroke="#e2e8f0" stroke-width="1" />
+    <text x="34" y="197" class="ml-font ml-team" fill="#0f172a">FNC</text>
+    <text x="34" y="224" class="ml-font ml-winner" fill="#0f172a">HLE</text>
+    <rect x="202" y="181" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <rect x="202" y="207" width="31" height="26" rx="4" fill="#2563eb" />
+    <text x="218" y="197" text-anchor="middle" class="ml-font ml-score" fill="#64748b">1</text>
+    <text x="218" y="224" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">2</text>
+    <text x="26" y="176" class="ml-font ml-meta" fill="#64748b">M2 · BO3</text>
+  </g>
+  <g data-match-id="3">
+    <rect x="24" y="250" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="25" y="251" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="24" y1="277" x2="234" y2="277" stroke="#e2e8f0" stroke-width="1" />
+    <text x="34" y="267" class="ml-font ml-winner" fill="#0f172a">LNG</text>
+    <text x="34" y="294" class="ml-font ml-team" fill="#0f172a">BLG</text>
+    <rect x="202" y="251" width="31" height="26" rx="4" fill="#2563eb" />
+    <rect x="202" y="277" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <text x="218" y="267" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">2</text>
+    <text x="218" y="294" text-anchor="middle" class="ml-font ml-score" fill="#64748b">0</text>
+    <text x="26" y="246" class="ml-font ml-meta" fill="#64748b">M3 · BO3</text>
+  </g>
+  <g data-match-id="4">
+    <rect x="24" y="320" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="25" y="321" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="24" y1="347" x2="234" y2="347" stroke="#e2e8f0" stroke-width="1" />
+    <text x="34" y="337" class="ml-font ml-winner" fill="#0f172a">TL</text>
+    <text x="34" y="364" class="ml-font ml-team" fill="#0f172a">GenG</text>
+    <rect x="202" y="321" width="31" height="26" rx="4" fill="#2563eb" />
+    <rect x="202" y="347" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <text x="218" y="337" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">2</text>
+    <text x="218" y="364" text-anchor="middle" class="ml-font ml-score" fill="#64748b">1</text>
+    <text x="26" y="316" class="ml-font ml-meta" fill="#64748b">M4 · BO3</text>
+  </g>
+  <g data-match-id="5">
+    <rect x="278" y="145" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="279" y="172" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="278" y1="172" x2="488" y2="172" stroke="#e2e8f0" stroke-width="1" />
+    <text x="288" y="162" class="ml-font ml-team" fill="#0f172a">FLY</text>
+    <text x="288" y="189" class="ml-font ml-winner" fill="#0f172a">HLE</text>
+    <rect x="456" y="146" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <rect x="456" y="172" width="31" height="26" rx="4" fill="#2563eb" />
+    <text x="472" y="162" text-anchor="middle" class="ml-font ml-score" fill="#64748b">1</text>
+    <text x="472" y="189" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">2</text>
+    <text x="280" y="141" class="ml-font ml-meta" fill="#64748b">M5 · BO3</text>
+  </g>
+  <g data-match-id="6">
+    <rect x="278" y="285" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="279" y="286" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="278" y1="312" x2="488" y2="312" stroke="#e2e8f0" stroke-width="1" />
+    <text x="288" y="302" class="ml-font ml-winner" fill="#0f172a">LNG</text>
+    <text x="288" y="329" class="ml-font ml-team" fill="#0f172a">TL</text>
+    <rect x="456" y="286" width="31" height="26" rx="4" fill="#2563eb" />
+    <rect x="456" y="312" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <text x="472" y="302" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">2</text>
+    <text x="472" y="329" text-anchor="middle" class="ml-font ml-score" fill="#64748b">1</text>
+    <text x="280" y="281" class="ml-font ml-meta" fill="#64748b">M6 · BO3</text>
+  </g>
+  <g data-match-id="7">
+    <rect x="532" y="215" width="210" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="533" y="216" width="208" height="26" rx="5" fill="#eff6ff" />
+    <line x1="532" y1="242" x2="742" y2="242" stroke="#e2e8f0" stroke-width="1" />
+    <text x="542" y="232" class="ml-font ml-winner" fill="#0f172a">HLE</text>
+    <text x="542" y="259" class="ml-font ml-team" fill="#0f172a">LNG</text>
+    <rect x="710" y="216" width="31" height="26" rx="4" fill="#2563eb" />
+    <rect x="710" y="242" width="31" height="26" rx="4" fill="#f1f5f9" />
+    <text x="726" y="232" text-anchor="middle" class="ml-font ml-score" fill="#ffffff">3</text>
+    <text x="726" y="259" text-anchor="middle" class="ml-font ml-score" fill="#64748b">2</text>
+    <text x="534" y="211" class="ml-font ml-meta" fill="#64748b">M7 · BO5</text>
+  </g>
+</svg>

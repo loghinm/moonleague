@@ -21,6 +21,11 @@ pub(all) enum LeagueError {
   SwissRoundIncomplete(Int32)
   SwissTournamentComplete(Int32)
   SwissPairingImpossible(Int32)
+  InvalidGroupConfig(String)
+  UnknownGroupIndex(Int32)
+  GroupStageIncomplete(Int32)
+  PlayoffsAlreadyStarted
+  PlayoffsNotStarted
   InvalidJson(String)
   InvalidSchema(String, String)
 }
@@ -63,6 +68,14 @@ pub fn LeagueError::message(self : LeagueError) -> String {
       "Swiss tournament has already reached its configured \{total_rounds} rounds"
     SwissPairingImpossible(round) =>
       "Unable to generate a rematch-free Swiss pairing for round #\{round}"
+    InvalidGroupConfig(detail) => "Invalid group stage configuration: \{detail}"
+    UnknownGroupIndex(index) => "Group #\{index} was not found in tournament"
+    GroupStageIncomplete(index) =>
+      "Group #\{index} still has pending matches; complete all group matches before advancing to playoffs"
+    PlayoffsAlreadyStarted =>
+      "Playoffs have already started; group stage results cannot be modified or re-seeded"
+    PlayoffsNotStarted =>
+      "Playoffs have not started yet; call advance_to_playoffs() first"
     InvalidJson(detail) => "Invalid JSON: \{detail}"
     InvalidSchema(path, detail) => "Invalid schema at \{path}: \{detail}"
   }

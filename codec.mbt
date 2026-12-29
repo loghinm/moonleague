@@ -3379,10 +3379,646 @@ pub fn DoubleEliminationBracket::to_json_string(
 }
 
 ///|
+fn prefix_schema_error(err : LeagueError, prefix : String) -> LeagueError {
+  match err {
+    InvalidSchema(path, detail) =>
+      if path == "$" {
+        InvalidSchema(prefix, detail)
+      } else {
+        InvalidSchema("\{prefix}\{path}", detail)
+      }
+    other => other
+  }
+}
+
+///|
+fn playoff_format_to_json(pf : PlayoffFormat) -> Json {
+  let obj : Map[String, Json] = Map([])
+  match pf {
+    SingleElimination => obj["type"] = Json::string("SingleElimination")
+    DoubleElimination(allow_reset) => {
+      obj["type"] = Json::string("DoubleElimination")
+      obj["allow_reset"] = Json::boolean(allow_reset)
+    }
+  }
+  Json::object(obj)
+}
+
+///|
+fn playoff_format_from_json(
+  val : Json,
+  path : String,
+) -> Result[PlayoffFormat, LeagueError] {
+  let obj = match expect_object(val, path) {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  let t = match expect_field_string(obj, "type", path) {
+    Ok(s) => s
+    Err(err) => return Err(err)
+  }
+  match t {
+    "SingleElimination" => Ok(SingleElimination)
+    "DoubleElimination" => {
+      let ar_json = match expect_field(obj, "allow_reset", path) {
+        Ok(v) => v
+        Err(err) => return Err(err)
+      }
+      let allow_reset = match expect_bool(ar_json, "\{path}.allow_reset") {
+        Ok(b) => b
+        Err(err) => return Err(err)
+      }
+      Ok(DoubleElimination(allow_reset))
+    }
+    other =>
+      Err(
+        InvalidSchema(
+          "\{path}.type",
+          "Unknown playoff format '\{other}' (expected SingleElimination or DoubleElimination)",
+        ),
+      )
+  }
+}
+
+///|
+fn group_stage_config_to_json_object(
+  config : GroupStageConfig,
+) -> Map[String, Json] {
+  let obj : Map[String, Json] = Map([])
+  obj["group_count"] = Json::number(config.group_count.to_double())
+  obj["advance_per_group"] = Json::number(config.advance_per_group.to_double())
+  obj["group_format"] = series_format_to_json(config.group_format)
+  obj["group_double_leg"] = Json::boolean(config.group_double_leg)
+  obj["standings_config"] = match
+    parse_json_strict(encode_standings_config_json(config.standings_config)) {
+    Ok(v) => v
+    Err(_) => Json::null()
+  }
+  obj["playoff_format"] = playoff_format_to_json(config.playoff_format)
+  obj["playoff_series_format"] = series_format_to_json(
+    config.playoff_series_format,
+  )
+  obj["playoff_finals_format"] = series_format_to_json(
+    config.playoff_finals_format,
+  )
+  obj
+}
+
+///|
+fn group_stage_config_from_object(
+  obj : Map[String, Json],
+  path : String,
+) -> Result[GroupStageConfig, LeagueError] {
+  let group_count = match expect_field_int32(obj, "group_count", path) {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let advance_per_group = match
+    expect_field_int32(obj, "advance_per_group", path) {
+    Ok(n) => n
+    Err(err) => return Err(err)
+  }
+  let gf_json = match expect_field(obj, "group_format", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let group_format = match
+    series_format_from_json(gf_json, "\{path}.group_format") {
+    Ok(f) => f
+    Err(err) => return Err(err)
+  }
+  let gdl_json = match expect_field(obj, "group_double_leg", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let group_double_leg = match
+    expect_bool(gdl_json, "\{path}.group_double_leg") {
+    Ok(b) => b
+    Err(err) => return Err(err)
+  }
+  let sc_json = match expect_field(obj, "standings_config", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let standings_config = match
+    decode_standings_config_json(sc_json.stringify()) {
+    Ok(c) => c
+    Err(err) => return Err(prefix_schema_error(err, "\{path}.standings_config"))
+  }
+  let pf_json = match expect_field(obj, "playoff_format", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let playoff_format = match
+    playoff_format_from_json(pf_json, "\{path}.playoff_format") {
+    Ok(pf) => pf
+    Err(err) => return Err(err)
+  }
+  let psf_json = match expect_field(obj, "playoff_series_format", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let playoff_series_format = match
+    series_format_from_json(psf_json, "\{path}.playoff_series_format") {
+    Ok(f) => f
+    Err(err) => return Err(err)
+  }
+  let pff_json = match expect_field(obj, "playoff_finals_format", path) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let playoff_finals_format = match
+    series_format_from_json(pff_json, "\{path}.playoff_finals_format") {
+    Ok(f) => f
+    Err(err) => return Err(err)
+  }
+  match
+    GroupStageConfig::new(
+      group_count, advance_per_group, group_format, group_double_leg, standings_config,
+      playoff_format, playoff_series_format, playoff_finals_format,
+    ) {
+    Ok(cfg) => Ok(cfg)
+    Err(InvalidGroupConfig(detail)) => Err(InvalidSchema(path, detail))
+    Err(err) => Err(err)
+  }
+}
+
+///|
+/// Encode a `GroupStageConfig` to a deterministic JSON string with schema envelope.
+pub fn encode_group_stage_config_json(
+  config : GroupStageConfig,
+  indent? : Int32,
+) -> String {
+  let obj = group_stage_config_to_json_object(config)
+  obj["schema_version"] = Json::number(codec_schema_version().to_double())
+  obj["kind"] = Json::string("group_stage_config")
+  stringify_json(Json::object(obj), indent)
+}
+
+///|
+/// Decode and validate a `GroupStageConfig` from a JSON string.
+pub fn decode_group_stage_config_json(
+  input : String,
+) -> Result[GroupStageConfig, LeagueError] {
+  let root = match parse_json_strict(input) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let obj = match expect_object(root, "$") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  match validate_envelope(obj, "group_stage_config") {
+    Ok(_) => ()
+    Err(err) => return Err(err)
+  }
+  group_stage_config_from_object(obj, "$")
+}
+
+///|
+/// Encode a `GroupStageTournament` to a deterministic JSON string with schema envelope.
+pub fn encode_group_stage_json(
+  tournament : GroupStageTournament,
+  indent? : Int32,
+) -> String {
+  let obj : Map[String, Json] = Map([])
+  obj["schema_version"] = Json::number(codec_schema_version().to_double())
+  obj["kind"] = Json::string("group_stage_tournament")
+  let teams_arr : Array[Json] = []
+  for i = 0; i < tournament.teams.length(); i = i + 1 {
+    teams_arr.push(team_to_json(tournament.teams[i]))
+  }
+  obj["teams"] = Json::array(teams_arr)
+  obj["config"] = Json::object(
+    group_stage_config_to_json_object(tournament.config),
+  )
+  let groups_arr : Array[Json] = []
+  for i = 0; i < tournament.groups.length(); i = i + 1 {
+    let g = tournament.groups[i]
+    let gobj : Map[String, Json] = Map([])
+    gobj["index"] = Json::number(g.index.to_double())
+    gobj["name"] = Json::string(g.name)
+    gobj["schedule"] = match
+      parse_json_strict(encode_round_robin_json(g.schedule)) {
+      Ok(v) => v
+      Err(_) => Json::null()
+    }
+    groups_arr.push(Json::object(gobj))
+  }
+  obj["groups"] = Json::array(groups_arr)
+  let seeds_arr : Array[Json] = []
+  for i = 0; i < tournament.playoff_seeds.length(); i = i + 1 {
+    seeds_arr.push(Json::string(tournament.playoff_seeds[i]))
+  }
+  obj["playoff_seeds"] = Json::array(seeds_arr)
+  obj["playoffs"] = match tournament.playoffs {
+    None => Json::null()
+    Some(Single(b)) => {
+      let pobj : Map[String, Json] = Map([])
+      pobj["type"] = Json::string("Single")
+      pobj["bracket"] = match parse_json_strict(encode_bracket_json(b)) {
+        Ok(v) => v
+        Err(_) => Json::null()
+      }
+      Json::object(pobj)
+    }
+    Some(Double(b)) => {
+      let pobj : Map[String, Json] = Map([])
+      pobj["type"] = Json::string("Double")
+      pobj["bracket"] = match
+        parse_json_strict(encode_double_elimination_json(b)) {
+        Ok(v) => v
+        Err(_) => Json::null()
+      }
+      Json::object(pobj)
+    }
+  }
+  stringify_json(Json::object(obj), indent)
+}
+
+///|
+/// Decode and strictly validate a `GroupStageTournament` from a JSON string.
+///
+/// Validates:
+/// - Schema envelope, team uniqueness, and `GroupStageConfig` invariants
+/// - Exact group count, sequential group indices, format/leg consistency, and
+///   disjoint complete partition of tournament teams across groups
+/// - Full round-robin schedule invariants for every group
+/// - Consistency between `playoff_seeds`, `playoffs`, group completion, and
+///   configured playoff format/series formats/reset rules
+pub fn decode_group_stage_json(
+  input : String,
+) -> Result[GroupStageTournament, LeagueError] {
+  let root = match parse_json_strict(input) {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let obj = match expect_object(root, "$") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  match validate_envelope(obj, "group_stage_tournament") {
+    Ok(_) => ()
+    Err(err) => return Err(err)
+  }
+
+  let teams_json = match expect_field(obj, "teams", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let teams = match teams_from_json(teams_json, "$.teams") {
+    Ok(ts) => ts
+    Err(err) => return Err(err)
+  }
+
+  let cfg_json = match expect_field(obj, "config", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let cfg_obj = match expect_object(cfg_json, "$.config") {
+    Ok(o) => o
+    Err(err) => return Err(err)
+  }
+  let config = match group_stage_config_from_object(cfg_obj, "$.config") {
+    Ok(c) => c
+    Err(err) => return Err(err)
+  }
+
+  let groups_json = match expect_field(obj, "groups", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let groups_arr = match expect_array(groups_json, "$.groups") {
+    Ok(a) => a
+    Err(err) => return Err(err)
+  }
+  if groups_arr.length() != config.group_count {
+    return Err(
+      InvalidSchema(
+        "$.groups",
+        "Expected \{config.group_count} groups per config, got \{groups_arr.length()}",
+      ),
+    )
+  }
+
+  // Validate team partition across all groups matches `teams` 1-to-1.
+  let team_set : Map[String, Bool] = Map([])
+  for i = 0; i < teams.length(); i = i + 1 {
+    team_set[teams[i].name] = true
+  }
+  let seen_in_groups : Map[String, Bool] = Map([])
+  let groups : Array[TournamentGroup] = []
+  let mut all_groups_complete = true
+
+  for i = 0; i < groups_arr.length(); i = i + 1 {
+    let gp = "$.groups[\{i}]"
+    let gobj = match expect_object(groups_arr[i], gp) {
+      Ok(o) => o
+      Err(err) => return Err(err)
+    }
+    let idx = match expect_field_int32(gobj, "index", gp) {
+      Ok(n) => n
+      Err(err) => return Err(err)
+    }
+    if idx != i + 1 {
+      return Err(
+        InvalidSchema(
+          "\{gp}.index",
+          "Expected 1-based group index \{i + 1}, got \{idx}",
+        ),
+      )
+    }
+    let name = match expect_field_string(gobj, "name", gp) {
+      Ok(s) => s
+      Err(err) => return Err(err)
+    }
+    if name.trim() == "" {
+      return Err(InvalidSchema("\{gp}.name", "Group name must not be empty"))
+    }
+    let sched_json = match expect_field(gobj, "schedule", gp) {
+      Ok(v) => v
+      Err(err) => return Err(err)
+    }
+    let schedule = match decode_round_robin_json(sched_json.stringify()) {
+      Ok(s) => s
+      Err(err) => return Err(prefix_schema_error(err, "\{gp}.schedule"))
+    }
+    if schedule.format != config.group_format {
+      return Err(
+        InvalidSchema(
+          "\{gp}.schedule.format",
+          "Group schedule format BO\{schedule.format.best_of} does not match config BO\{config.group_format.best_of}",
+        ),
+      )
+    }
+    if schedule.double_leg != config.group_double_leg {
+      return Err(
+        InvalidSchema(
+          "\{gp}.schedule.double_leg",
+          "Group schedule double_leg does not match config",
+        ),
+      )
+    }
+    if schedule.teams.length() < config.advance_per_group {
+      return Err(
+        InvalidSchema(
+          "\{gp}.schedule.teams",
+          "Group has \{schedule.teams.length()} teams, fewer than advance_per_group=\{config.advance_per_group}",
+        ),
+      )
+    }
+    for j = 0; j < schedule.teams.length(); j = j + 1 {
+      let tn = schedule.teams[j].name
+      if !team_set.contains(tn) {
+        return Err(
+          InvalidSchema(
+            "\{gp}.schedule.teams[\{j}]",
+            "Group team '\{tn}' does not exist in tournament teams",
+          ),
+        )
+      }
+      if seen_in_groups.contains(tn) {
+        return Err(
+          InvalidSchema(
+            "\{gp}.schedule.teams[\{j}]",
+            "Team '\{tn}' appears in multiple groups",
+          ),
+        )
+      }
+      seen_in_groups[tn] = true
+    }
+    let tg : TournamentGroup = { index: idx, name, schedule, }
+    if !tg.is_complete() {
+      all_groups_complete = false
+    }
+    groups.push(tg)
+  }
+
+  if seen_in_groups.length() != teams.length() {
+    return Err(
+      InvalidSchema(
+        "$.groups",
+        "Groups cover \{seen_in_groups.length()} teams, expected all \{teams.length()} tournament teams",
+      ),
+    )
+  }
+
+  // Validate playoff_seeds
+  let seeds_json = match expect_field(obj, "playoff_seeds", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let seeds_arr = match expect_array(seeds_json, "$.playoff_seeds") {
+    Ok(a) => a
+    Err(err) => return Err(err)
+  }
+  let playoff_seeds : Array[String] = []
+  let seen_seeds : Map[String, Bool] = Map([])
+  for i = 0; i < seeds_arr.length(); i = i + 1 {
+    let sp = "$.playoff_seeds[\{i}]"
+    let sn = match expect_string(seeds_arr[i], sp) {
+      Ok(s) => s
+      Err(err) => return Err(err)
+    }
+    if !team_set.contains(sn) {
+      return Err(
+        InvalidSchema(sp, "Playoff seed '\{sn}' does not exist in teams"),
+      )
+    }
+    if seen_seeds.contains(sn) {
+      return Err(InvalidSchema(sp, "Duplicate playoff seed '\{sn}'"))
+    }
+    seen_seeds[sn] = true
+    playoff_seeds.push(sn)
+  }
+
+  // Validate playoffs object or null
+  let playoffs_json = match expect_field(obj, "playoffs", "$") {
+    Ok(v) => v
+    Err(err) => return Err(err)
+  }
+  let expected_qualifiers = config.group_count * config.advance_per_group
+  let playoffs : PlayoffBracket? = match playoffs_json {
+    Json::Null => {
+      if playoff_seeds.length() != 0 {
+        return Err(
+          InvalidSchema(
+            "$.playoff_seeds", "playoff_seeds must be empty when playoffs is null",
+          ),
+        )
+      }
+      None
+    }
+    other => {
+      if !all_groups_complete {
+        return Err(
+          InvalidSchema(
+            "$.playoffs", "Playoffs cannot be active while group stage has pending matches",
+          ),
+        )
+      }
+      if playoff_seeds.length() != expected_qualifiers {
+        return Err(
+          InvalidSchema(
+            "$.playoff_seeds",
+            "Expected \{expected_qualifiers} playoff seeds, got \{playoff_seeds.length()}",
+          ),
+        )
+      }
+      let all_rows : Array[Array[StandingRow]] = []
+      for gi = 0; gi < groups.length(); gi = gi + 1 {
+        match groups[gi].schedule.standings(config.standings_config) {
+          Ok(rows) => all_rows.push(rows)
+          Err(err) =>
+            return Err(prefix_schema_error(err, "$.groups[\{gi}].schedule"))
+        }
+      }
+      let expected_seeds = compute_cross_group_playoff_seeds(
+        all_rows,
+        config.advance_per_group,
+      )
+      if playoff_seeds != expected_seeds {
+        return Err(
+          InvalidSchema(
+            "$.playoff_seeds", "Playoff seeds do not match deterministic cross-group qualification from group standings",
+          ),
+        )
+      }
+      let pobj = match expect_object(other, "$.playoffs") {
+        Ok(o) => o
+        Err(err) => return Err(err)
+      }
+      let ptype = match expect_field_string(pobj, "type", "$.playoffs") {
+        Ok(s) => s
+        Err(err) => return Err(err)
+      }
+      let b_json = match expect_field(pobj, "bracket", "$.playoffs") {
+        Ok(v) => v
+        Err(err) => return Err(err)
+      }
+      match (config.playoff_format, ptype) {
+        (SingleElimination, "Single") => {
+          let b = match decode_bracket_json(b_json.stringify()) {
+            Ok(v) => v
+            Err(err) =>
+              return Err(prefix_schema_error(err, "$.playoffs.bracket"))
+          }
+          if b.teams.length() != playoff_seeds.length() {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds",
+              ),
+            )
+          }
+          for i = 0; i < playoff_seeds.length(); i = i + 1 {
+            if b.teams[i].name != playoff_seeds[i] {
+              return Err(
+                InvalidSchema(
+                  "$.playoffs.bracket.teams[\{i}]",
+                  "Playoff bracket seed mismatch at index \{i}",
+                ),
+              )
+            }
+          }
+          if b.format != config.playoff_series_format {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format",
+              ),
+            )
+          }
+          if b.finals_format != config.playoff_finals_format {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format",
+              ),
+            )
+          }
+          Some(PlayoffBracket::Single(b))
+        }
+        (DoubleElimination(allow_reset), "Double") => {
+          let b = match decode_double_elimination_json(b_json.stringify()) {
+            Ok(v) => v
+            Err(err) =>
+              return Err(prefix_schema_error(err, "$.playoffs.bracket"))
+          }
+          if b.teams.length() != playoff_seeds.length() {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds",
+              ),
+            )
+          }
+          for i = 0; i < playoff_seeds.length(); i = i + 1 {
+            if b.teams[i].name != playoff_seeds[i] {
+              return Err(
+                InvalidSchema(
+                  "$.playoffs.bracket.teams[\{i}]",
+                  "Playoff bracket seed mismatch at index \{i}",
+                ),
+              )
+            }
+          }
+          if b.format != config.playoff_series_format {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format",
+              ),
+            )
+          }
+          if b.finals_format != config.playoff_finals_format {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format",
+              ),
+            )
+          }
+          if b.allow_reset != allow_reset {
+            return Err(
+              InvalidSchema(
+                "$.playoffs.bracket.allow_reset", "Playoff bracket allow_reset does not match config.playoff_format",
+              ),
+            )
+          }
+          Some(PlayoffBracket::Double(b))
+        }
+        _ =>
+          return Err(
+            InvalidSchema(
+              "$.playoffs.type",
+              "Playoffs bracket type '\{ptype}' does not match config.playoff_format",
+            ),
+          )
+      }
+    }
+  }
+
+  Ok({ teams, config, groups, playoff_seeds, playoffs, })
+}
+
+///|
 /// Convenience method to serialize this `SwissTournament` to JSON.
 pub fn SwissTournament::to_json_string(
   self : SwissTournament,
   indent? : Int32,
 ) -> String {
   encode_swiss_tournament_json(self, indent?)
+}
+
+///|
+/// Convenience method to serialize this `GroupStageConfig` to JSON.
+pub fn GroupStageConfig::to_json_string(
+  self : GroupStageConfig,
+  indent? : Int32,
+) -> String {
+  encode_group_stage_config_json(self, indent?)
+}
+
+///|
+/// Convenience method to serialize this `GroupStageTournament` to JSON.
+pub fn GroupStageTournament::to_json_string(
+  self : GroupStageTournament,
+  indent? : Int32,
+) -> String {
+  encode_group_stage_json(self, indent?)
 }

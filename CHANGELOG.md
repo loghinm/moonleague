@@ -5,6 +5,24 @@ All notable changes to `loghinm/moonleague` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+- **Multi-Stage Group Stage -> Playoffs Orchestration Engine** (`group_stage.mbt`, `group_stage_test.mbt`):
+  - `GroupStageConfig` (`new`, `default_single_elim`, `default_double_elim`), `PlayoffFormat` (`SingleElimination` / `DoubleElimination(Bool)`), `PlayoffBracket` (`Single` / `Double`), `TournamentGroup`, `GroupStageTournament`, and `generate_group_stage`.
+  - Serpentine (snake) seeding into balanced single- or double-leg round-robin groups, with independent `record_group_result`, `record_group_forfeit`, `group_standings`, `all_group_standings`, and strict lifecycle guards (`InvalidGroupConfig`, `UnknownGroupIndex`, `GroupStageIncomplete`, `PlayoffsAlreadyStarted`, `PlayoffsNotStarted`).
+  - Optimal cross-group anti-same-group-clash playoff seeding (Hungarian algorithm minimizing same-group bracket distance within each placement tier), guaranteeing opposite-half separation for standard 4-group x top-2 brackets and zero Round 1 same-group clashes across `G >= 2, A = 2` topologies.
+  - Seamless handoff into Single- or Double-Elimination playoffs via `advance_to_playoffs`, `record_playoff_result`, `record_playoff_forfeit`, `champion`, `runner_up`, and `is_complete`.
+- **Zero-Dependency Pure MoonBit SVG Bracket Visualizer** (`svg.mbt`, `svg_test.mbt`, `docs/assets/`):
+  - `SvgTheme` (`Light` / `Dark`), `SvgOptions` (`default`, `light`, `dark`), `render_bracket_svg`, `render_double_elimination_svg`, `SingleEliminationBracket::to_svg`, `DoubleEliminationBracket::to_svg`, and `GroupStageTournament::to_playoff_svg`.
+  - Orthogonal bracket connectors, match cards with winner highlights, BYE / Forfeit (`FF`) / Grand Final Reset badges, automatic long-name truncation, and strict XML 1.0 escaping (`&`, `<`, `>`, `"`, `'`, and control-character sanitization) preventing XSS/XML injection.
+  - Added generated visual preview assets `docs/assets/playoffs_single_elim.svg` and `docs/assets/playoffs_double_elim_dark.svg` embedded in both `README.mbt.md` and `README_zh.md`.
+- **Markdown Renderer, Strict JSON v1 Codec, CLI Demo & Docs** (`render.mbt`, `codec.mbt`, `cmd/main/main.mbt`, `README.mbt.md`, `README_zh.md`):
+  - `render_group_stage_markdown` and `GroupStageTournament::to_markdown()`.
+  - Strict schema v1 `encode_group_stage_config_json`, `decode_group_stage_config_json`, `encode_group_stage_json`, `decode_group_stage_json`, and `.to_json_string(indent?)` validating group partitions, deterministic `playoff_seeds`, and playoff bracket consistency.
+  - Added Stage 5 multi-stage tournament + SVG generation to `cmd/main/main.mbt` and compiler-verified `mbt check` example to `README.mbt.md`.
+
 ## [0.3.0] - 2026-12-29
 
 ### Added

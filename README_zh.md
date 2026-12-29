@@ -10,6 +10,8 @@
 
 `MoonLeague` 为电竞与体育赛事管理系统提供**确定性、边界安全、零隐式崩溃**的核心算法原语，完整覆盖从小组赛/瑞士轮到淘汰赛总决赛、报表渲染与快照持久化的端到端闭环：
 
+- **多阶段「小组赛→淘汰赛」编排引擎**（`v0.4.0` 新增：蛇形分档入组、独立单/双循环小组赛、匈牙利算法最优跨组交叉防同组早遇种子排布、无缝衔接单败或双败季后赛）
+- **零依赖纯 MoonBit SVG 淘汰树可视化渲染器**（`v0.4.0` 新增：支持单败/双败/多阶段淘汰树导出、Light/Dark 双主题、正交连线、BYE/弃权/Reset 状态标识与严格 XML 1.0 防 XSS 转义）
 - **双败淘汰赛制引擎（Double-Elimination）**（`v0.3.0` 新增：任意队数 `N >= 2`、`Bye`/`DoubleBye` 级联推导、胜者组落败跨半区防早遇映射、可配置总决赛 Reset 加赛）
 - **瑞士轮（Swiss-System）确定性配对与 Buchholz 破同分引擎**（`v0.2.0` 新增）
 - **单/双循环赛程生成器**（Circle/Berger 轮转，奇数队公平轮空）
@@ -22,9 +24,23 @@
 ### 核心设计原则
 
 1. **100% 纯核心库**：核心包零第三方依赖、零 I/O 副作用，任意运行环境与前后端均可直接嵌入。
-2. **显式边界错误建模**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 19 种具体错误变体），并附带 `.message()` 人类可读诊断，面对非法输入绝不 panic。
-3. **不可变状态推进**：所有赛果录入、弃权登记、轮次配对与淘汰晋级均返回新状态，天然支持回放审计与确定性复现。
-4. **端到端评审演示**：`cmd/main` 开箱即可运行「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛（BO3/BO5）→ 5 队循环赛与边界拦截 → 6 队双败淘汰（含 BYE 级联与败者组逆袭 Reset 加赛）」完整闭环。
+2. **显式边界错误建模**：所有公开 API 均返回 `Result[T, LeagueError]`（覆盖 24 种具体错误变体），并附带 `.message()` 人类可读诊断，面对非法输入绝不 panic。
+3. **不可变状态推进**：所有赛果录入、弃权登记、轮次配对、小组晋级与淘汰赛推进均返回新状态，天然支持回放审计与确定性复现。
+4. **端到端评审演示**：`cmd/main` 开箱即可运行「6 队 3 轮 BO3 瑞士轮 → Buchholz 排名与 JSON 往返校验 → 前 4 单败季后赛 → 5 队循环赛与边界拦截 → 6 队双败淘汰（含 Reset 加赛与暗色 SVG）→ 8 队多阶段小组赛→淘汰赛与亮色 SVG」完整闭环。
+
+---
+
+## SVG 淘汰树可视化效果预览
+
+以下 SVG 图形均由纯 MoonBit 渲染器（`to_svg()` / `to_playoff_svg()`）零依赖直接生成：
+
+### 单败淘汰季后赛（浅色主题 Light）
+
+![单败淘汰季后赛 SVG](docs/assets/playoffs_single_elim.svg)
+
+### 双败淘汰与总决赛 Reset 加赛（暗色主题 Dark）
+
+![双败淘汰暗色 SVG](docs/assets/playoffs_double_elim_dark.svg)
 
 ---
 
@@ -78,7 +94,8 @@ moon test --target wasm-gc --release
 1. **Stage 1**：6 队 3 轮 BO3 瑞士轮逐轮对阵表、含 `BH / MBH` 的最终 Markdown 积分榜，以及严格 JSON 往返一致性验证；
 2. **Stage 2**：瑞士轮前 4 名直接晋级单败淘汰季后赛（半决赛 BO3、总决赛 BO5），输出完整对阵树、冠军/亚军与 JSON 往返校验；
 3. **Stage 3**：5 队奇数循环赛快照与非法比分（如 BO3 录入 `3:0`）显式边界拦截演示；
-4. **Stage 4**：6 队双败淘汰树（常规 BO3 / 总决赛 BO5，启用 Reset 加赛），完整展示 `BYE` 级联、胜者组落败跨半区映射、败者组冠军逆袭触发 Reset 加赛并夺冠，以及严格 JSON 往返校验。
+4. **Stage 4**：6 队双败淘汰树（常规 BO3 / 总决赛 BO5，启用 Reset 加赛），完整展示 `BYE` 级联、胜者组落败跨半区映射、败者组冠军逆袭触发 Reset 加赛并夺冠、严格 JSON 往返校验与暗色 SVG 生成；
+5. **Stage 5**：8 队多阶段赛事（2 组 × 4 队蛇形分档单循环 → 跨组交叉避同组碰面前 4 单败季后赛），完整输出 Markdown 报表、严格 JSON 往返校验与浅色 SVG 生成。
 
 ---
 
@@ -166,22 +183,24 @@ let bracket = match
 
 | 模块 | 文件 | 状态 | 覆盖的核心不变量与边界条件 |
 | --- | --- | --- | --- |
-| 领域模型与基础校验 | `types.mbt`, `moonleague_test.mbt` | 已完成 | 19 种显式 `LeagueError`（均含 `.message()`）、`SeriesFormat::new` 奇数局制校验、`validate_teams` 去空白与判重 |
+| 领域模型与基础校验 | `types.mbt`, `moonleague_test.mbt` | 已完成 | 24 种显式 `LeagueError`（均含 `.message()`）、`SeriesFormat::new` 奇数局制校验、`validate_teams` 去空白与判重 |
 | `BO(2k-1)` 比分状态机 | `score.mbt`, `score_test.mbt` | 已完成 | 拦截负分、平局、未分胜负、超胜场上限及重复覆写；严格区分 `Completed` 与 `Forfeit` |
 | 单/双循环赛程生成器 | `round_robin.mbt`, `round_robin_test.mbt` | 已完成 | Circle/Berger 确定性轮转；奇数队每半程恰好轮空 1 次；双循环主客场对称翻转 |
 | 可配置积分榜与破同分 | `standings.mbt`, `standings_test.mbt` | 已完成 | 可定制胜/负/弃权罚分与排序链；防死循环递归 `HeadToHead` 小表（支持 3 队及以上连环套与半程未交手跳过） |
+| **多阶段小组赛→淘汰赛引擎** | `group_stage.mbt`, `group_stage_test.mbt` | **已完成 (`v0.4.0`)** | 蛇形分档入组、独立单/双循环小组赛、匈牙利算法最优跨组防同组早遇种子排布（4 组×前 2 严格分置上下半区）、无缝衔接单败/双败季后赛、严格阶段门禁与多拓扑随机不变量压测 |
+| **SVG 淘汰树可视化渲染器** | `svg.mbt`, `svg_test.mbt` | **已完成 (`v0.4.0`)** | 零依赖纯 MoonBit 输出单败/双败/多阶段 SVG，支持 Light/Dark 双主题、正交连线、BYE/FF/Reset 标识、长名省略与严格 XML 1.0 防 XSS 转义 |
 | **双败淘汰赛制引擎** | `double_elim.mbt`, `double_elim_test.mbt` | **已完成 (`v0.3.0`)** | 任意队数 `N >= 2`、`Bye`/`DoubleBye` 级联自动推导、胜者组落败跨半区防早遇映射、可配置总决赛 Reset 加赛（`NotNeeded` / 触发加赛 / 关闭 Reset）、覆盖 `N=2..16` 30 组随机不变量压测 |
 | **瑞士轮与 Buchholz 引擎** | `swiss.mbt`, `swiss_test.mbt` | **已完成 (`v0.2.0`)** | 同分优先 + FIDE Dutch Slide、剪枝回溯 + 前瞻防死局、零重复对阵、奇数队单次轮空公平分配、主客场平衡、`Buchholz` / `MedianBuchholz` 破同分、21 场随机不变量压测 |
 | 单败淘汰季后赛树 | `bracket.mbt`, `bracket_test.mbt` | 已完成 | 任意队数（含非 2 的幂次）高顺位首轮轮空（零 bye-vs-bye）、自动晋级、独立决赛赛制、支持从循环赛或瑞士轮榜单直接建树 |
-| GFM Markdown 渲染器 | `render.mbt`, `render_test.mbt` | 已完成 | 零依赖渲染循环赛/瑞士轮积分榜与赛程及单败/双败淘汰赛树；安全转义 `\|`、`\`、`\r`、`\n` |
-| 严格 JSON 编解码器 | `codec.mbt`, `codec_test.mbt` | 已完成 | `schema_version = 1` 往返编解码（支持配置、积分榜、循环赛、瑞士轮、单败与双败淘汰赛树）；拦截重复键、浮点伪装整数、重赛篡改、积分/胜负算术矛盾与晋级树/Reset 状态错位 |
+| GFM Markdown 渲染器 | `render.mbt`, `render_test.mbt` | 已完成 | 零依赖渲染循环赛/瑞士轮/多阶段小组赛积分榜与赛程及单败/双败淘汰赛树；安全转义 `\|`、`\`、`\r`、`\n` |
+| 严格 JSON 编解码器 | `codec.mbt`, `codec_test.mbt` | 已完成 | `schema_version = 1` 往返编解码（支持配置、积分榜、循环赛、瑞士轮、多阶段小组赛、单败与双败淘汰赛树）；拦截重复键、浮点伪装整数、重赛篡改、积分/胜负算术矛盾与种子/晋级树/Reset 状态错位 |
 
 ---
 
 ## 测试覆盖与 CI 质量门禁
 
 - **黑盒边界测试 + 文档测试 + 随机不变量压测**：
-  - 覆盖 50 项自动化测试（含 5 段由 `moon test` 直接编译运行的 `README.mbt.md` 文档测试、覆盖 4–10 队偶/奇数共 21 场瑞士轮以及 `N = 2..16` 共 30 场双败淘汰的确定性 PRNG 随机不变量压测）。
+  - 覆盖 62 项自动化测试（含 6 段由 `moon test` 直接编译运行的 `README.mbt.md` 文档测试、覆盖 4–10 队偶/奇数共 21 场瑞士轮、`N = 2..16` 共 30 场双败淘汰与 6 组多阶段跨组淘汰拓扑的确定性 PRNG 随机不变量压测，以及 SVG XML/XSS 转义安全测试）。
 - **跨平台持续集成（GitHub Actions）**：
   - `stable_check.yml`（阻塞门禁）：在 `ubuntu-latest` 与 `windows-latest` 上校验 `moon check --deny-warn`、`moon info && moon fmt` 零漂移、全目标 `moon test --target all`（debug + `--release`）与 `moon run cmd/main`。
   - `macos_check.yml`（可选非阻塞）：支持手动触发 `macos-15` / `macos-15-intel` / `macos-latest` 验证。
@@ -193,7 +212,7 @@ let bracket = match
 
 ```text
 moonleague/
-├── moon.mod              # MoonBit 模块清单（loghinm/moonleague v0.3.0）
+├── moon.mod              # MoonBit 模块清单（loghinm/moonleague v0.4.0）
 ├── README.md             # 双语主页（软链至 README.mbt.md，含 mbt check 文档测试）
 ├── README_zh.md          # 简体中文完整文档（本文件）
 ├── CHANGELOG.md          # 版本变更记录
@@ -205,9 +224,12 @@ moonleague/
 ├── swiss.mbt             # 确定性瑞士轮配对与 Buchholz 破同分引擎
 ├── bracket.mbt           # 单败淘汰树与自动晋级
 ├── double_elim.mbt       # 双败淘汰树（BYE 级联、防早遇映射与总决赛 Reset 加赛）
+├── group_stage.mbt       # 多阶段小组赛→淘汰赛编排引擎（蛇形分档 + 最优跨组交叉）
+├── svg.mbt               # 零依赖纯 MoonBit SVG 淘汰树渲染器（Light/Dark + XML 转义）
 ├── render.mbt            # 零依赖 GFM Markdown 报表渲染器
 ├── codec.mbt             # 带 Schema 版本控制的严格 JSON 往返编解码
-├── *_test.mbt            # 黑盒边界测试与瑞士轮/双败淘汰随机不变量测试
+├── *_test.mbt            # 黑盒边界测试与瑞士轮/双败/多阶段/SVG 自动化测试
+├── docs/assets/          # 生成的 Light/Dark SVG 淘汰树可视化样图
 ├── docs/releases/        # 各版本 GitHub Release 发布说明
 └── cmd/main/main.mbt     # 端到端完整赛事管线可运行示例
 ```

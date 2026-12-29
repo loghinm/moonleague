@@ -85,12 +85,17 @@ test "LeagueError::message formats non-empty diagnostics for every variant" {
     SwissRoundIncomplete(1),
     SwissTournamentComplete(3),
     SwissPairingImpossible(4),
+    InvalidGroupConfig("group_count must be at least 1"),
+    UnknownGroupIndex(9),
+    GroupStageIncomplete(1),
+    PlayoffsAlreadyStarted,
+    PlayoffsNotStarted,
     InvalidJson("unexpected EOF"),
     InvalidSchema("$.kind", "unexpected kind"),
   ]
   for i = 0; i < errors.length(); i = i + 1 {
     assert_eq(errors[i].message().is_empty(), false)
   }
-  assert_eq(@moonleague.version(), "0.3.0")
+  assert_eq(@moonleague.version(), "0.4.0")
   assert_eq(@moonleague.codec_schema_version(), 1)
 }

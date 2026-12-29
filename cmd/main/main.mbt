@@ -156,4 +156,63 @@ fn main {
   println(
     "Double-Elim JSON round-trip verified (reset_triggered=\{de.is_reset_triggered()}, \{de_json.length()} bytes, equal=\{de_restored == de})",
   )
+  let de_svg = de.to_svg(
+    options=@moonleague.SvgOptions::dark(
+      title="MoonLeague — Double-Elimination (Grand Final Reset)",
+    ),
+  )
+  println(
+    "Double-Elim Dark SVG generated (\{de_svg.length()} bytes, valid_svg=\{de_svg.has_prefix("<svg ") && de_svg.has_suffix("</svg>\n")})",
+  )
+
+  // ------------------------------------------------------------------
+  // Stage 5: 8-Team Multi-Stage Group Stage -> Playoffs + SVG Rendering
+  // ------------------------------------------------------------------
+  println(
+    "\n[Stage 5] Multi-Stage Tournament (2 Groups x 4 Teams -> Cross-Group Top-4 Playoffs + SVG)",
+  )
+  let gs_cfg = unwrap_or_abort(
+    @moonleague.GroupStageConfig::default_single_elim(2, 2),
+  )
+  let mut gs = unwrap_or_abort(
+    @moonleague.generate_group_stage(
+      ["T1", "GenG", "BLG", "HLE", "G2", "TES", "TL", "FLY"],
+      gs_cfg,
+    ),
+  )
+  for g = 1; g <= gs.group_count(); g = g + 1 {
+    let ms = gs.get_group(g).unwrap().schedule.all_matches()
+    for i = 0; i < ms.length(); i = i + 1 {
+      let away_games : Int32 = if (g + i) % 2 == 0 { 0 } else { 1 }
+      gs = unwrap_or_abort(gs.record_group_result(g, ms[i].id, 2, away_games))
+    }
+  }
+  gs = unwrap_or_abort(gs.advance_to_playoffs())
+  while !gs.is_complete() {
+    let playable = match gs.playoffs {
+      Some(@moonleague.PlayoffBracket::Single(b)) => b.playable_matches()
+      _ => abort("Expected Single-Elimination playoffs")
+    }
+    let m = playable[0]
+    let w = m.format.wins_needed()
+    gs = unwrap_or_abort(gs.record_playoff_result(m.id, w, 1))
+  }
+  println(gs.to_markdown())
+  let gs_json = gs.to_json_string()
+  let gs_restored = unwrap_or_abort(
+    @moonleague.decode_group_stage_json(gs_json),
+  )
+  println(
+    "Group-Stage JSON round-trip verified (\{gs_json.length()} bytes, equal=\{gs_restored == gs})",
+  )
+  let gs_svg = gs
+    .to_playoff_svg(
+      options=@moonleague.SvgOptions::light(
+        title="MoonLeague — Group Stage to Playoffs",
+      ),
+    )
+    .unwrap()
+  println(
+    "Playoffs Light SVG generated (\{gs_svg.length()} bytes, valid_svg=\{gs_svg.has_prefix("<svg ") && gs_svg.has_suffix("</svg>\n")})",
+  )
 }

@@ -1,6 +1,6 @@
 name = "loghinm/moonleague"
 
-version = "0.3.0"
+version = "0.4.0"
 
 readme = "README.mbt.md"
 
@@ -17,10 +17,12 @@ keywords = [
   "buchholz",
   "bracket",
   "double-elimination",
+  "group-stage",
+  "svg",
   "standings",
   "scheduler",
 ]
 
 preferred_target = "wasm"
 
-description = "Pure-logic, zero-dependency MoonBit library and CLI for league & tournament scheduling, BO(2k-1) score validation, Swiss-system pairing with Buchholz tiebreakers, standings, and single/double-elimination brackets."
+description = "Pure-logic, zero-dependency MoonBit library and CLI for league & tournament scheduling, BO(2k-1) score validation, Swiss-system pairing with Buchholz tiebreakers, standings, single/double-elimination brackets, multi-stage group-to-playoffs orchestration, and SVG bracket visualization."

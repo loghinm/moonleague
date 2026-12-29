@@ -16,6 +16,10 @@ pub fn decode_bracket_json(String) -> Result[SingleEliminationBracket, LeagueErr
 
 pub fn decode_double_elimination_json(String) -> Result[DoubleEliminationBracket, LeagueError]
 
+pub fn decode_group_stage_config_json(String) -> Result[GroupStageConfig, LeagueError]
+
+pub fn decode_group_stage_json(String) -> Result[GroupStageTournament, LeagueError]
+
 pub fn decode_round_robin_json(String) -> Result[RoundRobinSchedule, LeagueError]
 
 pub fn decode_standings_config_json(String) -> Result[StandingsConfig, LeagueError]
@@ -31,6 +35,10 @@ pub fn decode_swiss_tournament_json(String) -> Result[SwissTournament, LeagueErr
 pub fn encode_bracket_json(SingleEliminationBracket, indent? : Int32) -> String
 
 pub fn encode_double_elimination_json(DoubleEliminationBracket, indent? : Int32) -> String
+
+pub fn encode_group_stage_config_json(GroupStageConfig, indent? : Int32) -> String
+
+pub fn encode_group_stage_json(GroupStageTournament, indent? : Int32) -> String
 
 pub fn encode_round_robin_json(RoundRobinSchedule, indent? : Int32) -> String
 
@@ -48,6 +56,8 @@ pub fn generate_double_elimination(Array[String], SeriesFormat) -> Result[Double
 
 pub fn generate_double_elimination_with_options(Array[String], SeriesFormat, SeriesFormat, Bool) -> Result[DoubleEliminationBracket, LeagueError]
 
+pub fn generate_group_stage(Array[String], GroupStageConfig) -> Result[GroupStageTournament, LeagueError]
+
 pub fn generate_round_robin(Array[String], SeriesFormat, Bool) -> Result[RoundRobinSchedule, LeagueError]
 
 pub fn generate_single_elimination(Array[String], SeriesFormat) -> Result[SingleEliminationBracket, LeagueError]
@@ -64,7 +74,13 @@ pub fn record_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
 
 pub fn render_bracket_markdown(SingleEliminationBracket) -> String
 
+pub fn render_bracket_svg(SingleEliminationBracket, options? : SvgOptions) -> String
+
 pub fn render_double_elimination_markdown(DoubleEliminationBracket) -> String
+
+pub fn render_double_elimination_svg(DoubleEliminationBracket, options? : SvgOptions) -> String
+
+pub fn render_group_stage_markdown(GroupStageTournament) -> String
 
 pub fn render_schedule_markdown(RoundRobinSchedule) -> String
 
@@ -187,6 +203,48 @@ pub fn DoubleEliminationBracket::runner_up(Self) -> String?
 pub fn DoubleEliminationBracket::third_place(Self) -> String?
 pub fn DoubleEliminationBracket::to_json_string(Self, indent? : Int32) -> String
 pub fn DoubleEliminationBracket::to_markdown(Self) -> String
+pub fn DoubleEliminationBracket::to_svg(Self, options? : SvgOptions) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GroupStageConfig {
+  group_count : Int32
+  advance_per_group : Int32
+  group_format : SeriesFormat
+  group_double_leg : Bool
+  standings_config : StandingsConfig
+  playoff_format : PlayoffFormat
+  playoff_series_format : SeriesFormat
+  playoff_finals_format : SeriesFormat
+}
+pub fn GroupStageConfig::default_double_elim(Int32, Int32, Bool) -> Result[Self, LeagueError]
+pub fn GroupStageConfig::default_single_elim(Int32, Int32) -> Result[Self, LeagueError]
+pub fn GroupStageConfig::new(Int32, Int32, SeriesFormat, Bool, StandingsConfig, PlayoffFormat, SeriesFormat, SeriesFormat) -> Result[Self, LeagueError]
+pub fn GroupStageConfig::to_json_string(Self, indent? : Int32) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GroupStageTournament {
+  teams : Array[Team]
+  config : GroupStageConfig
+  groups : Array[TournamentGroup]
+  playoff_seeds : Array[String]
+  playoffs : PlayoffBracket?
+}
+pub fn GroupStageTournament::advance_to_playoffs(Self) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::all_group_standings(Self) -> Result[Array[Array[StandingRow]], LeagueError]
+pub fn GroupStageTournament::champion(Self) -> String?
+pub fn GroupStageTournament::get_group(Self, Int32) -> TournamentGroup?
+pub fn GroupStageTournament::group_count(Self) -> Int32
+pub fn GroupStageTournament::group_standings(Self, Int32) -> Result[Array[StandingRow], LeagueError]
+pub fn GroupStageTournament::is_complete(Self) -> Bool
+pub fn GroupStageTournament::is_group_stage_complete(Self) -> Bool
+pub fn GroupStageTournament::record_group_forfeit(Self, Int32, Int32, String) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::record_group_result(Self, Int32, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::record_playoff_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::record_playoff_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::runner_up(Self) -> String?
+pub fn GroupStageTournament::to_json_string(Self, indent? : Int32) -> String
+pub fn GroupStageTournament::to_markdown(Self) -> String
+pub fn GroupStageTournament::to_playoff_svg(Self, options? : SvgOptions) -> String?
 
 #derive(Eq, @debug.Debug)
 pub(all) enum LeagueError {
@@ -207,6 +265,11 @@ pub(all) enum LeagueError {
   SwissRoundIncomplete(Int32)
   SwissTournamentComplete(Int32)
   SwissPairingImpossible(Int32)
+  InvalidGroupConfig(String)
+  UnknownGroupIndex(Int32)
+  GroupStageIncomplete(Int32)
+  PlayoffsAlreadyStarted
+  PlayoffsNotStarted
   InvalidJson(String)
   InvalidSchema(String, String)
 }
@@ -231,6 +294,21 @@ pub(all) enum MatchStatus {
   Pending
   Completed(Int32, Int32)
   Forfeit(String, Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PlayoffBracket {
+  Single(SingleEliminationBracket)
+  Double(DoubleEliminationBracket)
+}
+pub fn PlayoffBracket::champion(Self) -> String?
+pub fn PlayoffBracket::is_complete(Self) -> Bool
+pub fn PlayoffBracket::runner_up(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PlayoffFormat {
+  SingleElimination
+  DoubleElimination(Bool)
 }
 
 #derive(Eq, @debug.Debug)
@@ -287,6 +365,7 @@ pub fn SingleEliminationBracket::round_name(Self, Int32) -> String
 pub fn SingleEliminationBracket::runner_up(Self) -> String?
 pub fn SingleEliminationBracket::to_json_string(Self, indent? : Int32) -> String
 pub fn SingleEliminationBracket::to_markdown(Self) -> String
+pub fn SingleEliminationBracket::to_svg(Self, options? : SvgOptions) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct StandingRow {
@@ -311,6 +390,28 @@ pub(all) struct StandingsConfig {
 }
 pub fn StandingsConfig::default() -> Self
 pub fn StandingsConfig::to_json_string(Self, indent? : Int32) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SvgOptions {
+  theme : SvgTheme
+  title : String?
+  show_match_ids : Bool
+  show_scores : Bool
+  box_width : Int32
+  box_height : Int32
+  column_gap : Int32
+  row_gap : Int32
+  padding : Int32
+}
+pub fn SvgOptions::dark(title? : String) -> Self
+pub fn SvgOptions::default() -> Self
+pub fn SvgOptions::light(title? : String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SvgTheme {
+  Light
+  Dark
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SwissConfig {
@@ -396,6 +497,14 @@ pub(all) enum Tiebreaker {
   HeadToHead
   NameAsc
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TournamentGroup {
+  index : Int32
+  name : String
+  schedule : RoundRobinSchedule
+}
+pub fn TournamentGroup::is_complete(Self) -> Bool
 
 // Type aliases
 
