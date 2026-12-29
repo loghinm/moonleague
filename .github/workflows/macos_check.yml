@@ -1,6 +1,9 @@
 name: check-macos (optional)
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       runner:
