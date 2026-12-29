@@ -20,7 +20,7 @@ test "render_standings_markdown formats signed GD, empty input, and escapes spec
     },
     {
       rank: 2,
-      team: "Line\nBreak",
+      team: "Line\r\nBreak",
       played: 2,
       wins: 0,
       losses: 2,

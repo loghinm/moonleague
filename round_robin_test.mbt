@@ -175,3 +175,45 @@ test "generate_round_robin minimal 2-team double leg swaps home and away" {
   assert_eq(all[1].home, "Beta")
   assert_eq(all[1].away, "Alpha")
 }
+
+///|
+test "RoundRobinSchedule::record_result and record_forfeit reject unknown IDs, bad inputs, and overwrites" {
+  let sched = match
+    @moonleague.generate_round_robin(
+      ["Alpha", "Beta", "Gamma"],
+      @moonleague.SeriesFormat::bo3(),
+      false,
+    ) {
+    Ok(s) => s
+    Err(_) => abort("valid 3-team schedule")
+  }
+  let m1 = sched.all_matches()[0]
+  assert_eq(
+    sched.record_result(999, 2, 0),
+    Err(@moonleague.LeagueError::UnknownMatchId(999)),
+  )
+  assert_eq(
+    sched.record_forfeit(999, "Alpha"),
+    Err(@moonleague.LeagueError::UnknownMatchId(999)),
+  )
+  assert_eq(
+    sched.record_result(m1.id, 3, 0),
+    Err(@moonleague.LeagueError::ScoreExceedsTarget(3, 0, 2)),
+  )
+  assert_eq(
+    sched.record_forfeit(m1.id, "Ghost"),
+    Err(@moonleague.LeagueError::UnknownTeamInMatch("Ghost")),
+  )
+  let updated = match sched.record_result(m1.id, 2, 1) {
+    Ok(s) => s
+    Err(_) => abort("valid result")
+  }
+  assert_eq(
+    updated.record_result(m1.id, 2, 0),
+    Err(@moonleague.LeagueError::MatchAlreadyDecided(m1.id)),
+  )
+  assert_eq(
+    updated.record_forfeit(m1.id, m1.home),
+    Err(@moonleague.LeagueError::MatchAlreadyDecided(m1.id)),
+  )
+}

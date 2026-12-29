@@ -64,3 +64,28 @@ test "validate_teams rejects < 2 teams, blank names, and duplicates" {
     ]),
   )
 }
+
+///|
+test "LeagueError::message formats non-empty diagnostics for every variant" {
+  let errors : Array[@moonleague.LeagueError] = [
+    NotEnoughTeams(1),
+    EmptyTeamName(0),
+    DuplicateTeamName("T1"),
+    InvalidBestOf(2),
+    NegativeScore(-1, 0),
+    DrawNotAllowed(1),
+    SeriesNotDecided(1, 0, 2),
+    ScoreExceedsTarget(3, 0, 2),
+    MatchAlreadyDecided(4),
+    UnknownTeamInMatch("Ghost"),
+    SelfMatchNotAllowed("T1"),
+    UnknownMatchId(99),
+    BracketMatchNotReady(3),
+    InvalidJson("unexpected EOF"),
+    InvalidSchema("$.kind", "unexpected kind"),
+  ]
+  for i = 0; i < errors.length(); i = i + 1 {
+    assert_eq(errors[i].message().is_empty(), false)
+  }
+  assert_eq(@moonleague.codec_schema_version(), 1)
+}

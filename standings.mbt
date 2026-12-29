@@ -201,11 +201,18 @@ fn apply_match_to_acc(
       Ok(())
     }
     Forfeit(winner, h, a) => {
+      if m.format.best_of < 1 || m.format.best_of % 2 == 0 {
+        return Err(InvalidBestOf(m.format.best_of))
+      }
       if winner != m.home && winner != m.away {
         return Err(UnknownTeamInMatch(winner))
       }
       if h < 0 || a < 0 {
         return Err(NegativeScore(h, a))
+      }
+      let wins_needed = m.format.wins_needed()
+      if h > wins_needed || a > wins_needed {
+        return Err(ScoreExceedsTarget(h, a, wins_needed))
       }
       home_acc.played = home_acc.played + 1
       away_acc.played = away_acc.played + 1

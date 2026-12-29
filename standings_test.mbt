@@ -268,3 +268,64 @@ test "compute_standings breaks asymmetric 3-way cycle via mini-table GameDiff an
   assert_eq(p_rows[2].points, -1)
   assert_eq(p_rows[2].forfeit_losses, 1)
 }
+
+///|
+test "compute_standings rejects malformed forfeit matches (invalid format, bounds, unknown winner)" {
+  let teams = match @moonleague.validate_teams(["Alpha", "Beta"]) {
+    Ok(ts) => ts
+    Err(_) => abort("valid teams")
+  }
+  let cfg = @moonleague.StandingsConfig::default()
+  let bad_fmt : @moonleague.Match = {
+    id: 1,
+    round: 1,
+    leg: 1,
+    home: "Alpha",
+    away: "Beta",
+    format: { best_of: 2, },
+    status: Forfeit("Alpha", 1, 0),
+  }
+  assert_eq(
+    @moonleague.compute_standings(teams, [bad_fmt], cfg),
+    Err(@moonleague.LeagueError::InvalidBestOf(2)),
+  )
+  let bad_winner : @moonleague.Match = {
+    id: 2,
+    round: 1,
+    leg: 1,
+    home: "Alpha",
+    away: "Beta",
+    format: @moonleague.SeriesFormat::bo3(),
+    status: Forfeit("Ghost", 2, 0),
+  }
+  assert_eq(
+    @moonleague.compute_standings(teams, [bad_winner], cfg),
+    Err(@moonleague.LeagueError::UnknownTeamInMatch("Ghost")),
+  )
+  let neg_score : @moonleague.Match = {
+    id: 3,
+    round: 1,
+    leg: 1,
+    home: "Alpha",
+    away: "Beta",
+    format: @moonleague.SeriesFormat::bo3(),
+    status: Forfeit("Alpha", 2, -1),
+  }
+  assert_eq(
+    @moonleague.compute_standings(teams, [neg_score], cfg),
+    Err(@moonleague.LeagueError::NegativeScore(2, -1)),
+  )
+  let over_target : @moonleague.Match = {
+    id: 4,
+    round: 1,
+    leg: 1,
+    home: "Alpha",
+    away: "Beta",
+    format: @moonleague.SeriesFormat::bo3(),
+    status: Forfeit("Alpha", 3, 0),
+  }
+  assert_eq(
+    @moonleague.compute_standings(teams, [over_target], cfg),
+    Err(@moonleague.LeagueError::ScoreExceedsTarget(3, 0, 2)),
+  )
+}
