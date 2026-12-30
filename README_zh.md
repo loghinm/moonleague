@@ -265,13 +265,17 @@ moonleague/
 ├── codec.mbt             # 带 Schema 版本控制的严格 JSON 往返编解码
 ├── *_test.mbt            # 百级黑盒边界测试与瑞士轮/双败/多阶段/SVG/CSV/iCal 自动化测试
 ├── web_bridge/           # 纯 MoonBit -> ESM JS 桥接包与单元测试
-├── demo/                 # 零后端静态交互式演示页（HTML/CSS/JS + 编译后的静态引擎）
-├── scripts/build_demo.sh # 可复现的一键编译同步演示引擎脚本
+├── demo/                 # 零后端静态交互式演示页（HTML/CSS/JS + 编译后的静态引擎 + NOTICE/LICENSE）
+├── scripts/build_demo.sh # 可复现的一键编译同步演示引擎及 NOTICE 脚本
+├── LICENSE               # Apache-2.0 开源协议
+├── NOTICE                # 归属与第三方署名声明（含完整上游 moonbitlang/core NOTICE）
 ├── docs/assets/          # 生成的 Light/Dark SVG 样图与演示页桌面/手机实测截图
 ├── docs/releases/        # 各版本 GitHub Release 发布说明
 └── cmd/main/main.mbt     # 端到端完整赛事管线可运行示例
 ```
 
-## 开源协议
+## 开源协议与署名声明
 
-[Apache-2.0](LICENSE)
+- 本项目采用 [Apache-2.0](LICENSE) 协议开源。
+- 随仓及演示包分发的编译产物 `demo/engine/moonleague_bridge.js` 包含来自 [`moonbitlang/core`](https://github.com/moonbitlang/core)（Apache-2.0，由 **International Digital Economy Academy** / <https://www.idea.edu.cn/> 开发）的编译后标准库实现。
+- 完整上游 `NOTICE` 开发者署名与第三方开源声明已按 Apache-2.0 第 4(d) 条随仓库与演示包保留在 [NOTICE](NOTICE)、[demo/NOTICE](demo/NOTICE) 及 [demo/engine/NOTICE](demo/engine/NOTICE) 中。

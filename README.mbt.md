@@ -412,13 +412,17 @@ moonleague/
 ├── codec.mbt             # Schema-versioned strict JSON import/export codecs / 严格 JSON 编解码
 ├── *_test.mbt            # 100+ blackbox boundary & randomized invariant tests / 百级黑盒与随机不变量测试
 ├── web_bridge/           # Pure MoonBit -> ESM JS bridge package & tests / 纯前端 ESM JS 桥接包
-├── demo/                 # Zero-backend static interactive web demo (HTML/CSS/JS + compiled bridge) / 静态演示页
-├── scripts/build_demo.sh # Reproducible script rebuilding demo/engine/moonleague_bridge.js / 演示包构建脚本
+├── demo/                 # Zero-backend static interactive web demo (HTML/CSS/JS + compiled bridge + NOTICE/LICENSE) / 静态演示页
+├── scripts/build_demo.sh # Reproducible script rebuilding demo/engine/moonleague_bridge.js & syncing NOTICE / 演示包构建脚本
+├── LICENSE               # Apache License 2.0 / 开源协议
+├── NOTICE                # Attribution notices including upstream moonbitlang/core NOTICE / 上游署名声明
 ├── docs/assets/          # Generated SVG bracket previews & desktop/mobile demo screenshots / SVG 样图与演示页截图
 ├── docs/releases/        # Versioned GitHub Release notes / 发布说明
 └── cmd/main/main.mbt     # End-to-end runnable tournament pipeline demo / 端到端命令行演示
 ```
 
-## License / 开源协议
+## License & Notices / 开源协议与署名声明
 
-Apache-2.0
+- Licensed under [Apache-2.0](LICENSE).
+- The distributed static demo bundle (`demo/engine/moonleague_bridge.js`) includes compiled runtime and standard-library implementations from [`moonbitlang/core`](https://github.com/moonbitlang/core) (Apache-2.0), developed at **International Digital Economy Academy** (<https://www.idea.edu.cn/>).
+- Full upstream attribution and third-party notices are preserved in [NOTICE](NOTICE) as well as alongside the demo distribution in [demo/NOTICE](demo/NOTICE) and [demo/engine/NOTICE](demo/engine/NOTICE).
