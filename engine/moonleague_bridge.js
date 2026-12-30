@@ -1,3 +1,18 @@
+/*!
+ * MoonLeague Web Bridge (compiled from MoonBit to ES Module JS)
+ * Copyright 2026 loghinm (MoonLeague contributors)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ *
+ * This bundle includes compiled runtime and standard-library implementations
+ * from moonbitlang/core (Apache License, Version 2.0):
+ *
+ *   This product includes software developed at
+ *   International Digital Economy Academy (https://www.idea.edu.cn/).
+ *
+ * For the complete upstream moonbitlang/core NOTICE and third-party license
+ * attributions, see NOTICE (and demo/NOTICE, demo/engine/NOTICE) distributed
+ * alongside this bundle.
+ */
 var $reinterpret_view = new DataView(new ArrayBuffer(8));
 function $i64_reinterpret_f64(a) {
   $reinterpret_view.setBigUint64(0, BigInt.asUintN(64, a), false);
@@ -113,70 +128,87 @@ function _M0DTP27loghinm10moonleague11LeagueError19MatchAlreadyDecided(param0) {
   this._0 = param0;
 }
 _M0DTP27loghinm10moonleague11LeagueError19MatchAlreadyDecided.prototype.$tag = 8;
+function _M0DTP27loghinm10moonleague11LeagueError15MatchNotDecided(param0) {
+  this._0 = param0;
+}
+_M0DTP27loghinm10moonleague11LeagueError15MatchNotDecided.prototype.$tag = 9;
+function _M0DTP27loghinm10moonleague11LeagueError18MatchNotResettable(param0) {
+  this._0 = param0;
+}
+_M0DTP27loghinm10moonleague11LeagueError18MatchNotResettable.prototype.$tag = 10;
+function _M0DTP27loghinm10moonleague11LeagueError22DownstreamMatchDecided(param0, param1) {
+  this._0 = param0;
+  this._1 = param1;
+}
+_M0DTP27loghinm10moonleague11LeagueError22DownstreamMatchDecided.prototype.$tag = 11;
 function _M0DTP27loghinm10moonleague11LeagueError18UnknownTeamInMatch(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError18UnknownTeamInMatch.prototype.$tag = 9;
+_M0DTP27loghinm10moonleague11LeagueError18UnknownTeamInMatch.prototype.$tag = 12;
 function _M0DTP27loghinm10moonleague11LeagueError19SelfMatchNotAllowed(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError19SelfMatchNotAllowed.prototype.$tag = 10;
+_M0DTP27loghinm10moonleague11LeagueError19SelfMatchNotAllowed.prototype.$tag = 13;
 function _M0DTP27loghinm10moonleague11LeagueError14UnknownMatchId(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError14UnknownMatchId.prototype.$tag = 11;
+_M0DTP27loghinm10moonleague11LeagueError14UnknownMatchId.prototype.$tag = 14;
 function _M0DTP27loghinm10moonleague11LeagueError20BracketMatchNotReady(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError20BracketMatchNotReady.prototype.$tag = 12;
+_M0DTP27loghinm10moonleague11LeagueError20BracketMatchNotReady.prototype.$tag = 15;
 function _M0DTP27loghinm10moonleague11LeagueError18InvalidSwissRounds(param0, param1) {
   this._0 = param0;
   this._1 = param1;
 }
-_M0DTP27loghinm10moonleague11LeagueError18InvalidSwissRounds.prototype.$tag = 13;
+_M0DTP27loghinm10moonleague11LeagueError18InvalidSwissRounds.prototype.$tag = 16;
 function _M0DTP27loghinm10moonleague11LeagueError20SwissRoundIncomplete(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError20SwissRoundIncomplete.prototype.$tag = 14;
+_M0DTP27loghinm10moonleague11LeagueError20SwissRoundIncomplete.prototype.$tag = 17;
+function _M0DTP27loghinm10moonleague11LeagueError16SwissRoundLocked(param0) {
+  this._0 = param0;
+}
+_M0DTP27loghinm10moonleague11LeagueError16SwissRoundLocked.prototype.$tag = 18;
 function _M0DTP27loghinm10moonleague11LeagueError23SwissTournamentComplete(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError23SwissTournamentComplete.prototype.$tag = 15;
+_M0DTP27loghinm10moonleague11LeagueError23SwissTournamentComplete.prototype.$tag = 19;
 function _M0DTP27loghinm10moonleague11LeagueError22SwissPairingImpossible(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError22SwissPairingImpossible.prototype.$tag = 16;
+_M0DTP27loghinm10moonleague11LeagueError22SwissPairingImpossible.prototype.$tag = 20;
 function _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig.prototype.$tag = 17;
+_M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig.prototype.$tag = 21;
 function _M0DTP27loghinm10moonleague11LeagueError17UnknownGroupIndex(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError17UnknownGroupIndex.prototype.$tag = 18;
+_M0DTP27loghinm10moonleague11LeagueError17UnknownGroupIndex.prototype.$tag = 22;
 function _M0DTP27loghinm10moonleague11LeagueError20GroupStageIncomplete(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError20GroupStageIncomplete.prototype.$tag = 19;
+_M0DTP27loghinm10moonleague11LeagueError20GroupStageIncomplete.prototype.$tag = 23;
 function _M0DTP27loghinm10moonleague11LeagueError22PlayoffsAlreadyStarted() {}
-_M0DTP27loghinm10moonleague11LeagueError22PlayoffsAlreadyStarted.prototype.$tag = 20;
+_M0DTP27loghinm10moonleague11LeagueError22PlayoffsAlreadyStarted.prototype.$tag = 24;
 var _M0DTP27loghinm10moonleague11LeagueError22PlayoffsAlreadyStarted__ = new _M0DTP27loghinm10moonleague11LeagueError22PlayoffsAlreadyStarted();
 function _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted() {}
-_M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted.prototype.$tag = 21;
+_M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted.prototype.$tag = 25;
 var _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted__ = new _M0DTP27loghinm10moonleague11LeagueError18PlayoffsNotStarted();
 function _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig.prototype.$tag = 22;
+_M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig.prototype.$tag = 26;
 function _M0DTP27loghinm10moonleague11LeagueError11InvalidJson(param0) {
   this._0 = param0;
 }
-_M0DTP27loghinm10moonleague11LeagueError11InvalidJson.prototype.$tag = 23;
+_M0DTP27loghinm10moonleague11LeagueError11InvalidJson.prototype.$tag = 27;
 function _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema(param0, param1) {
   this._0 = param0;
   this._1 = param1;
 }
-_M0DTP27loghinm10moonleague11LeagueError13InvalidSchema.prototype.$tag = 24;
+_M0DTP27loghinm10moonleague11LeagueError13InvalidSchema.prototype.$tag = 28;
 function _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(param0) {
   this._0 = param0;
 }
@@ -1408,89 +1440,89 @@ var _M0FPC14json4null = _M0DTPC14json4Json4Null__;
 var _M0FPC14json17int__pow10__table = [1n, 10n, 100n, 1000n, 10000n, 100000n, 1000000n, 10000000n, 100000000n, 1000000000n, 10000000000n, 100000000000n, 1000000000000n, 10000000000000n, 100000000000000n, 1000000000000000n];
 var _M0FPC14json12pow10__table = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 100000000000, 1e+12, 1e+13, 1e+14, 1e+15, 1e+16, 1e+17, 1e+18, 1e+19, 1e+20, 1e+21, 1e+22, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 var _M0FPC14json12checked__mulN6constrS2946 = 0n;
-var _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590 = new _M0TP27loghinm10moonleague12SeriesFormat(3);
-var _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591 = new _M0TP27loghinm10moonleague12SeriesFormat(5);
-var _M0FP27loghinm10moonleague12palette__forN6recordS4240 = new _M0TP27loghinm10moonleague10SvgPalette("#f8fafc", "#ffffff", "#cbd5e1", "#94a3b8", "#e2e8f0", "#eff6ff", "#0f172a", "#64748b", "#2563eb", "#cbd5e1", "#2563eb", "#f1f5f9", "#2563eb", "#ffffff");
-var _M0FP27loghinm10moonleague12palette__forN6recordS4241 = new _M0TP27loghinm10moonleague10SvgPalette("#0f172a", "#1e293b", "#334155", "#475569", "#334155", "#1e3a5f", "#f8fafc", "#94a3b8", "#38bdf8", "#475569", "#38bdf8", "#0f172a", "#0284c7", "#f8fafc");
-var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4400 = { _0: "TBD", _1: true };
-var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4401 = { _0: "BYE", _1: true };
-var _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443 = new _M0TP27loghinm10moonleague10CsvOptions(44, true, false, true);
-var _M0FP27loghinm10moonleague12expect__boolN6constrS6859 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(true);
-var _M0FP27loghinm10moonleague12expect__boolN6constrS6860 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(false);
-var _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS9100 = "BYE";
+var _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603 = new _M0TP27loghinm10moonleague12SeriesFormat(3);
+var _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3604 = new _M0TP27loghinm10moonleague12SeriesFormat(5);
+var _M0FP27loghinm10moonleague12palette__forN6recordS4253 = new _M0TP27loghinm10moonleague10SvgPalette("#f8fafc", "#ffffff", "#cbd5e1", "#94a3b8", "#e2e8f0", "#eff6ff", "#0f172a", "#64748b", "#2563eb", "#cbd5e1", "#2563eb", "#f1f5f9", "#2563eb", "#ffffff");
+var _M0FP27loghinm10moonleague12palette__forN6recordS4254 = new _M0TP27loghinm10moonleague10SvgPalette("#0f172a", "#1e293b", "#334155", "#475569", "#334155", "#1e3a5f", "#f8fafc", "#94a3b8", "#38bdf8", "#475569", "#38bdf8", "#0f172a", "#0284c7", "#f8fafc");
+var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4413 = { _0: "TBD", _1: true };
+var _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4414 = { _0: "BYE", _1: true };
+var _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456 = new _M0TP27loghinm10moonleague10CsvOptions(44, true, false, true);
+var _M0FP27loghinm10moonleague12expect__boolN6constrS6872 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(true);
+var _M0FP27loghinm10moonleague12expect__boolN6constrS6873 = new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE2Ok(false);
+var _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS9113 = "BYE";
 var _M0FPB4seed = _M0FPB12random__seed();
 var _M0MPC16string6String4trimN6recordS1551 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5320 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("Computed timestamp delta exceeds supported 1970..=9999 UTC range");
-var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5321 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5320);
-var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5322 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("Computed timestamp precedes 1970-01-01T00:00:00Z");
-var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5323 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5322);
-var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5363 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("prod_id must be a non-empty single-line string");
-var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5364 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5363);
-var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5365 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("uid_domain must be a non-empty single-line domain");
-var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5366 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5365);
-var _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6502 = { _0: "pending", _1: "", _2: "", _3: "" };
-var _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6503 = { _0: "waiting", _1: "", _2: "", _3: "" };
-var _M0FP27loghinm10moonleague26csv__match__status__fieldsN5tupleS6487 = { _0: "pending", _1: "", _2: "", _3: "" };
-var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6522 = { _0: "pending", _1: "", _2: "", _3: "" };
-var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6523 = { _0: "waiting", _1: "", _2: "", _3: "" };
-var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6524 = { _0: "double_bye", _1: "", _2: "", _3: "" };
-var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6525 = { _0: "not_needed", _1: "", _2: "", _3: "" };
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5333 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("Computed timestamp delta exceeds supported 1970..=9999 UTC range");
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5334 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5333);
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5335 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("Computed timestamp precedes 1970-01-01T00:00:00Z");
+var _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5336 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5335);
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5376 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("prod_id must be a non-empty single-line string");
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5377 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5376);
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5378 = new _M0DTP27loghinm10moonleague11LeagueError21InvalidCalendarConfig("uid_domain must be a non-empty single-line domain");
+var _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5379 = new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5378);
+var _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6515 = { _0: "pending", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6516 = { _0: "waiting", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague26csv__match__status__fieldsN5tupleS6500 = { _0: "pending", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6535 = { _0: "pending", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6536 = { _0: "waiting", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6537 = { _0: "double_bye", _1: "", _2: "", _3: "" };
+var _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6538 = { _0: "not_needed", _1: "", _2: "", _3: "" };
 var _M0FPC28internal7strconv17parse__scientificN8exp__numS2511 = 0n;
-var _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS9170 = 2;
-var _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3650 = { _0: 0, _1: 0 };
-var _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5896 = 4000000000000000000n;
-var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5749 = new _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig("total advancing teams (group_count * advance_per_group) must be at least 2");
-var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5750 = new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5749);
-var _M0FP27loghinm10moonleague20group__display__nameN7lettersS5772 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-var _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS9276 = 2;
-var _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS9241 = 2;
-var _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS9137 = 2;
-var _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS9153 = 2;
-var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9349 = { _0: 2, _1: 0 };
-var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9350 = { _0: 2, _1: 1 };
-var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9351 = { _0: 1, _1: 2 };
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8141 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(0);
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8142 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(1);
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8143 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(2);
-var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8144 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(3);
-var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8276 = { _0: 2, _1: 1, _2: 1 };
-var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8277 = { _0: 3, _1: 2, _2: 1 };
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7800 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7801 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7802 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7803 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7804 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7805 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7806 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(6);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7807 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(7);
-var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7808 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(8);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6903 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6904 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6905 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6906 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6907 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
-var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6908 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS8825 = new _M0TPC16string10StringView("", 0, 0);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8826 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "playoff_seeds must be empty when playoffs is null");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8827 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8826);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8828 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs", "Playoffs cannot be active while group stage has pending matches");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8829 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8828);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8830 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "Playoff seeds do not match deterministic cross-group qualification from group standings");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8831 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8830);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8832 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8833 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8832);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8834 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8835 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8834);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8836 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8837 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8836);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8838 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8839 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8838);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8840 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8841 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8840);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8842 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8843 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8842);
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8844 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.allow_reset", "Playoff bracket allow_reset does not match config.playoff_format");
-var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8845 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8844);
+var _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS9183 = 2;
+var _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3663 = { _0: 0, _1: 0 };
+var _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5909 = 4000000000000000000n;
+var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5762 = new _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig("total advancing teams (group_count * advance_per_group) must be at least 2");
+var _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5763 = new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(_M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5762);
+var _M0FP27loghinm10moonleague20group__display__nameN7lettersS5785 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS9289 = 2;
+var _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS9254 = 2;
+var _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS9150 = 2;
+var _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS9166 = 2;
+var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9362 = { _0: 2, _1: 0 };
+var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9363 = { _0: 2, _1: 1 };
+var _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9364 = { _0: 1, _1: 2 };
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8154 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(0);
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8155 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(1);
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8156 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(2);
+var _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8157 = new _M0DTPB6ResultGRP27loghinm10moonleague11BracketSideRP27loghinm10moonleague11LeagueErrorE2Ok(3);
+var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8289 = { _0: 2, _1: 1, _2: 1 };
+var _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8290 = { _0: 3, _1: 2, _2: 1 };
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7813 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7814 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7815 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7816 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7817 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7818 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7819 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(6);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7820 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(7);
+var _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7821 = new _M0DTPB6ResultGRP27loghinm10moonleague15SwissTiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(8);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6916 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(0);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6917 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(1);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6918 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(2);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6919 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(3);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6920 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(4);
+var _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6921 = new _M0DTPB6ResultGRP27loghinm10moonleague10TiebreakerRP27loghinm10moonleague11LeagueErrorE2Ok(5);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS8838 = new _M0TPC16string10StringView("", 0, 0);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8839 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "playoff_seeds must be empty when playoffs is null");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8840 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8839);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8841 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs", "Playoffs cannot be active while group stage has pending matches");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8842 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8841);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8843 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoff_seeds", "Playoff seeds do not match deterministic cross-group qualification from group standings");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8844 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8843);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8845 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8846 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8845);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8847 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8848 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8847);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8849 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8850 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8849);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8851 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.teams", "Playoff bracket team count does not match playoff_seeds");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8852 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8851);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8853 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.format", "Playoff bracket format does not match config.playoff_series_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8854 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8853);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8855 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.finals_format", "Playoff bracket finals_format does not match config.playoff_finals_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8856 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8855);
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8857 = new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema("$.playoffs.bracket.allow_reset", "Playoff bracket allow_reset does not match config.playoff_format");
+var _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8858 = new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8857);
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
 }
@@ -10547,31 +10579,31 @@ function _M0IPC13int3IntPC14json8FromJson10from__json(json, path) {
   }
   return _M0FPC14json13decode__errorGiE(path, "Int::from_json: expected number");
 }
-function _M0IP27loghinm10moonleague11BracketSidePB2Eq5equal(_x_3749, _x_3750) {
-  switch (_x_3749) {
+function _M0IP27loghinm10moonleague11BracketSidePB2Eq5equal(_x_3938, _x_3939) {
+  switch (_x_3938) {
     case 0: {
-      if (_x_3750 === 0) {
+      if (_x_3939 === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      if (_x_3750 === 1) {
+      if (_x_3939 === 1) {
         return true;
       } else {
         return false;
       }
     }
     case 2: {
-      if (_x_3750 === 2) {
+      if (_x_3939 === 2) {
         return true;
       } else {
         return false;
       }
     }
     default: {
-      if (_x_3750 === 3) {
+      if (_x_3939 === 3) {
         return true;
       } else {
         return false;
@@ -10579,171 +10611,171 @@ function _M0IP27loghinm10moonleague11BracketSidePB2Eq5equal(_x_3749, _x_3750) {
     }
   }
 }
-function _M0IP27loghinm10moonleague11BracketSlotPB2Eq5equal(_x_3715, _x_3716) {
-  switch (_x_3715.$tag) {
+function _M0IP27loghinm10moonleague11BracketSlotPB2Eq5equal(_x_3904, _x_3905) {
+  switch (_x_3904.$tag) {
     case 0: {
-      if (_x_3716.$tag === 0) {
+      if (_x_3905.$tag === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      if (_x_3716.$tag === 1) {
+      if (_x_3905.$tag === 1) {
         return true;
       } else {
         return false;
       }
     }
     default: {
-      const _Team = _x_3715;
-      const _$42$x0_3717 = _Team._0;
-      if (_x_3716.$tag === 2) {
-        const _Team$2 = _x_3716;
-        const _$42$y0_3718 = _Team$2._0;
-        return _$42$x0_3717 === _$42$y0_3718;
+      const _Team = _x_3904;
+      const _$42$x0_3906 = _Team._0;
+      if (_x_3905.$tag === 2) {
+        const _Team$2 = _x_3905;
+        const _$42$y0_3907 = _Team$2._0;
+        return _$42$x0_3906 === _$42$y0_3907;
       } else {
         return false;
       }
     }
   }
 }
-function _M0IP27loghinm10moonleague18RoundRobinSchedulePB2Eq5equal(_x_3707, _x_3708) {
+function _M0IP27loghinm10moonleague18RoundRobinSchedulePB2Eq5equal(_x_3896, _x_3897) {
   let _tmp;
   let _tmp$2;
-  if (_M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague4TeamE(_x_3707.teams, _x_3708.teams)) {
-    const _p = _x_3707.format;
-    const _p$2 = _x_3708.format;
+  if (_M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague4TeamE(_x_3896.teams, _x_3897.teams)) {
+    const _p = _x_3896.format;
+    const _p$2 = _x_3897.format;
     _tmp$2 = _p.best_of === _p$2.best_of;
   } else {
     _tmp$2 = false;
   }
   if (_tmp$2) {
-    _tmp = _x_3707.double_leg === _x_3708.double_leg;
+    _tmp = _x_3896.double_leg === _x_3897.double_leg;
   } else {
     _tmp = false;
   }
   if (_tmp) {
-    return _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague13ScheduleRoundE(_x_3707.rounds, _x_3708.rounds);
+    return _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague13ScheduleRoundE(_x_3896.rounds, _x_3897.rounds);
   } else {
     return false;
   }
 }
-function _M0IP27loghinm10moonleague13ScheduleRoundPB2Eq5equal(_x_3635, _x_3636) {
-  return _x_3635.round === _x_3636.round && _x_3635.leg === _x_3636.leg && _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague5MatchE(_x_3635.matches, _x_3636.matches) && _M0IPC16option6OptionPB2Eq5equalGsE(_x_3635.bye_team, _x_3636.bye_team);
+function _M0IP27loghinm10moonleague13ScheduleRoundPB2Eq5equal(_x_3824, _x_3825) {
+  return _x_3824.round === _x_3825.round && _x_3824.leg === _x_3825.leg && _M0IPC15array5ArrayPB2Eq5equalGRP27loghinm10moonleague5MatchE(_x_3824.matches, _x_3825.matches) && _M0IPC16option6OptionPB2Eq5equalGsE(_x_3824.bye_team, _x_3825.bye_team);
 }
-function _M0IP27loghinm10moonleague5MatchPB2Eq5equal(_x_3425, _x_3426) {
+function _M0IP27loghinm10moonleague5MatchPB2Eq5equal(_x_3584, _x_3585) {
   let _tmp;
-  if (_x_3425.id === _x_3426.id && _x_3425.round === _x_3426.round && _x_3425.leg === _x_3426.leg && _x_3425.home === _x_3426.home && _x_3425.away === _x_3426.away) {
-    const _p = _x_3425.format;
-    const _p$2 = _x_3426.format;
+  if (_x_3584.id === _x_3585.id && _x_3584.round === _x_3585.round && _x_3584.leg === _x_3585.leg && _x_3584.home === _x_3585.home && _x_3584.away === _x_3585.away) {
+    const _p = _x_3584.format;
+    const _p$2 = _x_3585.format;
     _tmp = _p.best_of === _p$2.best_of;
   } else {
     _tmp = false;
   }
   if (_tmp) {
-    return _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_3425.status, _x_3426.status);
+    return _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_3584.status, _x_3585.status);
   } else {
     return false;
   }
 }
-function _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_3351, _x_3352) {
-  switch (_x_3351.$tag) {
+function _M0IP27loghinm10moonleague11MatchStatusPB2Eq5equal(_x_3510, _x_3511) {
+  switch (_x_3510.$tag) {
     case 0: {
-      if (_x_3352.$tag === 0) {
+      if (_x_3511.$tag === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      const _Completed = _x_3351;
-      const _$42$x0_3353 = _Completed._0;
-      const _$42$x1_3354 = _Completed._1;
-      if (_x_3352.$tag === 1) {
-        const _Completed$2 = _x_3352;
-        const _$42$y0_3355 = _Completed$2._0;
-        const _$42$y1_3356 = _Completed$2._1;
-        return _$42$x0_3353 === _$42$y0_3355 && _$42$x1_3354 === _$42$y1_3356;
+      const _Completed = _x_3510;
+      const _$42$x0_3512 = _Completed._0;
+      const _$42$x1_3513 = _Completed._1;
+      if (_x_3511.$tag === 1) {
+        const _Completed$2 = _x_3511;
+        const _$42$y0_3514 = _Completed$2._0;
+        const _$42$y1_3515 = _Completed$2._1;
+        return _$42$x0_3512 === _$42$y0_3514 && _$42$x1_3513 === _$42$y1_3515;
       } else {
         return false;
       }
     }
     default: {
-      const _Forfeit = _x_3351;
-      const _$42$x0_3357 = _Forfeit._0;
-      const _$42$x1_3358 = _Forfeit._1;
-      const _$42$x2_3359 = _Forfeit._2;
-      if (_x_3352.$tag === 2) {
-        const _Forfeit$2 = _x_3352;
-        const _$42$y0_3360 = _Forfeit$2._0;
-        const _$42$y1_3361 = _Forfeit$2._1;
-        const _$42$y2_3362 = _Forfeit$2._2;
-        return _$42$x0_3357 === _$42$y0_3360 && (_$42$x1_3358 === _$42$y1_3361 && _$42$x2_3359 === _$42$y2_3362);
+      const _Forfeit = _x_3510;
+      const _$42$x0_3516 = _Forfeit._0;
+      const _$42$x1_3517 = _Forfeit._1;
+      const _$42$x2_3518 = _Forfeit._2;
+      if (_x_3511.$tag === 2) {
+        const _Forfeit$2 = _x_3511;
+        const _$42$y0_3519 = _Forfeit$2._0;
+        const _$42$y1_3520 = _Forfeit$2._1;
+        const _$42$y2_3521 = _Forfeit$2._2;
+        return _$42$x0_3516 === _$42$y0_3519 && (_$42$x1_3517 === _$42$y1_3520 && _$42$x2_3518 === _$42$y2_3521);
       } else {
         return false;
       }
     }
   }
 }
-function _M0IP27loghinm10moonleague16DoubleElimStatusPB2Eq5equal(_x_3299, _x_3300) {
-  switch (_x_3299.$tag) {
+function _M0IP27loghinm10moonleague16DoubleElimStatusPB2Eq5equal(_x_3458, _x_3459) {
+  switch (_x_3458.$tag) {
     case 0: {
-      if (_x_3300.$tag === 0) {
+      if (_x_3459.$tag === 0) {
         return true;
       } else {
         return false;
       }
     }
     case 1: {
-      const _Bye = _x_3299;
-      const _$42$x0_3301 = _Bye._0;
-      if (_x_3300.$tag === 1) {
-        const _Bye$2 = _x_3300;
-        const _$42$y0_3302 = _Bye$2._0;
-        return _$42$x0_3301 === _$42$y0_3302;
+      const _Bye = _x_3458;
+      const _$42$x0_3460 = _Bye._0;
+      if (_x_3459.$tag === 1) {
+        const _Bye$2 = _x_3459;
+        const _$42$y0_3461 = _Bye$2._0;
+        return _$42$x0_3460 === _$42$y0_3461;
       } else {
         return false;
       }
     }
     case 2: {
-      if (_x_3300.$tag === 2) {
+      if (_x_3459.$tag === 2) {
         return true;
       } else {
         return false;
       }
     }
     case 3: {
-      if (_x_3300.$tag === 3) {
+      if (_x_3459.$tag === 3) {
         return true;
       } else {
         return false;
       }
     }
     case 4: {
-      const _Completed = _x_3299;
-      const _$42$x0_3303 = _Completed._0;
-      const _$42$x1_3304 = _Completed._1;
-      if (_x_3300.$tag === 4) {
-        const _Completed$2 = _x_3300;
-        const _$42$y0_3305 = _Completed$2._0;
-        const _$42$y1_3306 = _Completed$2._1;
-        return _$42$x0_3303 === _$42$y0_3305 && _$42$x1_3304 === _$42$y1_3306;
+      const _Completed = _x_3458;
+      const _$42$x0_3462 = _Completed._0;
+      const _$42$x1_3463 = _Completed._1;
+      if (_x_3459.$tag === 4) {
+        const _Completed$2 = _x_3459;
+        const _$42$y0_3464 = _Completed$2._0;
+        const _$42$y1_3465 = _Completed$2._1;
+        return _$42$x0_3462 === _$42$y0_3464 && _$42$x1_3463 === _$42$y1_3465;
       } else {
         return false;
       }
     }
     default: {
-      const _Forfeit = _x_3299;
-      const _$42$x0_3307 = _Forfeit._0;
-      const _$42$x1_3308 = _Forfeit._1;
-      const _$42$x2_3309 = _Forfeit._2;
-      if (_x_3300.$tag === 5) {
-        const _Forfeit$2 = _x_3300;
-        const _$42$y0_3310 = _Forfeit$2._0;
-        const _$42$y1_3311 = _Forfeit$2._1;
-        const _$42$y2_3312 = _Forfeit$2._2;
-        return _$42$x0_3307 === _$42$y0_3310 && (_$42$x1_3308 === _$42$y1_3311 && _$42$x2_3309 === _$42$y2_3312);
+      const _Forfeit = _x_3458;
+      const _$42$x0_3466 = _Forfeit._0;
+      const _$42$x1_3467 = _Forfeit._1;
+      const _$42$x2_3468 = _Forfeit._2;
+      if (_x_3459.$tag === 5) {
+        const _Forfeit$2 = _x_3459;
+        const _$42$y0_3469 = _Forfeit$2._0;
+        const _$42$y1_3470 = _Forfeit$2._1;
+        const _$42$y2_3471 = _Forfeit$2._2;
+        return _$42$x0_3466 === _$42$y0_3469 && (_$42$x1_3467 === _$42$y1_3470 && _$42$x2_3468 === _$42$y2_3471);
       } else {
         return false;
       }
@@ -10867,170 +10899,218 @@ function _M0MP27loghinm10moonleague11LeagueError7message(self) {
       return _string_builder$9.val;
     }
     case 9: {
-      const _UnknownTeamInMatch = self;
-      const _name$2 = _UnknownTeamInMatch._0;
+      const _MatchNotDecided = self;
+      const _match_id$2 = _MatchNotDecided._0;
       const _string_builder$10 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$21 = "Team \"";
+      const _p$21 = "Match #";
       _string_builder$10.val = `${_string_builder$10.val}${_p$21}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$10, _name$2);
-      const _p$22 = "\" is not a participant in this match";
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$10, _match_id$2);
+      const _p$22 = " is still pending and has no result to reset";
       _string_builder$10.val = `${_string_builder$10.val}${_p$22}`;
       return _string_builder$10.val;
     }
     case 10: {
-      const _SelfMatchNotAllowed = self;
-      const _name$3 = _SelfMatchNotAllowed._0;
+      const _MatchNotResettable = self;
+      const _match_id$3 = _MatchNotResettable._0;
       const _string_builder$11 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$23 = "Team \"";
+      const _p$23 = "Match #";
       _string_builder$11.val = `${_string_builder$11.val}${_p$23}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$11, _name$3);
-      const _p$24 = "\" cannot play against itself";
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$11, _match_id$3);
+      const _p$24 = " is an automatic bracket node and cannot be reset";
       _string_builder$11.val = `${_string_builder$11.val}${_p$24}`;
       return _string_builder$11.val;
     }
     case 11: {
-      const _UnknownMatchId = self;
-      const _match_id$2 = _UnknownMatchId._0;
+      const _DownstreamMatchDecided = self;
+      const _match_id$4 = _DownstreamMatchDecided._0;
+      const _downstream_id = _DownstreamMatchDecided._1;
       const _string_builder$12 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$25 = "Match #";
+      const _p$25 = "Cannot reset match #";
       _string_builder$12.val = `${_string_builder$12.val}${_p$25}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, _match_id$2);
-      const _p$26 = " was not found in schedule";
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, _match_id$4);
+      const _p$26 = ": downstream match #";
       _string_builder$12.val = `${_string_builder$12.val}${_p$26}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$12, _downstream_id);
+      const _p$27 = " is already decided";
+      _string_builder$12.val = `${_string_builder$12.val}${_p$27}`;
       return _string_builder$12.val;
     }
     case 12: {
-      const _BracketMatchNotReady = self;
-      const _match_id$3 = _BracketMatchNotReady._0;
+      const _UnknownTeamInMatch = self;
+      const _name$2 = _UnknownTeamInMatch._0;
       const _string_builder$13 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$27 = "Bracket match #";
-      _string_builder$13.val = `${_string_builder$13.val}${_p$27}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$13, _match_id$3);
-      const _p$28 = " is not ready: both participants must be determined first";
+      const _p$28 = "Team \"";
       _string_builder$13.val = `${_string_builder$13.val}${_p$28}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$13, _name$2);
+      const _p$29 = "\" is not a participant in this match";
+      _string_builder$13.val = `${_string_builder$13.val}${_p$29}`;
       return _string_builder$13.val;
     }
     case 13: {
+      const _SelfMatchNotAllowed = self;
+      const _name$3 = _SelfMatchNotAllowed._0;
+      const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$30 = "Team \"";
+      _string_builder$14.val = `${_string_builder$14.val}${_p$30}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$14, _name$3);
+      const _p$31 = "\" cannot play against itself";
+      _string_builder$14.val = `${_string_builder$14.val}${_p$31}`;
+      return _string_builder$14.val;
+    }
+    case 14: {
+      const _UnknownMatchId = self;
+      const _match_id$5 = _UnknownMatchId._0;
+      const _string_builder$15 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$32 = "Match #";
+      _string_builder$15.val = `${_string_builder$15.val}${_p$32}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$15, _match_id$5);
+      const _p$33 = " was not found in schedule";
+      _string_builder$15.val = `${_string_builder$15.val}${_p$33}`;
+      return _string_builder$15.val;
+    }
+    case 15: {
+      const _BracketMatchNotReady = self;
+      const _match_id$6 = _BracketMatchNotReady._0;
+      const _string_builder$16 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$34 = "Bracket match #";
+      _string_builder$16.val = `${_string_builder$16.val}${_p$34}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$16, _match_id$6);
+      const _p$35 = " is not ready: both participants must be determined first";
+      _string_builder$16.val = `${_string_builder$16.val}${_p$35}`;
+      return _string_builder$16.val;
+    }
+    case 16: {
       const _InvalidSwissRounds = self;
       const _requested = _InvalidSwissRounds._0;
       const _max_allowed = _InvalidSwissRounds._1;
       if (_max_allowed > 0) {
-        const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p$29 = "Invalid Swiss round count ";
-        _string_builder$14.val = `${_string_builder$14.val}${_p$29}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, _requested);
-        const _p$30 = ": must be between 1 and ";
-        _string_builder$14.val = `${_string_builder$14.val}${_p$30}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, _max_allowed);
-        return _string_builder$14.val;
+        const _string_builder$17 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$36 = "Invalid Swiss round count ";
+        _string_builder$17.val = `${_string_builder$17.val}${_p$36}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$17, _requested);
+        const _p$37 = ": must be between 1 and ";
+        _string_builder$17.val = `${_string_builder$17.val}${_p$37}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$17, _max_allowed);
+        return _string_builder$17.val;
       } else {
-        const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p$29 = "Invalid Swiss round count ";
-        _string_builder$14.val = `${_string_builder$14.val}${_p$29}`;
-        _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, _requested);
-        const _p$30 = ": must be at least 1";
-        _string_builder$14.val = `${_string_builder$14.val}${_p$30}`;
-        return _string_builder$14.val;
+        const _string_builder$17 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$36 = "Invalid Swiss round count ";
+        _string_builder$17.val = `${_string_builder$17.val}${_p$36}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$17, _requested);
+        const _p$37 = ": must be at least 1";
+        _string_builder$17.val = `${_string_builder$17.val}${_p$37}`;
+        return _string_builder$17.val;
       }
     }
-    case 14: {
+    case 17: {
       const _SwissRoundIncomplete = self;
       const _round = _SwissRoundIncomplete._0;
-      const _string_builder$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$29 = "Swiss round #";
-      _string_builder$14.val = `${_string_builder$14.val}${_p$29}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$14, _round);
-      const _p$30 = " still has pending matches; complete all matches before pairing the next round";
-      _string_builder$14.val = `${_string_builder$14.val}${_p$30}`;
-      return _string_builder$14.val;
-    }
-    case 15: {
-      const _SwissTournamentComplete = self;
-      const _total_rounds = _SwissTournamentComplete._0;
-      const _string_builder$15 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$31 = "Swiss tournament has already reached its configured ";
-      _string_builder$15.val = `${_string_builder$15.val}${_p$31}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$15, _total_rounds);
-      const _p$32 = " rounds";
-      _string_builder$15.val = `${_string_builder$15.val}${_p$32}`;
-      return _string_builder$15.val;
-    }
-    case 16: {
-      const _SwissPairingImpossible = self;
-      const _round$2 = _SwissPairingImpossible._0;
-      const _string_builder$16 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$33 = "Unable to generate a rematch-free Swiss pairing for round #";
-      _string_builder$16.val = `${_string_builder$16.val}${_p$33}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$16, _round$2);
-      return _string_builder$16.val;
-    }
-    case 17: {
-      const _InvalidGroupConfig = self;
-      const _detail = _InvalidGroupConfig._0;
       const _string_builder$17 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$34 = "Invalid group stage configuration: ";
-      _string_builder$17.val = `${_string_builder$17.val}${_p$34}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$17, _detail);
+      const _p$36 = "Swiss round #";
+      _string_builder$17.val = `${_string_builder$17.val}${_p$36}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$17, _round);
+      const _p$37 = " still has pending matches; complete all matches before pairing the next round";
+      _string_builder$17.val = `${_string_builder$17.val}${_p$37}`;
       return _string_builder$17.val;
     }
     case 18: {
-      const _UnknownGroupIndex = self;
-      const _index$2 = _UnknownGroupIndex._0;
+      const _SwissRoundLocked = self;
+      const _round$2 = _SwissRoundLocked._0;
       const _string_builder$18 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$35 = "Group #";
-      _string_builder$18.val = `${_string_builder$18.val}${_p$35}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$18, _index$2);
-      const _p$36 = " was not found in tournament";
-      _string_builder$18.val = `${_string_builder$18.val}${_p$36}`;
+      const _p$38 = "Swiss round #";
+      _string_builder$18.val = `${_string_builder$18.val}${_p$38}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$18, _round$2);
+      const _p$39 = " is locked because subsequent rounds have already been paired";
+      _string_builder$18.val = `${_string_builder$18.val}${_p$39}`;
       return _string_builder$18.val;
     }
     case 19: {
-      const _GroupStageIncomplete = self;
-      const _index$3 = _GroupStageIncomplete._0;
+      const _SwissTournamentComplete = self;
+      const _total_rounds = _SwissTournamentComplete._0;
       const _string_builder$19 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$37 = "Group #";
-      _string_builder$19.val = `${_string_builder$19.val}${_p$37}`;
-      _M0MPB13StringBuilder13write__objectGiE(_string_builder$19, _index$3);
-      const _p$38 = " still has pending matches; complete all group matches before advancing to playoffs";
-      _string_builder$19.val = `${_string_builder$19.val}${_p$38}`;
+      const _p$40 = "Swiss tournament has already reached its configured ";
+      _string_builder$19.val = `${_string_builder$19.val}${_p$40}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$19, _total_rounds);
+      const _p$41 = " rounds";
+      _string_builder$19.val = `${_string_builder$19.val}${_p$41}`;
       return _string_builder$19.val;
     }
     case 20: {
-      return "Playoffs have already started; group stage results cannot be modified or re-seeded";
-    }
-    case 21: {
-      return "Playoffs have not started yet; call advance_to_playoffs() first";
-    }
-    case 22: {
-      const _InvalidCalendarConfig = self;
-      const _detail$2 = _InvalidCalendarConfig._0;
+      const _SwissPairingImpossible = self;
+      const _round$3 = _SwissPairingImpossible._0;
       const _string_builder$20 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$39 = "Invalid iCalendar configuration: ";
-      _string_builder$20.val = `${_string_builder$20.val}${_p$39}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$20, _detail$2);
+      const _p$42 = "Unable to generate a rematch-free Swiss pairing for round #";
+      _string_builder$20.val = `${_string_builder$20.val}${_p$42}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$20, _round$3);
       return _string_builder$20.val;
     }
+    case 21: {
+      const _InvalidGroupConfig = self;
+      const _detail = _InvalidGroupConfig._0;
+      const _string_builder$21 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$43 = "Invalid group stage configuration: ";
+      _string_builder$21.val = `${_string_builder$21.val}${_p$43}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$21, _detail);
+      return _string_builder$21.val;
+    }
+    case 22: {
+      const _UnknownGroupIndex = self;
+      const _index$2 = _UnknownGroupIndex._0;
+      const _string_builder$22 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$44 = "Group #";
+      _string_builder$22.val = `${_string_builder$22.val}${_p$44}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$22, _index$2);
+      const _p$45 = " was not found in tournament";
+      _string_builder$22.val = `${_string_builder$22.val}${_p$45}`;
+      return _string_builder$22.val;
+    }
     case 23: {
+      const _GroupStageIncomplete = self;
+      const _index$3 = _GroupStageIncomplete._0;
+      const _string_builder$23 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$46 = "Group #";
+      _string_builder$23.val = `${_string_builder$23.val}${_p$46}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder$23, _index$3);
+      const _p$47 = " still has pending matches; complete all group matches before advancing to playoffs";
+      _string_builder$23.val = `${_string_builder$23.val}${_p$47}`;
+      return _string_builder$23.val;
+    }
+    case 24: {
+      return "Playoffs have already started; group stage results cannot be modified or re-seeded";
+    }
+    case 25: {
+      return "Playoffs have not started yet; call advance_to_playoffs() first";
+    }
+    case 26: {
+      const _InvalidCalendarConfig = self;
+      const _detail$2 = _InvalidCalendarConfig._0;
+      const _string_builder$24 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$48 = "Invalid iCalendar configuration: ";
+      _string_builder$24.val = `${_string_builder$24.val}${_p$48}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$24, _detail$2);
+      return _string_builder$24.val;
+    }
+    case 27: {
       const _InvalidJson = self;
       const _detail$3 = _InvalidJson._0;
-      const _string_builder$21 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$40 = "Invalid JSON: ";
-      _string_builder$21.val = `${_string_builder$21.val}${_p$40}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$21, _detail$3);
-      return _string_builder$21.val;
+      const _string_builder$25 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$49 = "Invalid JSON: ";
+      _string_builder$25.val = `${_string_builder$25.val}${_p$49}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$25, _detail$3);
+      return _string_builder$25.val;
     }
     default: {
       const _InvalidSchema = self;
       const _path = _InvalidSchema._0;
       const _detail$4 = _InvalidSchema._1;
-      const _string_builder$22 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$41 = "Invalid schema at ";
-      _string_builder$22.val = `${_string_builder$22.val}${_p$41}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$22, _path);
-      const _p$42 = ": ";
-      _string_builder$22.val = `${_string_builder$22.val}${_p$42}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder$22, _detail$4);
-      return _string_builder$22.val;
+      const _string_builder$26 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p$50 = "Invalid schema at ";
+      _string_builder$26.val = `${_string_builder$26.val}${_p$50}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$26, _path);
+      const _p$51 = ": ";
+      _string_builder$26.val = `${_string_builder$26.val}${_p$51}`;
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder$26, _detail$4);
+      return _string_builder$26.val;
     }
   }
 }
@@ -11287,7 +11367,7 @@ function _M0FP27loghinm10moonleague19apply__swiss__match(stats, m, config) {
 function _M0FP27loghinm10moonleague26compute__buchholz__metrics(opponents, stats) {
   const count = opponents.len;
   if (count === 0) {
-    return _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3650;
+    return _M0FP27loghinm10moonleague26compute__buchholz__metricsN5tupleS3663;
   }
   let sum = 0;
   let min_pts = 0;
@@ -13576,9 +13656,9 @@ function _M0MP27loghinm10moonleague10SvgOptions4dark(title) {
 }
 function _M0FP27loghinm10moonleague12palette__for(theme) {
   if (theme === 0) {
-    return _M0FP27loghinm10moonleague12palette__forN6recordS4240;
+    return _M0FP27loghinm10moonleague12palette__forN6recordS4253;
   } else {
-    return _M0FP27loghinm10moonleague12palette__forN6recordS4241;
+    return _M0FP27loghinm10moonleague12palette__forN6recordS4254;
   }
 }
 function _M0FP27loghinm10moonleague23normalize__svg__options(opts) {
@@ -14347,10 +14427,10 @@ function _M0FP27loghinm10moonleague15de__slot__label(slot) {
       return { _0: _name, _1: false };
     }
     case 0: {
-      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4400;
+      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4413;
     }
     default: {
-      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4401;
+      return _M0FP27loghinm10moonleague15de__slot__labelN5tupleS4414;
     }
   }
 }
@@ -17872,13 +17952,13 @@ function _M0MP27loghinm10moonleague11UtcDateTime12add__minutes(self, delta_minut
     return new _M0DTPB6ResultGRP27loghinm10moonleague11UtcDateTimeRP27loghinm10moonleague11LeagueErrorE3Err(_err);
   }
   if (BigInt.asIntN(64, delta_minutes) > BigInt.asIntN(64, 5000000000n) || BigInt.asIntN(64, delta_minutes) < BigInt.asIntN(64, 18446744068709551616n)) {
-    return _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5321;
+    return _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5334;
   }
   const base_days = _M0FP27loghinm10moonleague17days__from__civil(BigInt.asUintN(64, BigInt(self.year)), BigInt.asUintN(64, BigInt(self.month)), BigInt.asUintN(64, BigInt(self.day)));
   const base_secs = BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, base_days * 86400n) + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(self.hour)) * 3600n)) + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(self.minute)) * 60n)) + BigInt.asUintN(64, BigInt(self.second)));
   const total_secs = BigInt.asUintN(64, base_secs + BigInt.asUintN(64, delta_minutes * 60n));
   if (BigInt.asIntN(64, total_secs) < BigInt.asIntN(64, 0n)) {
-    return _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5323;
+    return _M0MP27loghinm10moonleague11UtcDateTime12add__minutesN6constrS5336;
   }
   if (86400n === 0n) {
     $panic();
@@ -18037,11 +18117,11 @@ function _M0FP27loghinm10moonleague23validate__ical__options(opts) {
   }
   const prod = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.prod_id, undefined));
   if (prod === "" || _M0FP27loghinm10moonleague14contains__crlf(opts.prod_id)) {
-    return _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5364;
+    return _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5377;
   }
   const domain = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(opts.uid_domain, undefined));
   if (domain === "" || _M0FP27loghinm10moonleague14contains__crlf(opts.uid_domain)) {
-    return _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5366;
+    return _M0FP27loghinm10moonleague23validate__ical__optionsN6constrS5379;
   }
   const _bind$3 = domain.length;
   let _tmp = 0;
@@ -19449,7 +19529,7 @@ function _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_p
     return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError18InvalidGroupConfig(_string_builder.val));
   }
   if ((Math.imul(group_count, advance_per_group) | 0) < 2) {
-    return _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5750;
+    return _M0MP27loghinm10moonleague16GroupStageConfig3newN6constrS5763;
   }
   if (group_format.best_of < 1 || (group_format.best_of % 2 | 0) === 0) {
     return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError13InvalidBestOf(group_format.best_of));
@@ -19463,7 +19543,7 @@ function _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_p
   return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE2Ok(new _M0TP27loghinm10moonleague16GroupStageConfig(group_count, advance_per_group, group_format, group_double_leg, standings_config, playoff_format, playoff_series_format, playoff_finals_format));
 }
 function _M0MP27loghinm10moonleague16GroupStageConfig21default__single__elim(group_count, advance_per_group) {
-  return _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_per_group, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, false, _M0MP27loghinm10moonleague15StandingsConfig7default(), _M0DTP27loghinm10moonleague13PlayoffFormat17SingleElimination__, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591);
+  return _M0MP27loghinm10moonleague16GroupStageConfig3new(group_count, advance_per_group, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, false, _M0MP27loghinm10moonleague15StandingsConfig7default(), _M0DTP27loghinm10moonleague13PlayoffFormat17SingleElimination__, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3604);
 }
 function _M0MP27loghinm10moonleague24DoubleEliminationBracket12is__complete(self) {
   const _bind = _M0MP27loghinm10moonleague24DoubleEliminationBracket8champion(self);
@@ -19487,7 +19567,7 @@ function _M0MP27loghinm10moonleague14PlayoffBracket12is__complete(self) {
 function _M0FP27loghinm10moonleague20group__display__name(index) {
   if (index >= 1 && index <= 26) {
     const _tmp = index - 1 | 0;
-    const letter = _tmp >>> 0 < _M0FP27loghinm10moonleague20group__display__nameN7lettersS5772.length ? _M0FP27loghinm10moonleague20group__display__nameN7lettersS5772.charCodeAt(_tmp) : $oob();
+    const letter = _tmp >>> 0 < _M0FP27loghinm10moonleague20group__display__nameN7lettersS5785.length ? _M0FP27loghinm10moonleague20group__display__nameN7lettersS5785.charCodeAt(_tmp) : $oob();
     const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
     const _p = "Group ";
     _string_builder.val = `${_string_builder.val}${_p}`;
@@ -19899,7 +19979,7 @@ function _M0FP27loghinm10moonleague26hungarian__min__assignment(cost) {
       }
       p.buf[0] = i;
       let j0 = 0;
-      const minv = _M0MPC15array5Array4makeGlE(n + 1 | 0, _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5896);
+      const minv = _M0MPC15array5Array4makeGlE(n + 1 | 0, _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5909);
       const used = _M0MPC15array5Array4makeGbE(n + 1 | 0, false);
       while (true) {
         const _bind = j0;
@@ -19912,7 +19992,7 @@ function _M0FP27loghinm10moonleague26hungarian__min__assignment(cost) {
           $panic();
         }
         const i0 = p.buf[_bind$2];
-        let delta = _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5896;
+        let delta = _M0FP27loghinm10moonleague26hungarian__min__assignmentN3infS5909;
         let j1 = 0;
         let _tmp$2 = 1;
         while (true) {
@@ -21855,7 +21935,7 @@ function _M0FP27loghinm10moonleague26csv__match__status__fields(m) {
   const _bind = m.status;
   switch (_bind.$tag) {
     case 0: {
-      return _M0FP27loghinm10moonleague26csv__match__status__fieldsN5tupleS6487;
+      return _M0FP27loghinm10moonleague26csv__match__status__fieldsN5tupleS6500;
     }
     case 1: {
       const _Completed = _bind;
@@ -21887,7 +21967,7 @@ function _M0FP27loghinm10moonleague28csv__bracket__status__fields(m) {
   const _bind = m.status;
   switch (_bind.$tag) {
     case 0: {
-      return _M0MP27loghinm10moonleague12BracketMatch12is__playable(m) ? _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6502 : _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6503;
+      return _M0MP27loghinm10moonleague12BracketMatch12is__playable(m) ? _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6515 : _M0FP27loghinm10moonleague28csv__bracket__status__fieldsN5tupleS6516;
     }
     case 1: {
       const _Bye = _bind;
@@ -21931,7 +22011,7 @@ function _M0FP27loghinm10moonleague23csv__de__status__fields(m) {
   const _bind = m.status;
   switch (_bind.$tag) {
     case 0: {
-      return _M0MP27loghinm10moonleague15DoubleElimMatch12is__playable(m) ? _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6522 : _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6523;
+      return _M0MP27loghinm10moonleague15DoubleElimMatch12is__playable(m) ? _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6535 : _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6536;
     }
     case 1: {
       const _Bye = _bind;
@@ -21939,10 +22019,10 @@ function _M0FP27loghinm10moonleague23csv__de__status__fields(m) {
       return { _0: "bye", _1: "", _2: "", _3: _winner };
     }
     case 2: {
-      return _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6524;
+      return _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6537;
     }
     case 3: {
-      return _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6525;
+      return _M0FP27loghinm10moonleague23csv__de__status__fieldsN5tupleS6538;
     }
     case 4: {
       const _Completed = _bind;
@@ -22059,7 +22139,7 @@ function _M0FP27loghinm10moonleague30export__standings__csv_2einner(rows, option
 function _M0FP27loghinm10moonleague22export__standings__csv(rows, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22130,7 +22210,7 @@ function _M0FP27loghinm10moonleague37export__swiss__standings__csv_2einner(rows,
 function _M0FP27loghinm10moonleague29export__swiss__standings__csv(rows, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22703,7 +22783,7 @@ function _M0MP27loghinm10moonleague18RoundRobinSchedule15to__csv_2einner(self, o
 function _M0MP27loghinm10moonleague18RoundRobinSchedule7to__csv(self, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22716,7 +22796,7 @@ function _M0MP27loghinm10moonleague15SwissTournament15to__csv_2einner(self, opti
 function _M0MP27loghinm10moonleague15SwissTournament7to__csv(self, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22729,7 +22809,7 @@ function _M0MP27loghinm10moonleague24SingleEliminationBracket15to__csv_2einner(s
 function _M0MP27loghinm10moonleague24SingleEliminationBracket7to__csv(self, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22742,7 +22822,7 @@ function _M0MP27loghinm10moonleague24DoubleEliminationBracket15to__csv_2einner(s
 function _M0MP27loghinm10moonleague24DoubleEliminationBracket7to__csv(self, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22755,7 +22835,7 @@ function _M0MP27loghinm10moonleague20GroupStageTournament15to__csv_2einner(self,
 function _M0MP27loghinm10moonleague20GroupStageTournament7to__csv(self, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22768,7 +22848,7 @@ function _M0MP27loghinm10moonleague20GroupStageTournament26to__standings__csv_2e
 function _M0MP27loghinm10moonleague20GroupStageTournament18to__standings__csv(self, options$46$opt) {
   let options;
   if (options$46$opt === undefined) {
-    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6443;
+    options = _M0MP27loghinm10moonleague10CsvOptions7defaultN6recordS6456;
   } else {
     const _Some = options$46$opt;
     options = _Some;
@@ -22857,10 +22937,10 @@ function _M0FP27loghinm10moonleague13expect__int32(val, path) {
 function _M0FP27loghinm10moonleague12expect__bool(val, path) {
   switch (val.$tag) {
     case 1: {
-      return _M0FP27loghinm10moonleague12expect__boolN6constrS6859;
+      return _M0FP27loghinm10moonleague12expect__boolN6constrS6872;
     }
     case 2: {
-      return _M0FP27loghinm10moonleague12expect__boolN6constrS6860;
+      return _M0FP27loghinm10moonleague12expect__boolN6constrS6873;
     }
     default: {
       return new _M0DTPB6ResultGbRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema(path, "expected boolean"));
@@ -22997,22 +23077,22 @@ function _M0FP27loghinm10moonleague22tiebreaker__to__string(tb) {
 function _M0FP27loghinm10moonleague24tiebreaker__from__string(s, path) {
   switch (s) {
     case "MatchPoints": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6903;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6916;
     }
     case "MatchWins": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6904;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6917;
     }
     case "GameDiff": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6905;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6918;
     }
     case "GamesWon": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6906;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6919;
     }
     case "HeadToHead": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6907;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6920;
     }
     case "NameAsc": {
-      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6908;
+      return _M0FP27loghinm10moonleague24tiebreaker__from__stringN6constrS6921;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -25589,31 +25669,31 @@ function _M0FP27loghinm10moonleague29swiss__tiebreaker__to__string(tb) {
 function _M0FP27loghinm10moonleague31swiss__tiebreaker__from__string(s, path) {
   switch (s) {
     case "MatchPoints": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7800;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7813;
     }
     case "Buchholz": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7801;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7814;
     }
     case "MedianBuchholz": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7802;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7815;
     }
     case "MatchWins": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7803;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7816;
     }
     case "GameDiff": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7804;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7817;
     }
     case "GamesWon": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7805;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7818;
     }
     case "HeadToHead": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7806;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7819;
     }
     case "SeedAsc": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7807;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7820;
     }
     case "NameAsc": {
-      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7808;
+      return _M0FP27loghinm10moonleague31swiss__tiebreaker__from__stringN6constrS7821;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -26585,16 +26665,16 @@ function _M0FP27loghinm10moonleague25bracket__side__to__string(side) {
 function _M0FP27loghinm10moonleague27bracket__side__from__string(s, path) {
   switch (s) {
     case "Winners": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8141;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8154;
     }
     case "Losers": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8142;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8155;
     }
     case "GrandFinal": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8143;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8156;
     }
     case "GrandFinalReset": {
-      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8144;
+      return _M0FP27loghinm10moonleague27bracket__side__from__stringN6constrS8157;
     }
     default: {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -27382,9 +27462,9 @@ function _M0FP27loghinm10moonleague33decode__double__elimination__json(input) {
       break;
     }
   }
-  _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8276);
+  _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8289);
   if (allow_reset) {
-    _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8277);
+    _M0MPC15array5Array4pushGlE(expected_coords, _M0FP27loghinm10moonleague33decode__double__elimination__jsonN5tupleS8290);
   }
   if (m_arr.len !== expected_coords.len) {
     const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -28444,7 +28524,7 @@ function _M0MP27loghinm10moonleague24DoubleEliminationBracket16to__json__string(
   return _M0FP27loghinm10moonleague33encode__double__elimination__json(self, indent);
 }
 function _M0FP27loghinm10moonleague21prefix__schema__error(err, prefix) {
-  if (err.$tag === 24) {
+  if (err.$tag === 28) {
     const _InvalidSchema = err;
     const _path = _InvalidSchema._0;
     const _detail = _InvalidSchema._1;
@@ -28742,7 +28822,7 @@ function _M0FP27loghinm10moonleague34group__stage__config__from__object(obj, pat
   } else {
     const _Err = _bind$15;
     const _x = _Err._0;
-    if (_x.$tag === 17) {
+    if (_x.$tag === 21) {
       const _InvalidGroupConfig = _x;
       const _detail = _InvalidGroupConfig._0;
       return new _M0DTPB6ResultGRP27loghinm10moonleague16GroupStageConfigRP27loghinm10moonleague11LeagueErrorE3Err(new _M0DTP27loghinm10moonleague11LeagueError13InvalidSchema(path, _detail));
@@ -29063,7 +29143,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
         const _err = _Err._0;
         return new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_err);
       }
-      if (_M0IPC16string10StringViewPB2Eq5equal(_M0MPC16string6String4trim(name, undefined), _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS8825)) {
+      if (_M0IPC16string10StringViewPB2Eq5equal(_M0MPC16string6String4trim(name, undefined), _M0FP27loghinm10moonleague26decode__group__stage__jsonN6recordS8838)) {
         const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
         _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, gp);
         const _p$3 = ".name";
@@ -29293,12 +29373,12 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
   let playoffs;
   if (playoffs_json.$tag === 0) {
     if (playoff_seeds.len !== 0) {
-      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8827;
+      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8840;
     }
     playoffs = undefined;
   } else {
     if (!all_groups_complete) {
-      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8829;
+      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8842;
     }
     if (playoff_seeds.len !== expected_qualifiers) {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -29342,7 +29422,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
     }
     const expected_seeds = _M0FP27loghinm10moonleague37compute__cross__group__playoff__seeds(all_rows, config.advance_per_group);
     if (_M0IP016_24default__implPB2Eq10not__equalGRPB5ArrayGsEE(playoff_seeds, expected_seeds)) {
-      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8831;
+      return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8844;
     }
     const _bind$17 = _M0FP27loghinm10moonleague14expect__object(playoffs_json, "$.playoffs");
     let pobj;
@@ -29390,7 +29470,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               return new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague21prefix__schema__error(_err, "$.playoffs.bracket"));
             }
             if (b.teams.len !== playoff_seeds.len) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8833;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8846;
             }
             let _tmp$5 = 0;
             while (true) {
@@ -29426,10 +29506,10 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               }
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.format, config.playoff_series_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8835;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8848;
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.finals_format, config.playoff_finals_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8837;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8850;
             }
             playoffs = new _M0DTP27loghinm10moonleague14PlayoffBracket6Single(b);
           } else {
@@ -29450,7 +29530,7 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               return new _M0DTPB6ResultGRP27loghinm10moonleague20GroupStageTournamentRP27loghinm10moonleague11LeagueErrorE3Err(_M0FP27loghinm10moonleague21prefix__schema__error(_err, "$.playoffs.bracket"));
             }
             if (b.teams.len !== playoff_seeds.len) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8839;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8852;
             }
             let _tmp$5 = 0;
             while (true) {
@@ -29486,14 +29566,14 @@ function _M0FP27loghinm10moonleague26decode__group__stage__json(input) {
               }
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.format, config.playoff_series_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8841;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8854;
             }
             if (_M0IP016_24default__implPB2Eq10not__equalGRP27loghinm10moonleague12SeriesFormatE(b.finals_format, config.playoff_finals_format)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8843;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8856;
             }
             const _p = b.allow_reset;
             if (!(_p === _allow_reset)) {
-              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8845;
+              return _M0FP27loghinm10moonleague26decode__group__stage__jsonN6constrS8858;
             }
             playoffs = new _M0DTP27loghinm10moonleague14PlayoffBracket6Double(b);
           } else {
@@ -29736,7 +29816,7 @@ function _M0FP37loghinm10moonleague11web__bridge11slot__label(slot) {
       return _name;
     }
     case 1: {
-      return _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS9100;
+      return _M0FP37loghinm10moonleague11web__bridge11slot__labelN6constrS9113;
     }
     default: {
       return undefined;
@@ -29982,7 +30062,7 @@ function _M0FP37loghinm10moonleague11web__bridge25build__single__elim__view(b, t
   const _p$3 = "single_elim";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$3));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$4 = _M0MP27loghinm10moonleague24SingleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS9137);
+  const _p$4 = _M0MP27loghinm10moonleague24SingleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__single__elim__viewN6constrS9150);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$4));
   const _p$5 = _M0MP27loghinm10moonleague24SingleEliminationBracket12to__markdown(b);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(_p$5));
@@ -30064,7 +30144,7 @@ function _M0FP37loghinm10moonleague11web__bridge25build__double__elim__view(b, t
   const _p$5 = "double_elim";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$5));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$6 = _M0MP27loghinm10moonleague24DoubleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS9153);
+  const _p$6 = _M0MP27loghinm10moonleague24DoubleEliminationBracket16to__json__string(b, _M0FP37loghinm10moonleague11web__bridge25build__double__elim__viewN6constrS9166);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$6));
   const _p$7 = _M0MP27loghinm10moonleague24DoubleEliminationBracket12to__markdown(b);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(_p$7));
@@ -30331,7 +30411,7 @@ function _M0FP37loghinm10moonleague11web__bridge25build__group__stage__view(gs, 
   const _p$8 = "group_stage";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$8));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$9 = _M0MP27loghinm10moonleague20GroupStageTournament16to__json__string(gs, _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS9170);
+  const _p$9 = _M0MP27loghinm10moonleague20GroupStageTournament16to__json__string(gs, _M0FP37loghinm10moonleague11web__bridge25build__group__stage__viewN6constrS9183);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$9));
   const _p$10 = _M0MP27loghinm10moonleague20GroupStageTournament12to__markdown(gs);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(_p$10));
@@ -30460,7 +30540,7 @@ function _M0FP37loghinm10moonleague11web__bridge18build__swiss__view(t, title) {
   const _p$3 = "swiss";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$3));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$4 = _M0MP27loghinm10moonleague15SwissTournament16to__json__string(t, _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS9241);
+  const _p$4 = _M0MP27loghinm10moonleague15SwissTournament16to__json__string(t, _M0FP37loghinm10moonleague11web__bridge18build__swiss__viewN6constrS9254);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$4));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(full_md));
   const _p$5 = _M0MP27loghinm10moonleague15SwissTournament7to__csv(t, undefined);
@@ -30600,7 +30680,7 @@ function _M0FP37loghinm10moonleague11web__bridge25build__round__robin__view(rr, 
   const _p$4 = "round_robin";
   _M0MPB3Map3setGsRPC14json4JsonE(data, "kind", new _M0DTPC14json4Json6String(_p$4));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "title", new _M0DTPC14json4Json6String(effective_title));
-  const _p$5 = _M0MP27loghinm10moonleague18RoundRobinSchedule16to__json__string(rr, _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS9276);
+  const _p$5 = _M0MP27loghinm10moonleague18RoundRobinSchedule16to__json__string(rr, _M0FP37loghinm10moonleague11web__bridge25build__round__robin__viewN6constrS9289);
   _M0MPB3Map3setGsRPC14json4JsonE(data, "state_json", new _M0DTPC14json4Json6String(_p$5));
   _M0MPB3Map3setGsRPC14json4JsonE(data, "markdown", new _M0DTPC14json4Json6String(full_md));
   const _p$6 = _M0MP27loghinm10moonleague18RoundRobinSchedule7to__csv(rr, undefined);
@@ -30807,7 +30887,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge25build__group__stage__view(gs, theme, "MoonLeague — 8-Team Group Stage → Playoffs");
     }
     case "double_elim_reset_6": {
-      const _bind$6 = _M0FP27loghinm10moonleague44generate__double__elimination__with__options(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591, true);
+      const _bind$6 = _M0FP27loghinm10moonleague44generate__double__elimination__with__options(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3604, true);
       let de;
       if (_bind$6.$tag === 1) {
         const _Ok = _bind$6;
@@ -30868,7 +30948,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge25build__double__elim__view(de, theme, "MoonLeague — 6-Team Double-Elimination (Reset Ready)");
     }
     case "single_elim_8": {
-      const _bind$7 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "HLE", "G2", "TES", "TL", "FLY"], 8), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591);
+      const _bind$7 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "HLE", "G2", "TES", "TL", "FLY"], 8), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3604);
       let b;
       if (_bind$7.$tag === 1) {
         const _Ok = _bind$7;
@@ -30903,7 +30983,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge25build__single__elim__view(b, theme, "MoonLeague — 8-Team Single-Elimination Playoffs");
     }
     case "swiss_6": {
-      const _bind$10 = _M0FP27loghinm10moonleague15generate__swiss(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), 3, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague11SwissConfig7default());
+      const _bind$10 = _M0FP27loghinm10moonleague15generate__swiss(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL", "FLY"], 6), 3, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, _M0MP27loghinm10moonleague11SwissConfig7default());
       let sw;
       if (_bind$10.$tag === 1) {
         const _Ok = _bind$10;
@@ -30918,7 +30998,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
         $panic();
       }
       const r1 = _bind$11.buf[0].matches;
-      let scores_buf = [_M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9349, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9350, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9351];
+      let scores_buf = [_M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9362, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9363, _M0FP37loghinm10moonleague11web__bridge18load__preset__jsonN5tupleS9364];
       let scores_len = 3;
       let _tmp$7 = 0;
       while (true) {
@@ -30985,7 +31065,7 @@ function _M0FP37loghinm10moonleague11web__bridge18load__preset__json(preset_id, 
       return _M0FP37loghinm10moonleague11web__bridge18build__swiss__view(sw, "MoonLeague — 6-Team Swiss-System (Round 2 Live)");
     }
     case "round_robin_5": {
-      const _bind$15 = _M0FP27loghinm10moonleague22generate__round__robin(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL"], 5), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, false);
+      const _bind$15 = _M0FP27loghinm10moonleague22generate__round__robin(new _M0TPB5ArrayGsE(["T1", "GenG", "BLG", "G2", "TL"], 5), _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, false);
       let rr;
       if (_bind$15.$tag === 1) {
         const _Ok = _bind$15;
@@ -31813,7 +31893,7 @@ function _M0FP37loghinm10moonleague11web__bridge20advance__stage__json(kind, sta
                   if (_bind$4.$tag === 1) {
                     const _Ok$3 = _bind$4;
                     const _seeds = _Ok$3._0;
-                    const _bind$5 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(_seeds, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3590, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3591);
+                    const _bind$5 = _M0FP27loghinm10moonleague43generate__single__elimination__with__finals(_seeds, _M0MP27loghinm10moonleague12SeriesFormat3bo3N6recordS3603, _M0MP27loghinm10moonleague12SeriesFormat3bo5N6recordS3604);
                     if (_bind$5.$tag === 1) {
                       const _Ok$4 = _bind$5;
                       const _b = _Ok$4._0;
