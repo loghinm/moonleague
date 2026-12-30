@@ -409,6 +409,71 @@ pub fn GroupStageTournament::record_group_forfeit(
 }
 
 ///|
+/// Revert a decided group-stage match `match_id` in `group_index` (1-based)
+/// back to `Pending`. Rejects modifications once playoffs have started
+/// (`PlayoffsAlreadyStarted`).
+pub fn GroupStageTournament::reset_group_match(
+  self : GroupStageTournament,
+  group_index : Int32,
+  match_id : Int32,
+) -> Result[GroupStageTournament, LeagueError] {
+  match self.playoffs {
+    Some(_) => return Err(PlayoffsAlreadyStarted)
+    None => ()
+  }
+  let pos = find_group_pos(self.groups, group_index)
+  if pos < 0 {
+    return Err(UnknownGroupIndex(group_index))
+  }
+  let target = self.groups[pos]
+  let updated_sched = match target.schedule.reset_match(match_id) {
+    Err(err) => return Err(err)
+    Ok(s) => s
+  }
+  let new_groups : Array[TournamentGroup] = []
+  for i = 0; i < self.groups.length(); i = i + 1 {
+    if i == pos {
+      new_groups.push({ ..target, schedule: updated_sched, })
+    } else {
+      new_groups.push(self.groups[i])
+    }
+  }
+  Ok({ ..self, groups: new_groups, })
+}
+
+///|
+/// Atomically replace the score of a decided group-stage match before playoffs
+/// begin.
+pub fn GroupStageTournament::correct_group_result(
+  self : GroupStageTournament,
+  group_index : Int32,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[GroupStageTournament, LeagueError] {
+  match self.reset_group_match(group_index, match_id) {
+    Err(err) => Err(err)
+    Ok(reset) =>
+      reset.record_group_result(group_index, match_id, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of a decided group-stage match with a forfeit
+/// before playoffs begin.
+pub fn GroupStageTournament::correct_group_forfeit(
+  self : GroupStageTournament,
+  group_index : Int32,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[GroupStageTournament, LeagueError] {
+  match self.reset_group_match(group_index, match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_group_forfeit(group_index, match_id, winner_name)
+  }
+}
+
+///|
 /// Compute standings for a single group `group_index` (1-based).
 pub fn GroupStageTournament::group_standings(
   self : GroupStageTournament,
@@ -808,6 +873,61 @@ pub fn GroupStageTournament::record_playoff_forfeit(
       }
   }
   Ok({ ..self, playoffs: Some(next_playoffs), })
+}
+
+///|
+/// Safely revert a decided playoff match `match_id` back to `Pending` and clear
+/// its downstream advancement. Returns `Err(PlayoffsNotStarted)` if playoffs
+/// have not started.
+pub fn GroupStageTournament::reset_playoff_match(
+  self : GroupStageTournament,
+  match_id : Int32,
+) -> Result[GroupStageTournament, LeagueError] {
+  let current = match self.playoffs {
+    None => return Err(PlayoffsNotStarted)
+    Some(p) => p
+  }
+  let next_playoffs = match current {
+    Single(b) =>
+      match b.reset_match(match_id) {
+        Err(err) => return Err(err)
+        Ok(nb) => PlayoffBracket::Single(nb)
+      }
+    Double(b) =>
+      match b.reset_match(match_id) {
+        Err(err) => return Err(err)
+        Ok(nb) => PlayoffBracket::Double(nb)
+      }
+  }
+  Ok({ ..self, playoffs: Some(next_playoffs), })
+}
+
+///|
+/// Atomically replace the score of a decided playoff match `match_id`.
+pub fn GroupStageTournament::correct_playoff_result(
+  self : GroupStageTournament,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[GroupStageTournament, LeagueError] {
+  match self.reset_playoff_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_playoff_result(match_id, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of a decided playoff match `match_id` with a
+/// forfeit.
+pub fn GroupStageTournament::correct_playoff_forfeit(
+  self : GroupStageTournament,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[GroupStageTournament, LeagueError] {
+  match self.reset_playoff_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_playoff_forfeit(match_id, winner_name)
+  }
 }
 
 ///|

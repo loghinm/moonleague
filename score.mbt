@@ -80,6 +80,45 @@ pub fn record_forfeit(
 }
 
 ///|
+/// Revert a decided (`Completed` or `Forfeit`) match back to `Pending`.
+/// Rejects already-`Pending` matches with `MatchNotDecided`.
+pub fn reset_match_result(m : Match) -> Result[Match, LeagueError] {
+  match m.status {
+    Pending => Err(MatchNotDecided(m.id))
+    Completed(_, _) | Forfeit(_, _, _) => Ok({ ..m, status: Pending, })
+  }
+}
+
+///|
+/// Atomically replace the score of an already-decided match with a validated
+/// normal-play `BO(2k-1)` result. Rejects `Pending` matches (`MatchNotDecided`)
+/// and invalid scores without mutating the original match.
+pub fn correct_match_result(
+  m : Match,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[Match, LeagueError] {
+  match reset_match_result(m) {
+    Err(err) => Err(err)
+    Ok(reset) => record_match_result(reset, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of an already-decided match with a validated
+/// forfeit decision. Rejects `Pending` matches (`MatchNotDecided`) and unknown
+/// winners without mutating the original match.
+pub fn correct_forfeit(
+  m : Match,
+  winner_name : String,
+) -> Result[Match, LeagueError] {
+  match reset_match_result(m) {
+    Err(err) => Err(err)
+    Ok(reset) => record_forfeit(reset, winner_name)
+  }
+}
+
+///|
 /// Return the winning team name if the match is decided, or `None` if pending.
 pub fn Match::winner(self : Match) -> String? {
   match self.status {

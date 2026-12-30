@@ -1247,6 +1247,77 @@ pub fn SwissTournament::record_forfeit(
 }
 
 ///|
+/// Safely revert a decided (`Completed` or `Forfeit`) match `match_id` in the
+/// current (latest) Swiss round back to `Pending`.
+///
+/// Safety guarantees:
+/// - Rejects unknown `match_id` (`UnknownMatchId`)
+/// - Rejects matches in earlier rounds once a subsequent round has been paired
+///   (`SwissRoundLocked`), preserving rematch-free and Buchholz pairing integrity
+/// - Rejects already-`Pending` matches (`MatchNotDecided`)
+pub fn SwissTournament::reset_match(
+  self : SwissTournament,
+  match_id : Int32,
+) -> Result[SwissTournament, LeagueError] {
+  let latest_idx = self.rounds.length() - 1
+  let new_rounds : Array[SwissRound] = []
+  let mut found = false
+  for r = 0; r < self.rounds.length(); r = r + 1 {
+    let sr = self.rounds[r]
+    let new_matches : Array[Match] = []
+    for j = 0; j < sr.matches.length(); j = j + 1 {
+      let m = sr.matches[j]
+      if m.id == match_id {
+        if r < latest_idx {
+          return Err(SwissRoundLocked(sr.round))
+        }
+        found = true
+        match reset_match_result(m) {
+          Err(err) => return Err(err)
+          Ok(updated) => new_matches.push(updated)
+        }
+      } else {
+        new_matches.push(m)
+      }
+    }
+    new_rounds.push({ ..sr, matches: new_matches, })
+  }
+  if !found {
+    return Err(UnknownMatchId(match_id))
+  }
+  Ok({ ..self, rounds: new_rounds, })
+}
+
+///|
+/// Atomically replace the score of a decided match `match_id` in the current
+/// Swiss round with a validated normal-play result.
+pub fn SwissTournament::correct_result(
+  self : SwissTournament,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[SwissTournament, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_result(match_id, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of a decided match `match_id` in the current
+/// Swiss round with a forfeit.
+pub fn SwissTournament::correct_forfeit(
+  self : SwissTournament,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[SwissTournament, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_forfeit(match_id, winner_name)
+  }
+}
+
+///|
 /// Deterministically pair and append the next Swiss round once all matches in
 /// existing rounds have been decided.
 pub fn SwissTournament::pair_next_round(

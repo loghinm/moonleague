@@ -192,3 +192,64 @@ pub fn RoundRobinSchedule::record_forfeit(
   }
   Ok({ ..self, rounds: new_rounds, })
 }
+
+///|
+/// Revert a decided (`Completed` or `Forfeit`) match `match_id` back to
+/// `Pending`, returning a new immutable `RoundRobinSchedule`.
+/// Rejects unknown IDs (`UnknownMatchId`) and pending matches (`MatchNotDecided`).
+pub fn RoundRobinSchedule::reset_match(
+  self : RoundRobinSchedule,
+  match_id : Int32,
+) -> Result[RoundRobinSchedule, LeagueError] {
+  let new_rounds : Array[ScheduleRound] = []
+  let mut found = false
+  for r = 0; r < self.rounds.length(); r = r + 1 {
+    let sr = self.rounds[r]
+    let new_matches : Array[Match] = []
+    for j = 0; j < sr.matches.length(); j = j + 1 {
+      let m = sr.matches[j]
+      if m.id == match_id {
+        found = true
+        match reset_match_result(m) {
+          Err(err) => return Err(err)
+          Ok(updated) => new_matches.push(updated)
+        }
+      } else {
+        new_matches.push(m)
+      }
+    }
+    new_rounds.push({ ..sr, matches: new_matches, })
+  }
+  if !found {
+    return Err(UnknownMatchId(match_id))
+  }
+  Ok({ ..self, rounds: new_rounds, })
+}
+
+///|
+/// Atomically replace the score of decided match `match_id` with a validated
+/// normal-play result.
+pub fn RoundRobinSchedule::correct_result(
+  self : RoundRobinSchedule,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[RoundRobinSchedule, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_result(match_id, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of decided match `match_id` with a forfeit.
+pub fn RoundRobinSchedule::correct_forfeit(
+  self : RoundRobinSchedule,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[RoundRobinSchedule, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_forfeit(match_id, winner_name)
+  }
+}

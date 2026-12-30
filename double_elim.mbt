@@ -956,3 +956,174 @@ pub fn DoubleEliminationBracket::record_forfeit(
   let updated = { ..m, status: updated_status, }
   advance_double_elim_match(self, idx, updated, trimmed, loser)
 }
+
+///|
+fn de_clear_slot(
+  matches : Array[DoubleElimMatch],
+  root_match_id : Int32,
+  target_id : Int32,
+  is_home : Bool,
+) -> Result[Unit, LeagueError] {
+  let idx = find_de_match_index(matches, target_id)
+  if idx < 0 {
+    return Err(UnknownMatchId(target_id))
+  }
+  let target = matches[idx]
+  match target.status {
+    Completed(_, _) | Forfeit(_, _, _) =>
+      Err(DownstreamMatchDecided(root_match_id, target_id))
+    DoubleBye | NotNeeded => Err(MatchNotResettable(target_id))
+    Pending => {
+      matches[idx] = if is_home {
+        { ..target, home: BracketSlot::Waiting, }
+      } else {
+        { ..target, away: BracketSlot::Waiting, }
+      }
+      Ok(())
+    }
+    Bye(_) => {
+      // A downstream Bye node auto-advanced the team that our upstream match
+      // delivered into this slot (against a structural Bye in the other slot).
+      // Recursively clear its cascaded advancement before reverting this node
+      // back to Pending with the upstream slot restored to Waiting.
+      match target.winner_next_match_id {
+        Some(nid) =>
+          match
+            de_clear_slot(
+              matches,
+              root_match_id,
+              nid,
+              target.winner_next_is_home,
+            ) {
+            Ok(_) => ()
+            Err(err) => return Err(err)
+          }
+        None => ()
+      }
+      let cur = matches[idx]
+      matches[idx] = if is_home {
+        {
+          ..cur,
+          home: BracketSlot::Waiting,
+          status: DoubleElimStatus::Pending,
+        }
+      } else {
+        {
+          ..cur,
+          away: BracketSlot::Waiting,
+          status: DoubleElimStatus::Pending,
+        }
+      }
+      Ok(())
+    }
+  }
+}
+
+///|
+/// Safely revert a decided (`Completed` or `Forfeit`) double-elimination match
+/// `match_id` back to `Pending`, rolling back both winner and loser placements,
+/// any downstream auto-resolved `Bye` cascades, and any `GrandFinalReset`
+/// activation or `NotNeeded` transition.
+///
+/// Safety guarantees:
+/// - Rejects unknown `match_id` (`UnknownMatchId`)
+/// - Rejects `Pending` matches (`MatchNotDecided`)
+/// - Rejects automatic `Bye`, `DoubleBye`, and `NotNeeded` nodes (`MatchNotResettable`)
+/// - Rejects resetting if any played/forfeited downstream match (including across
+///   a cascaded LB `Bye` node or a decided `GrandFinalReset`) depends on this
+///   match (`DownstreamMatchDecided`)
+pub fn DoubleEliminationBracket::reset_match(
+  self : DoubleEliminationBracket,
+  match_id : Int32,
+) -> Result[DoubleEliminationBracket, LeagueError] {
+  let idx = find_de_match_index(self.matches, match_id)
+  if idx < 0 {
+    return Err(UnknownMatchId(match_id))
+  }
+  let m = self.matches[idx]
+  match m.status {
+    Pending => return Err(MatchNotDecided(match_id))
+    Bye(_) | DoubleBye | NotNeeded => return Err(MatchNotResettable(match_id))
+    Completed(_, _) | Forfeit(_, _, _) => ()
+  }
+
+  let new_matches : Array[DoubleElimMatch] = []
+  for i = 0; i < self.matches.length(); i = i + 1 {
+    new_matches.push(self.matches[i])
+  }
+
+  match m.side {
+    Winners | Losers => {
+      match m.winner_next_match_id {
+        Some(nid) =>
+          match
+            de_clear_slot(new_matches, match_id, nid, m.winner_next_is_home) {
+            Ok(_) => ()
+            Err(err) => return Err(err)
+          }
+        None => ()
+      }
+      match m.loser_next_match_id {
+        Some(nid) =>
+          match
+            de_clear_slot(new_matches, match_id, nid, m.loser_next_is_home) {
+            Ok(_) => ()
+            Err(err) => return Err(err)
+          }
+        None => ()
+      }
+    }
+    GrandFinal =>
+      if self.allow_reset {
+        let reset_idx = new_matches.length() - 1
+        if reset_idx >= 0 && new_matches[reset_idx].side == GrandFinalReset {
+          let reset_node = new_matches[reset_idx]
+          match reset_node.status {
+            Completed(_, _) | Forfeit(_, _, _) =>
+              return Err(DownstreamMatchDecided(match_id, reset_node.id))
+            Pending | NotNeeded =>
+              new_matches[reset_idx] = {
+                ..reset_node,
+                home: BracketSlot::Waiting,
+                away: BracketSlot::Waiting,
+                status: DoubleElimStatus::Pending,
+              }
+            Bye(_) | DoubleBye => return Err(MatchNotResettable(reset_node.id))
+          }
+        }
+      }
+    GrandFinalReset => ()
+  }
+
+  new_matches[idx] = { ..m, status: DoubleElimStatus::Pending, }
+  Ok({ ..self, matches: new_matches, })
+}
+
+///|
+/// Atomically replace the score of decided double-elimination match `match_id`
+/// and re-propagate winner, loser, `Bye` cascades, and Grand Final Reset state.
+pub fn DoubleEliminationBracket::correct_result(
+  self : DoubleEliminationBracket,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[DoubleEliminationBracket, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_result(match_id, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of decided double-elimination match `match_id`
+/// with a forfeit and re-propagate winner, loser, and downstream bracket state.
+pub fn DoubleEliminationBracket::correct_forfeit(
+  self : DoubleEliminationBracket,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[DoubleEliminationBracket, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_forfeit(match_id, winner_name)
+  }
+}

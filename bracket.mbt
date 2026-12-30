@@ -526,3 +526,89 @@ pub fn SingleEliminationBracket::record_forfeit(
   let updated = { ..m, status: updated_status, }
   advance_bracket_winner(self, idx, updated, trimmed)
 }
+
+///|
+/// Safely revert a decided (`Completed` or `Forfeit`) bracket match `match_id`
+/// back to `Pending` and clear its propagated slot in the next round.
+///
+/// Safety guarantees:
+/// - Rejects unknown `match_id` (`UnknownMatchId`)
+/// - Rejects `Pending` matches (`MatchNotDecided`)
+/// - Rejects automatic `Bye` nodes (`MatchNotResettable`)
+/// - Rejects resetting if the downstream match is already decided
+///   (`DownstreamMatchDecided`), preventing silent corruption of later rounds
+pub fn SingleEliminationBracket::reset_match(
+  self : SingleEliminationBracket,
+  match_id : Int32,
+) -> Result[SingleEliminationBracket, LeagueError] {
+  let idx = find_bracket_match_index(self.matches, match_id)
+  if idx < 0 {
+    return Err(UnknownMatchId(match_id))
+  }
+  let m = self.matches[idx]
+  match m.status {
+    Pending => return Err(MatchNotDecided(match_id))
+    Bye(_) => return Err(MatchNotResettable(match_id))
+    Completed(_, _) | Forfeit(_, _, _) => ()
+  }
+  let next_idx : Int32 = match m.next_match_id {
+    None => -1
+    Some(next_id) => {
+      let found = find_bracket_match_index(self.matches, next_id)
+      if found < 0 {
+        return Err(UnknownMatchId(next_id))
+      }
+      if self.matches[found].is_decided() {
+        return Err(DownstreamMatchDecided(match_id, next_id))
+      }
+      found
+    }
+  }
+  let new_matches : Array[BracketMatch] = []
+  for i = 0; i < self.matches.length(); i = i + 1 {
+    if i == idx {
+      new_matches.push({ ..m, status: BracketStatus::Pending, })
+    } else if i == next_idx {
+      let target = self.matches[i]
+      let cleared = if m.next_is_home {
+        { ..target, home: None, }
+      } else {
+        { ..target, away: None, }
+      }
+      new_matches.push(cleared)
+    } else {
+      new_matches.push(self.matches[i])
+    }
+  }
+  Ok({ ..self, matches: new_matches, })
+}
+
+///|
+/// Atomically replace the score of decided bracket match `match_id` and
+/// re-propagate its winner into the next round. Fails cleanly without mutating
+/// the bracket if the match cannot be reset or the replacement score is invalid.
+pub fn SingleEliminationBracket::correct_result(
+  self : SingleEliminationBracket,
+  match_id : Int32,
+  home_score : Int32,
+  away_score : Int32,
+) -> Result[SingleEliminationBracket, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_result(match_id, home_score, away_score)
+  }
+}
+
+///|
+/// Atomically replace the result of decided bracket match `match_id` with a
+/// forfeit and re-propagate the winner into the next round.
+pub fn SingleEliminationBracket::correct_forfeit(
+  self : SingleEliminationBracket,
+  match_id : Int32,
+  winner_name : String,
+) -> Result[SingleEliminationBracket, LeagueError] {
+  match self.reset_match(match_id) {
+    Err(err) => Err(err)
+    Ok(reset) => reset.record_forfeit(match_id, winner_name)
+  }
+}

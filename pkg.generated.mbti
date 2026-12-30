@@ -12,6 +12,10 @@ pub fn compute_standings(Array[Team], Array[Match], StandingsConfig) -> Result[A
 
 pub fn compute_swiss_standings(Array[Team], Array[SwissRound], SwissConfig) -> Result[Array[SwissStandingRow], LeagueError]
 
+pub fn correct_forfeit(Match, String) -> Result[Match, LeagueError]
+
+pub fn correct_match_result(Match, Int32, Int32) -> Result[Match, LeagueError]
+
 pub fn decode_bracket_json(String) -> Result[SingleEliminationBracket, LeagueError]
 
 pub fn decode_double_elimination_json(String) -> Result[DoubleEliminationBracket, LeagueError]
@@ -115,6 +119,8 @@ pub fn render_standings_markdown(Array[StandingRow]) -> String
 pub fn render_swiss_standings_markdown(Array[SwissStandingRow]) -> String
 
 pub fn render_swiss_tournament_markdown(SwissTournament) -> String
+
+pub fn reset_match_result(Match) -> Result[Match, LeagueError]
 
 pub fn top_seeds_from_standings(Array[StandingRow], Int32) -> Result[Array[String], LeagueError]
 
@@ -225,6 +231,8 @@ pub(all) struct DoubleEliminationBracket {
   matches : Array[DoubleElimMatch]
 }
 pub fn DoubleEliminationBracket::champion(Self) -> String?
+pub fn DoubleEliminationBracket::correct_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn DoubleEliminationBracket::correct_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn DoubleEliminationBracket::get_match(Self, Int32) -> DoubleElimMatch?
 pub fn DoubleEliminationBracket::grand_final(Self) -> DoubleElimMatch?
 pub fn DoubleEliminationBracket::grand_final_reset(Self) -> DoubleElimMatch?
@@ -235,6 +243,7 @@ pub fn DoubleEliminationBracket::matches_in_side(Self, BracketSide) -> Array[Dou
 pub fn DoubleEliminationBracket::playable_matches(Self) -> Array[DoubleElimMatch]
 pub fn DoubleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn DoubleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn DoubleEliminationBracket::reset_match(Self, Int32) -> Result[Self, LeagueError]
 pub fn DoubleEliminationBracket::round_name(Self, BracketSide, Int32) -> String
 pub fn DoubleEliminationBracket::runner_up(Self) -> String?
 pub fn DoubleEliminationBracket::third_place(Self) -> String?
@@ -271,6 +280,10 @@ pub(all) struct GroupStageTournament {
 pub fn GroupStageTournament::advance_to_playoffs(Self) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::all_group_standings(Self) -> Result[Array[Array[StandingRow]], LeagueError]
 pub fn GroupStageTournament::champion(Self) -> String?
+pub fn GroupStageTournament::correct_group_forfeit(Self, Int32, Int32, String) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::correct_group_result(Self, Int32, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::correct_playoff_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::correct_playoff_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::get_group(Self, Int32) -> TournamentGroup?
 pub fn GroupStageTournament::group_count(Self) -> Int32
 pub fn GroupStageTournament::group_standings(Self, Int32) -> Result[Array[StandingRow], LeagueError]
@@ -280,6 +293,8 @@ pub fn GroupStageTournament::record_group_forfeit(Self, Int32, Int32, String) ->
 pub fn GroupStageTournament::record_group_result(Self, Int32, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::record_playoff_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::record_playoff_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::reset_group_match(Self, Int32, Int32) -> Result[Self, LeagueError]
+pub fn GroupStageTournament::reset_playoff_match(Self, Int32) -> Result[Self, LeagueError]
 pub fn GroupStageTournament::runner_up(Self) -> String?
 pub fn GroupStageTournament::to_csv(Self, options? : CsvOptions) -> String
 pub fn GroupStageTournament::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
@@ -316,12 +331,16 @@ pub(all) enum LeagueError {
   SeriesNotDecided(Int32, Int32, Int32)
   ScoreExceedsTarget(Int32, Int32, Int32)
   MatchAlreadyDecided(Int32)
+  MatchNotDecided(Int32)
+  MatchNotResettable(Int32)
+  DownstreamMatchDecided(Int32, Int32)
   UnknownTeamInMatch(String)
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
   BracketMatchNotReady(Int32)
   InvalidSwissRounds(Int32, Int32)
   SwissRoundIncomplete(Int32)
+  SwissRoundLocked(Int32)
   SwissTournamentComplete(Int32)
   SwissPairingImpossible(Int32)
   InvalidGroupConfig(String)
@@ -379,8 +398,11 @@ pub(all) struct RoundRobinSchedule {
   rounds : Array[ScheduleRound]
 }
 pub fn RoundRobinSchedule::all_matches(Self) -> Array[Match]
+pub fn RoundRobinSchedule::correct_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn RoundRobinSchedule::correct_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn RoundRobinSchedule::reset_match(Self, Int32) -> Result[Self, LeagueError]
 pub fn RoundRobinSchedule::standings(Self, StandingsConfig) -> Result[Array[StandingRow], LeagueError]
 pub fn RoundRobinSchedule::to_csv(Self, options? : CsvOptions) -> String
 pub fn RoundRobinSchedule::to_ical(Self, IcalOptions) -> Result[String, LeagueError]
@@ -417,12 +439,15 @@ pub(all) struct SingleEliminationBracket {
   matches : Array[BracketMatch]
 }
 pub fn SingleEliminationBracket::champion(Self) -> String?
+pub fn SingleEliminationBracket::correct_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn SingleEliminationBracket::correct_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn SingleEliminationBracket::get_match(Self, Int32) -> BracketMatch?
 pub fn SingleEliminationBracket::is_complete(Self) -> Bool
 pub fn SingleEliminationBracket::matches_in_round(Self, Int32) -> Array[BracketMatch]
 pub fn SingleEliminationBracket::playable_matches(Self) -> Array[BracketMatch]
 pub fn SingleEliminationBracket::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn SingleEliminationBracket::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn SingleEliminationBracket::reset_match(Self, Int32) -> Result[Self, LeagueError]
 pub fn SingleEliminationBracket::round_name(Self, Int32) -> String
 pub fn SingleEliminationBracket::runner_up(Self) -> String?
 pub fn SingleEliminationBracket::to_csv(Self, options? : CsvOptions) -> String
@@ -535,12 +560,15 @@ pub(all) struct SwissTournament {
   rounds : Array[SwissRound]
 }
 pub fn SwissTournament::all_matches(Self) -> Array[Match]
+pub fn SwissTournament::correct_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
+pub fn SwissTournament::correct_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
 pub fn SwissTournament::current_round(Self) -> Int32
 pub fn SwissTournament::is_complete(Self) -> Bool
 pub fn SwissTournament::pair_next_round(Self) -> Result[Self, LeagueError]
 pub fn SwissTournament::pending_matches(Self) -> Array[Match]
 pub fn SwissTournament::record_forfeit(Self, Int32, String) -> Result[Self, LeagueError]
 pub fn SwissTournament::record_result(Self, Int32, Int32, Int32) -> Result[Self, LeagueError]
+pub fn SwissTournament::reset_match(Self, Int32) -> Result[Self, LeagueError]
 pub fn SwissTournament::standings(Self) -> Result[Array[SwissStandingRow], LeagueError]
 pub fn SwissTournament::to_csv(Self, options? : CsvOptions) -> String
 pub fn SwissTournament::to_ical(Self, IcalOptions) -> Result[String, LeagueError]

@@ -13,12 +13,16 @@ pub(all) enum LeagueError {
   SeriesNotDecided(Int32, Int32, Int32)
   ScoreExceedsTarget(Int32, Int32, Int32)
   MatchAlreadyDecided(Int32)
+  MatchNotDecided(Int32)
+  MatchNotResettable(Int32)
+  DownstreamMatchDecided(Int32, Int32)
   UnknownTeamInMatch(String)
   SelfMatchNotAllowed(String)
   UnknownMatchId(Int32)
   BracketMatchNotReady(Int32)
   InvalidSwissRounds(Int32, Int32)
   SwissRoundIncomplete(Int32)
+  SwissRoundLocked(Int32)
   SwissTournamentComplete(Int32)
   SwissPairingImpossible(Int32)
   InvalidGroupConfig(String)
@@ -51,6 +55,12 @@ pub fn LeagueError::message(self : LeagueError) -> String {
       "Invalid score \{home}:\{away}: exceeds target \{wins_needed} wins"
     MatchAlreadyDecided(match_id) =>
       "Match #\{match_id} is already decided and cannot be overwritten"
+    MatchNotDecided(match_id) =>
+      "Match #\{match_id} is still pending and has no result to reset"
+    MatchNotResettable(match_id) =>
+      "Match #\{match_id} is an automatic bracket node and cannot be reset"
+    DownstreamMatchDecided(match_id, downstream_id) =>
+      "Cannot reset match #\{match_id}: downstream match #\{downstream_id} is already decided"
     UnknownTeamInMatch(name) =>
       "Team \"\{name}\" is not a participant in this match"
     SelfMatchNotAllowed(name) => "Team \"\{name}\" cannot play against itself"
@@ -65,6 +75,8 @@ pub fn LeagueError::message(self : LeagueError) -> String {
       }
     SwissRoundIncomplete(round) =>
       "Swiss round #\{round} still has pending matches; complete all matches before pairing the next round"
+    SwissRoundLocked(round) =>
+      "Swiss round #\{round} is locked because subsequent rounds have already been paired"
     SwissTournamentComplete(total_rounds) =>
       "Swiss tournament has already reached its configured \{total_rounds} rounds"
     SwissPairingImpossible(round) =>
